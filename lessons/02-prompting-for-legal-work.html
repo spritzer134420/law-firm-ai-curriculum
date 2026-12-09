@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompting for Legal Work</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Prompting for legal work. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l2">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Foundations, lesson 2 of 14</b></p>
+<div class="head"><div><h1>Prompting for legal work</h1><p class="lede">A prompt is a work assignment. Brief the model the way a good partner briefs a careful associate, and the output improves more than any model upgrade would deliver.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>42</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:7" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:20" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>7 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>10 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>20 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">Anatomy of a legal prompt</h2><p class="ptitle">Six parts, in the order a partner would brief an associate</p><ol class="flow" style="--n:6"><li class=""><b>Role and audience</b>Who is answering, and for whom</li><li class=""><b>Task</b>The one job, stated plainly</li><li class=""><b>Sources</b>The documents and playbook to rely on</li><li class="hot"><b>Rules</b>Jurisdiction, quoting, what to do when silent</li><li class=""><b>Output</b>Exact format: table, memo, redline</li><li class=""><b>Example</b>One finished answer to imitate</li></ol><p class="note">The model can&#x27;t walk down the hall and ask what you meant.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: briefing the associate</h2>
+<p class="point">The six parts of a strong legal prompt, why structure and examples matter, and why the best prompts become firm assets.</p>
+<div class="cols"><div class="aside">
+<p class="big">7 min</p><p>Single narrator, about 1,000 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>Two associates get the same email from a partner at ten at night: “Take a look at the indemnity in the Falcon SPA.” The first sends back three paragraphs of general observations. The second sends a table: every limitation in the clause, the firm&#x27;s position on each, the gap, and a proposed redline. Same associate talent, same clause. The difference is that the second associate guessed right about what the partner wanted.</p>
+<p>Models face the same problem, except they can&#x27;t walk down the hall and ask. Everything they know about the assignment is in the words you give them. That&#x27;s what this lesson is about: writing the assignment.</p>
+<h3>Why prompts matter so much</h3>
+<p>Remember from Lesson 1 that post-training teaches a model to follow instructions. That&#x27;s a gift and a trap. The model will do what you ask, and only what you ask. If you ask it to “review” a clause, it has to guess what review means: a summary, a risk rating, a redline, a negotiation strategy. It picks the most likely interpretation, which is usually the most generic one.</p>
+<p>Prompting isn&#x27;t a bag of magic words. It&#x27;s the same skill as writing a good assignment memo, and lawyers are already good at that. The six parts I&#x27;m about to describe will feel familiar, because they&#x27;re what a careful partner includes without thinking.</p>
+<h3>The six parts</h3>
+<p>First, role and audience. Tell the model who it is and who will read the answer. “You are a senior M&amp;A associate at a buyer-side firm. The reader is the deal partner, who has five minutes.” Role sets the level of expertise; audience sets the length and the vocabulary.</p>
+<p>Second, the task. One job, stated plainly. “Identify every limitation on the Buyer&#x27;s indemnification rights and compare each to our playbook.” If you have three jobs, consider three prompts.</p>
+<p>Third, sources. Give the model the material it should rely on, and say so. The clause, the playbook, the term sheet. Then say what to do if the answer isn&#x27;t in them. This is grounding from Lesson 1, and it&#x27;s the single biggest quality lever you have.</p>
+<p>Fourth, rules. Jurisdiction. Which side you represent. “Quote the exact clause language for every point.” “If the clause is silent on something the playbook covers, write ‘not addressed’ rather than assuming.” “Do not describe what is market unless the playbook says so.” Rules are where legal judgment goes into the prompt.</p>
+<p>Fifth, output format. Lawyers underrate this one. If you want a table with six named columns, say so and name the columns. If you want a redline, show what a redline looks like. A defined format makes answers comparable across documents, across associates and across days, which matters enormously once you&#x27;re reviewing fifty agreements instead of one.</p>
+<p>Sixth, an example. One finished row of the table, or one model paragraph. Examples teach style and depth faster than any description. Be careful, though: models imitate examples closely, so a single example about a basket will make every row sound like it&#x27;s about a basket. Use an example that shows the form, not the content.</p>
+<h3>Structure and order</h3>
+<p>Two techniques make long prompts work much better. The first is to separate material from instructions, using headings or simple tags like a playbook section and a clause section. Claude in particular responds well to XML-style tags, but any clear labeling helps. The model then knows which text is the document and which text is your instruction, which also protects you when a document contains text that looks like an instruction.</p>
+<p>The second is order. Put long documents first and your question at the end. Anthropic&#x27;s own guidance says that queries placed after long documents tend to get better answers. It mirrors how you&#x27;d brief a person: here&#x27;s the file, now here&#x27;s what I need.</p>
+<h3>Make it show its work</h3>
+<p>For analysis, ask the model to pull the relevant quotes first and then reason from them. Quote first, analyze second. It anchors the analysis in the text and makes your review faster, because you can check each quote against the document in seconds.</p>
+<p>You can also ask it to think through the problem before answering, or to list the issues before ranking them. Reasoning models do some of this on their own, but an explicit sequence still helps on multi-step legal questions.</p>
+<h3>Avoid leading the witness</h3>
+<p>Models tend to agree with the person asking. If you write “confirm this cap is market,” you&#x27;ll often get a confirmation. Ask neutral questions. Better still, ask for the strongest argument on each side, or ask the model to tell you what in the clause is worst for your client. Give it explicit permission to say it doesn&#x27;t know. That one sentence reduces made-up answers noticeably.</p>
+<h3>Iterate, then save</h3>
+<p>Your first prompt is a draft. Run it, read the output like a supervising attorney, and note what&#x27;s wrong. Then fix the prompt, not just the output. If it missed the materiality scrape, add a line to the rules. If it rambled, tighten the format. After three or four rounds you&#x27;ll have something that works on the next clause, not only this one.</p>
+<p>And that&#x27;s the moment it becomes an asset. A prompt that reliably reviews indemnification provisions against the firm&#x27;s playbook is firm know-how, just like a precedent. It deserves an owner, a version number, a note on what it&#x27;s been tested against and where it fails. Many firms start their AI programs exactly here, with a prompt library maintained by knowledge management. In Lesson 8 you&#x27;ll see how those prompts grow up into skills, which package instructions, examples and reference files so they load automatically.</p>
+<h3>For the consultant</h3>
+<p>When you walk into a firm, a prompt library is one of the fastest wins you can deliver. It costs nothing in software, it teaches lawyers how the tools behave, and it surfaces the workflows worth automating later. Today&#x27;s lab builds the first entry in Harrow &amp; Pike&#x27;s library.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">A reusable prompt anatomy, the techniques that matter most for legal work, and a template for clause review.</p>
+<div class="cols"><div class="aside">
+<p class="big">10 min</p><p class="toc"><a href="#g-the-six-parts-with-a-legal-example">The six parts, with a legal example</a><br><a href="#g-techniques-that-matter-most-for-legal-work">Techniques that matter most for legal work</a><br><a href="#g-a-clause-review-template-you-can-reuse">A clause-review template you can reuse</a><br><a href="#g-common-mistakes">Common mistakes</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-for-a-practice-group-leade">The 60-second version, for a practice group leader</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<h3 id="g-the-six-parts-with-a-legal-example">The six parts, with a legal example</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Part</th>
+<th>What to write</th>
+<th>Example for indemnity review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role and audience</td>
+<td>Expertise level and who will read it</td>
+<td>Senior M&amp;A associate, buyer side; reader is the deal partner with five minutes</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>One job, stated plainly</td>
+<td>Identify every limitation on Buyer's indemnification rights and compare each to our playbook</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>The material to rely on, labeled</td>
+<td>The clause in clause tags; the playbook in playbook tags</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>Side, jurisdiction, quoting, silence, no invented market data</td>
+<td>Quote clause language for each point; write “not addressed” when silent; Delaware law</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Exact format with named parts</td>
+<td>Table: Issue, Clause language, Playbook position, Gap, Proposed redline, Risk</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>One finished unit showing the form</td>
+<td>One completed table row on a different issue</td>
+</tr>
+</tbody>
+</table></div>
+<div class="idea"><p><strong>The big idea.</strong> A prompt is an assignment memo. Everything the model knows about the job is in your words, so the skills that make a lawyer good at delegating make them good at prompting.</p></div>
+<h3 id="g-techniques-that-matter-most-for-legal-work">Techniques that matter most for legal work</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it does</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grounding with a fallback</td>
+<td>Restricts answers to the sources and gives a permitted way to say “not addressed”</td>
+<td>Every document task</td>
+</tr>
+<tr>
+<td>Labeled sections or XML tags</td>
+<td>Keeps documents separate from instructions</td>
+<td>Any prompt with pasted material</td>
+</tr>
+<tr>
+<td>Long material first, question last</td>
+<td>Improves answers on long inputs</td>
+<td>Agreements, data room excerpts, transcripts</td>
+</tr>
+<tr>
+<td>Quote first, then analyze</td>
+<td>Anchors reasoning in text and speeds verification</td>
+<td>Clause review, deposition summaries</td>
+</tr>
+<tr>
+<td>Named output format</td>
+<td>Makes results comparable across documents and people</td>
+<td>Anything reviewed at volume</td>
+</tr>
+<tr>
+<td>One example</td>
+<td>Teaches form and depth</td>
+<td>Tables, memos, redlines</td>
+</tr>
+<tr>
+<td>Neutral questions</td>
+<td>Reduces the model's tendency to agree</td>
+<td>Any judgment call</td>
+</tr>
+<tr>
+<td>Permission to be unsure</td>
+<td>Reduces invented answers</td>
+<td>Research and factual questions</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-a-clause-review-template-you-can-reuse">A clause-review template you can reuse</h3>
+<div class="prompt"><p class="lbl">Template: playbook-based clause review</p><pre id="l2-p1">&lt;role&gt;You are a senior [practice] associate at a law firm representing the [party]. Your reader is the supervising partner.&lt;/role&gt;
+
+&lt;playbook&gt;
+[Paste the firm&#x27;s positions for this clause type]
+&lt;/playbook&gt;
+
+&lt;clause&gt;
+[Paste the clause]
+&lt;/clause&gt;
+
+&lt;task&gt;Identify every provision in the clause that the playbook addresses, and every provision that departs from the playbook.&lt;/task&gt;
+
+&lt;rules&gt;
+- Quote the exact clause language for each point.
+- If the clause is silent on a playbook item, write &quot;Not addressed&quot; and flag it.
+- Do not describe market practice unless the playbook does.
+- If you are unsure how to read the clause, say so.
+&lt;/rules&gt;
+
+&lt;format&gt;A table with columns: Issue | Clause language | Playbook position | Gap | Proposed redline | Risk (High, Medium, Low). Then three sentences for the partner on the most important gaps.&lt;/format&gt;</pre><div class="bar2"><button class="btn" data-copy="l2-p1" type="button">Copy prompt</button></div></div>
+<h3 id="g-common-mistakes">Common mistakes</h3>
+<ul>
+<li><strong>One word tasks.</strong> “Review,” “summarize” and “analyze” each mean five different things. Say which one.</li>
+<li><strong>Leading questions.</strong> “Confirm this is standard” invites a yes. Ask what is worst for your client instead.</li>
+<li><strong>Fixing the output instead of the prompt.</strong> If you hand-edit every answer, the next run makes the same mistake.</li>
+<li><strong>Examples that are too specific.</strong> The model copies them. Show the form, not the content.</li>
+<li><strong>Confidential facts in consumer accounts.</strong> Practice with synthetic material; real matters belong only in tools the firm has approved under its commercial terms (Lesson 12).</li>
+</ul>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">There's a secret phrase that unlocks better answers.</p><p>Clarity beats tricks. The six parts do more than any magic wording.</p></div>
+<div class="myth"><p class="m">Longer prompts confuse the model.</p><p>Long, well-organized prompts with labeled sources usually perform better than short vague ones.</p></div>
+<div class="myth"><p class="m">If the answer is wrong, the model is bad.</p><p>Often the assignment was ambiguous. Check the prompt before blaming the model.</p></div>
+<div class="myth"><p class="m">Prompts are personal habits, not firm assets.</p><p>A tested prompt is know-how. It deserves an owner, a version and a place in a library.</p></div>
+<div class="myth"><p class="m">Once a prompt works, it works forever.</p><p>New models and new documents change behavior. Retest prompts when anything changes.</p></div>
+<h3 id="g-the-60-second-version-for-a-practice-group-leade">The 60-second version, for a practice group leader</h3>
+<p class="say" id="l2-say2">The quality gap between lawyers using AI well and lawyers using it badly is mostly about how they write the assignment. A good prompt names the role, the task, the sources, the rules, the format and gives one example, exactly like a good assignment memo. Our best prompts should become shared firm assets with owners and version numbers, the same way we treat precedents. That library is cheap, fast to build, and it becomes the foundation for the automated workflows we&#x27;ll build later.</p><button class="btn" data-copy="l2-say2" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>Anthropic, <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Prompt engineering overview</a>, including guidance on XML tags, examples, long-context ordering and letting Claude think.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: build a reusable clause-review prompt</h2>
+<p class="point">Start from a lazy prompt, improve it in four steps against Harrow &amp; Pike&#x27;s buyer-side playbook, and save the result as the firm&#x27;s first prompt asset.</p>
+<div class="cols"><div class="aside">
+<p class="big">20 min</p><p><b>You need</b></p><ul><li>Claude Pro on claude.ai or the app</li><li>A computer for copy and paste</li><li>A new chat for each exercise</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-before-you-start">Before you start</h3>
+<p>You'll improve one prompt in four steps and watch the output change. The clause comes from the seller's first draft of the Project Falcon stock purchase agreement: Meridian Logistics Holdings, Harrow &amp; Pike's client, is buying Calloway Freight Systems for $240 million. Everything here is synthetic.</p>
+<details><summary>Section 9.4, Limitations on Indemnification (seller draft)</summary><pre class="doc" id="l2-clause">9.4 Limitations on Indemnification.
+(a) Deductible. Sellers shall not be liable under Section 9.2(a) unless and until the aggregate amount of Losses exceeds one percent (1%) of the Purchase Price (the &quot;Deductible&quot;), and then only to the extent such Losses exceed the Deductible.
+(b) Cap. The aggregate liability of Sellers under Section 9.2 shall not exceed ten percent (10%) of the Purchase Price (the &quot;Cap&quot;); provided that the Cap shall not apply to Losses arising from Intentional Fraud.
+(c) Survival. The representations and warranties of the parties shall survive the Closing until the date that is twelve (12) months after the Closing Date.
+(d) Knowledge. Sellers shall not be liable for any Losses arising from a breach of any representation or warranty if Buyer had knowledge of such breach at or prior to the Closing.
+(e) Exclusive Remedy. From and after the Closing, the indemnification provided in this Article IX shall be the sole and exclusive remedy of Buyer for any and all claims arising out of or relating to this Agreement, other than claims for Intentional Fraud.
+(f) Definitions. &quot;Intentional Fraud&quot; means actual and intentional fraud by a Seller with respect to the making of the representations and warranties in Article III, with the specific intent to deceive Buyer, as finally determined by a court of competent jurisdiction. &quot;Purchase Price&quot; means $240,000,000.</pre></details><div class="docbar"><button class="btn" data-copy="l2-clause" type="button">Copy document</button></div>
+<details><summary>Harrow &amp; Pike buyer-side indemnity playbook (excerpt)</summary><pre class="doc" id="l2-playbook">HARROW &amp; PIKE LLP: BUYER-SIDE INDEMNIFICATION POSITIONS (corporate group, excerpt)
+1. Basket: tipping basket of no more than 0.5% of Purchase Price. Once exceeded, recovery from the first dollar. Reject deductibles.
+2. General cap: at least 15% of Purchase Price for general representations.
+3. Fundamental representations (organization, authority, capitalization, title, brokers) and tax: capped at Purchase Price, not the general cap.
+4. Survival: general representations 18 months; fundamental and tax representations until 60 days after the applicable statute of limitations.
+5. Materiality scrape: double scrape (materiality qualifiers disregarded both for determining breach and for calculating Losses).
+6. Sandbagging: Buyer&#x27;s knowledge must not limit recovery (pro-sandbagging). Reject anti-sandbagging language.
+7. Fraud: carve out &quot;fraud&quot; broadly from caps, survival limits and exclusive remedy. Resist definitions limited to &quot;intentional&quot; fraud in the representations or requiring a final court determination.
+8. Exclusive remedy: acceptable if it carves out fraud, equitable relief and purchase price adjustments.</pre></details><div class="docbar"><button class="btn" data-copy="l2-playbook" type="button">Copy document</button></div>
+<h3 id="x-1-the-lazy-baseline">1. The lazy baseline <span class="t">3 min</span></h3>
+<p>In a new chat, paste the clause with this prompt.</p>
+<div class="prompt"><p class="lbl">Prompt 1, lazy</p><pre id="l2-p3">Review this indemnification clause.</pre><div class="bar2"><button class="btn pri" data-copy="l2-clause,l2-p3" type="button">Copy document + prompt</button></div></div>
+<label for="n1">What did you get? Summary, risks, advice? Whose side was it on?</label><textarea id="n1" data-label="What did you get? Summary, risks, advice? Whose side was it on?"></textarea>
+<h3 id="x-2-add-role-task-and-sources">2. Add role, task and sources <span class="t">5 min</span></h3>
+<p>New chat. This version adds who's asking, for whom, and the playbook.</p>
+<div class="prompt"><p class="lbl">Prompt 2, role + task + sources</p><pre id="l2-p4">You are a senior M&amp;A associate at Harrow &amp; Pike LLP, representing the Buyer, Meridian Logistics Holdings. Your reader is the deal partner. Using the playbook and the clause above, identify every way the clause departs from the playbook.</pre><div class="bar2"><button class="btn pri" data-copy="l2-playbook,l2-clause,l2-p4" type="button">Copy document + prompt</button></div></div>
+<label for="n2">How many departures did it find? Did it mention anything the clause leaves out?</label><textarea id="n2" data-label="How many departures did it find? Did it mention anything the clause leaves out?"></textarea>
+<h3 id="x-3-add-rules-structure-and-format">3. Add rules, structure and format <span class="t">6 min</span></h3>
+<p>New chat. Now the prompt labels its sources, sets rules and names the output.</p>
+<div class="prompt"><p class="lbl">Prompt 3, full structure</p><pre id="l2-p5">&lt;role&gt;You are a senior M&amp;A associate at Harrow &amp; Pike LLP representing the Buyer, Meridian Logistics Holdings. Your reader is the deal partner, who has five minutes.&lt;/role&gt;
+
+&lt;playbook&gt;
+PASTE THE PLAYBOOK HERE
+&lt;/playbook&gt;
+
+&lt;clause&gt;
+PASTE THE CLAUSE HERE
+&lt;/clause&gt;
+
+&lt;task&gt;Identify every point where the clause departs from the playbook, and every playbook item the clause does not address.&lt;/task&gt;
+
+&lt;rules&gt;
+- First, list the exact clause language relevant to each playbook item. Then analyze.
+- Quote clause language for every point.
+- If the clause is silent on a playbook item, write &quot;Not addressed&quot; and explain why that matters.
+- Do not describe market practice; use only the playbook.
+- If a provision is ambiguous, say so.
+&lt;/rules&gt;
+
+&lt;format&gt;A table with columns: Issue | Clause language | Playbook position | Gap | Proposed redline | Risk (High, Medium, Low). Then three sentences for the partner on the two most important gaps.&lt;/format&gt;</pre><div class="bar2"><button class="btn" data-copy="l2-p5" type="button">Copy prompt</button></div></div>
+<p>Paste the playbook and clause into the marked spots before sending.</p>
+<details class="key"><summary>what a strong answer catches</summary><div><p>Eight items. (1) Deductible of 1%, not a tipping basket of 0.5%. (2) Cap of 10%, below the 15% floor. (3) The cap applies to fundamental and tax reps too; only Intentional Fraud is carved out. (4) Survival is 12 months for everything, including fundamental and tax reps. (5) Materiality scrape: not addressed, which is a gap for the buyer. (6) Anti-sandbagging in 9.4(d), directly against the playbook. (7) Fraud is narrowed to “Intentional Fraud,” limited to Article III reps, requiring specific intent and a final court determination. (8) Exclusive remedy carves out Intentional Fraud only, not equitable relief or purchase price adjustments. Most lazy prompts find four or five; the structured prompt should find all eight, with the scrape flagged as “Not addressed.”</p></div></details>
+<label for="n3">Which of the eight did Prompt 3 catch that Prompt 2 missed?</label><textarea id="n3" data-label="Which of the eight did Prompt 3 catch that Prompt 2 missed?"></textarea>
+<h3 id="x-4-test-it-on-a-different-clause">4. Test it on a different clause <span class="t">4 min</span></h3>
+<p>A prompt that only works on one clause isn't an asset. Run Prompt 3 again in a new chat with this buyer-friendlier revision, and check that it doesn't invent problems.</p>
+<details><summary>Section 9.4, revised draft (for the generalization test)</summary><pre class="doc" id="l2-clause-b">9.4 Limitations on Indemnification.
+(a) Basket. Sellers shall not be liable under Section 9.2(a) unless the aggregate amount of Losses exceeds one-half of one percent (0.5%) of the Purchase Price, in which event Sellers shall be liable for all Losses from the first dollar.
+(b) Cap. The aggregate liability of Sellers under Section 9.2(a) shall not exceed fifteen percent (15%) of the Purchase Price; provided that Losses arising from breaches of Fundamental Representations or Tax Representations, or from Fraud, shall be subject to a cap equal to the Purchase Price.
+(c) Survival. General representations survive for eighteen (18) months after Closing. Fundamental Representations and Tax Representations survive until sixty (60) days after expiration of the applicable statute of limitations.
+(d) Materiality. For purposes of determining whether a breach has occurred and the amount of Losses, any materiality qualifier shall be disregarded.
+(e) Exclusive Remedy. Except for claims of Fraud, claims for specific performance or injunctive relief, and adjustments under Section 2.4, this Article IX is Buyer&#x27;s exclusive remedy after Closing.</pre></details><div class="docbar"><button class="btn" data-copy="l2-clause-b" type="button">Copy document</button></div>
+<details class="key"><summary>the revised clause</summary><div><p>This version matches the playbook on basket, cap, fundamental and tax treatment, survival, double scrape and exclusive remedy. The only open point is sandbagging, which it doesn't address, so a good answer flags that one item as “Not addressed” and doesn't invent other issues. If the model reports problems that aren't there, add a rule: “If the clause meets the playbook, say so.”</p></div></details>
+<h3 id="x-5-save-it-as-a-firm-asset">5. Save it as a firm asset <span class="t">2 min</span></h3>
+<p>Write the prompt card that would go in Harrow &amp; Pike's prompt library.</p>
+<label for="n4">Prompt card: name, owner, version, what it&#x27;s for, tested against (both clauses), known limits, date</label><textarea id="n4" data-label="Prompt card: name, owner, version, what it&#x27;s for, tested against (both clauses), known limits, date"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class="here"><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "A partner writes \u201cReview the indemnity.\u201d What is the main problem with that prompt?", "o": ["\u201cReview\u201d could mean a summary, a risk rating, a redline or a strategy, so the model guesses, usually generically", "Models can't analyze indemnification provisions", "It's too short for the model to process", "It doesn't use XML tags"], "a": 0, "e": "Ambiguous verbs force the model to pick the most likely interpretation, which is usually the most generic one. Name the task."}, {"q": "Which part of a prompt does the most to reduce hallucinated answers about a document?", "o": ["Asking it to be confident", "Sources plus a rule telling the model what to do when the sources are silent", "A longer output format", "The role"], "a": 1, "e": "Grounding in the provided text, with a permitted \u201cnot addressed\u201d answer, gives the model a truthful option when the document is silent."}, {"q": "Why ask the model to quote the clause before analyzing it?", "o": ["Quotes make the answer longer", "Models can't analyze without quoting", "It anchors the analysis in the text and lets a reviewer verify each point quickly", "It lowers the temperature"], "a": 2, "e": "Quote first, analyze second keeps reasoning tied to actual language and makes supervision faster."}, {"q": "You paste a 40-page agreement and ask a question. Where should the question go?", "o": ["At the very top, before the agreement", "After the agreement, at the end of the prompt", "In a separate chat", "It makes no difference"], "a": 1, "e": "Anthropic's guidance is that queries placed after long documents tend to produce better answers."}, {"q": "Your prompt includes one example row about the basket. Every row the model returns now talks about baskets. What happened?", "o": ["The model is broken", "The temperature was too low", "The playbook was missing", "Models imitate examples closely; the example should show the form, not specific content"], "a": 3, "e": "Examples are powerful. Use one that demonstrates structure and depth without steering the substance."}, {"q": "Which question is least likely to produce a biased answer?", "o": ["\u201cConfirm this cap is market.\u201d", "\u201cWhat in this clause is worst for the Buyer, and why?\u201d", "\u201cExplain why this cap is acceptable.\u201d", "\u201cThis cap is fine, right?\u201d"], "a": 1, "e": "Models tend to agree with the asker. Neutral or adversarial questions surface real problems."}, {"q": "A prompt keeps missing the materiality scrape. What's the best fix?", "o": ["Edit each output by hand", "Switch to a different model immediately", "Add a rule or playbook item to the prompt so every future run checks for it", "Ask the same prompt again until it appears"], "a": 2, "e": "Fix the prompt, not the output. Improvements then carry forward to every clause."}, {"q": "What turns a good prompt into a firm asset?", "o": ["Sharing it in a group chat", "Writing it in all capitals", "An owner, a version, notes on what it was tested against and where it fails, kept in a shared library", "Making it as long as possible"], "a": 2, "e": "Tested prompts are know-how, managed like precedents. They later become skills (Lesson 8)."}, {"q": "Why separate documents from instructions with labeled sections or tags?", "o": ["Tags make the prompt shorter", "The model can tell material from instructions, which improves accuracy and guards against text in a document being treated as an instruction", "Models ignore unlabeled text", "It's required by law"], "a": 1, "e": "Clear separation helps the model use each part correctly and limits the effect of instructions hidden in documents."}, {"q": "Where should a lawyer practice prompting on real client agreements?", "o": ["Any free chatbot, as long as names are removed", "Nowhere; real documents can never be used with AI", "Their personal Claude Pro account", "Only in tools the firm has approved under commercial terms; practice on synthetic material elsewhere"], "a": 3, "e": "Confidentiality duties follow the client's information. Consumer accounts are for synthetic practice; approved enterprise tools are for client work (Lesson 12)."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

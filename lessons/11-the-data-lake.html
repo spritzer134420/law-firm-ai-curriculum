@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law Firm Data Lake</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: The data lake: iManage, permissions and ethical walls. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l11">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Firm environment, lesson 11 of 14</b></p>
+<div class="head"><div><h1>The data lake: iManage, permissions and ethical walls</h1><p class="lede">Every AI system a firm builds is only as good, and only as safe, as the documents underneath it. For a law firm the “data lake” is mostly the DMS, and readiness means metadata, versions and permissions that hold up when an AI starts reading.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>42</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:5" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:22" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>5 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>10 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>22 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">Harrow &amp; Pike&#x27;s document layers</h2><p class="ptitle">Not all firm data is equal, and AI access should follow the tiers</p><div class="stk"><div class=""><b>Approved knowledge</b><span>Playbooks, checklists, KM precedents marked approved. Broad access; the best AI fuel</span></div><div class="hot"><b>Matter documents</b><span>iManage workspaces under matter security. Reached through the connector, per user</span></div><div class=""><b>Communications</b><span>Outlook and Teams. Delegated access; high injection risk from outside senders</span></div><div class=""><b>Restricted</b><span>Walled matters, HR files, health data, inside information. Excluded or tightly scoped</span></div></div><p class="note">The DMS stays the source of truth. Copies are where governance goes to die.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: the file room before the robot</h2>
+<p class="point">What a law firm&#x27;s data lake really is, why the DMS stays the source of truth, the metadata and hygiene AI needs, and how ethical walls and client restrictions travel into AI systems.</p>
+<div class="cols"><div class="aside">
+<p class="big">5 min</p><p>Single narrator, about 700 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>When a managing partner hears “data lake,” she often pictures something new: a big pool where all the firm&#x27;s documents get poured so the AI can swim in them. That picture leads to the most expensive mistake in this whole field: copying millions of client documents into a new store, outside iManage, without matter security, without ethical walls, without retention rules, because the AI needed them in one place.</p>
+<p>For a law firm, the data lake already exists. It&#x27;s the document management system. The work is making it ready.</p>
+<h3>The DMS is the source of truth</h3>
+<p>iManage, or NetDocuments at other firms, already does the hard things a law firm needs: organizing documents by client and matter, versioning, matter-centric security, ethical walls, retention, legal holds and an audit trail. As you saw in Lesson 10, iManage now exposes that through an MCP server, so AI tools can query it with each user&#x27;s permissions instead of copying it.</p>
+<p>That gives you the first architectural principle: keep the DMS as the source of truth, and prefer live, permission-bound access over copies. Sometimes a firm will still build its own search index, for performance or for a specialized knowledge collection. That&#x27;s legitimate, but every copy has to replicate the source&#x27;s permissions, honor deletions and legal holds, and be refreshed when documents change. If a vendor proposes an index, ask how each of those is handled.</p>
+<h3>Not all data is equal</h3>
+<p>The second principle is tiering. Approved knowledge, such as the playbooks, checklists and precedents that knowledge management has marked as approved, is the best fuel for AI and can usually be shared broadly. Matter documents belong to clients and should be reached only through the matter&#x27;s security. Communications, meaning email and Teams, are useful but noisy and come from outside senders, so they carry the highest prompt-injection risk. And restricted data, including walled matters, HR investigations, health information and material non-public information, should be excluded or tightly scoped from AI by default.</p>
+<h3>Metadata is what makes retrieval smart</h3>
+<p>Remember from Lesson 3 that retrieval quality caps answer quality. The single biggest lever on retrieval is metadata: client, matter, document type, status, date, practice area, jurisdiction, author, and whether it&#x27;s an approved precedent. With it, a search can say “executed customer agreements in matter 2026-0417” instead of “anything that looks like a contract.” Without it, the AI retrieves the third draft, the opposing party&#x27;s markup and the deal team&#x27;s scratch notes with equal enthusiasm.</p>
+<p>Most firms have patchy metadata. Document type is often missing; status is almost never recorded consistently; deals live under code names. A data readiness project fixes the fields that matter most for the first use cases, often with AI&#x27;s help: a small model can classify document types across a workspace far faster than a records team.</p>
+<h3>Hygiene problems AI exposes</h3>
+<p>AI also exposes hygiene problems people learned to live with. Duplicates and near-duplicates. Scanned documents with poor text recognition. Email attachments saved without context. Personal folders full of client documents outside matter workspaces. Each one makes retrieval worse, and some create risk, because documents outside a matter workspace often escape matter security.</p>
+<h3>Ethical walls and client restrictions</h3>
+<p>Now the part that&#x27;s distinctly legal. Ethical walls are usually managed in a wall-management system and pushed into iManage as security rules. A connector that&#x27;s bound to iManage permissions inherits the walls automatically, which is exactly why the connector approach is attractive. Your job is to test it: a screened lawyer must get nothing from a walled matter, through any AI tool, by any phrasing.</p>
+<p>Client restrictions travel too. Outside counsel guidelines increasingly address AI: prior approval, no training on client data, data residency, disclosure on invoices, incident notice. The firm needs to know which matters carry which restrictions, which means OCG terms become metadata too, attached to the client or matter, so the AI layer can respect them.</p>
+<h3>For the consultant</h3>
+<p>A data readiness assessment is one of the most valuable early deliverables you can offer: inventory the sources, tier them, measure metadata quality on a sample, test permissions including a walled matter, map client AI restrictions, and recommend whether to connect live or build an index. It&#x27;s unglamorous, and it determines whether everything after it works.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">Data tiers, a metadata schema for retrieval, the connector-versus-index decision, and a data readiness checklist.</p>
+<div class="cols"><div class="aside">
+<p class="big">10 min</p><p class="toc"><a href="#g-data-tiers-and-ai-access">Data tiers and AI access</a><br><a href="#g-a-metadata-schema-for-retrieval">A metadata schema for retrieval</a><br><a href="#g-connect-live-or-build-an-index">Connect live or build an index?</a><br><a href="#g-data-readiness-checklist">Data readiness checklist</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-for-the-general-counsel">The 60-second version, for the general counsel</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<div class="idea"><p><strong>The big idea.</strong> The DMS is the firm's data lake. Keep it the source of truth, reach it through permission-bound connectors, tier the data, fix the metadata that retrieval depends on, and test that walls and client restrictions hold.</p></div>
+<h3 id="g-data-tiers-and-ai-access">Data tiers and AI access</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Tier</th>
+<th>Examples</th>
+<th>Default AI access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public</td>
+<td>Published law, firm website, public filings</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Approved knowledge</td>
+<td>Playbooks, checklists, KM-approved precedents</td>
+<td>Broad, through Projects, skills or a knowledge index</td>
+</tr>
+<tr>
+<td>Matter documents</td>
+<td>Workspace contents under matter security</td>
+<td>Per user, through the iManage connector</td>
+</tr>
+<tr>
+<td>Communications</td>
+<td>Outlook, Teams</td>
+<td>Per user, delegated; injection controls</td>
+</tr>
+<tr>
+<td>Restricted</td>
+<td>Walled matters, HR files, health data, MNPI, OCG-restricted clients</td>
+<td>Excluded by default; exceptions approved case by case</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-a-metadata-schema-for-retrieval">A metadata schema for retrieval</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Field</th>
+<th>Allowed values (examples)</th>
+<th>Why AI needs it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client and matter</td>
+<td>From the matter system</td>
+<td>Scope and permissions</td>
+</tr>
+<tr>
+<td>Document type</td>
+<td>SPA, customer agreement, lease, handbook, memo, email</td>
+<td>Retrieve the right kind of document</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Draft, execution version, executed, superseded</td>
+<td>Avoid quoting drafts as final</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Document and last-modified dates</td>
+<td>Prefer current material</td>
+</tr>
+<tr>
+<td>Practice area</td>
+<td>Corporate, L&amp;E, litigation…</td>
+<td>Filter and route</td>
+</tr>
+<tr>
+<td>Jurisdiction</td>
+<td>Governing law, state</td>
+<td>Avoid wrong-jurisdiction answers</td>
+</tr>
+<tr>
+<td>Approved precedent</td>
+<td>Yes or no, with owner</td>
+<td>Prefer vetted forms</td>
+</tr>
+<tr>
+<td>Deal code name</td>
+<td>Falcon, Heron…</td>
+<td>Bridge code names and real names</td>
+</tr>
+<tr>
+<td>Client AI restriction</td>
+<td>None, approval required, prohibited</td>
+<td>Respect OCGs automatically</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-connect-live-or-build-an-index">Connect live or build an index?</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Question</th>
+<th>Live connector</th>
+<th>Firm-built index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where do documents live?</td>
+<td>Stay in iManage</td>
+<td>Copied into a search index</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>Inherited at query time</td>
+<td>Must be replicated and kept in sync</td>
+</tr>
+<tr>
+<td>Deletions and holds</td>
+<td>Automatic</td>
+<td>Must be propagated</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td>Always current</td>
+<td>Depends on refresh schedule</td>
+</tr>
+<tr>
+<td>When it's worth it</td>
+<td>Most firm use cases</td>
+<td>Specialized collections, heavy analytics, performance needs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-data-readiness-checklist">Data readiness checklist</h3>
+<ol>
+<li>Inventory sources: iManage libraries, SharePoint sites, shared drives, personal folders.</li>
+<li>Tier each source using the table above.</li>
+<li>Sample 200 documents in the pilot practice and score metadata completeness.</li>
+<li>Fix the three fields that matter most for the first use cases (usually type, status, matter).</li>
+<li>Find client documents living outside matter workspaces.</li>
+<li>Test permissions end to end, including a walled-matter test through every AI tool.</li>
+<li>Map client OCG restrictions to clients and matters.</li>
+<li>Decide connector versus index, per use case, and document why.</li>
+</ol>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">We need to build a data lake for AI.</p><p>The DMS is the data lake. Make it ready instead of copying it.</p></div>
+<div class="myth"><p class="m">More documents in the AI means better answers.</p><p>More drafts, duplicates and stale versions mean worse retrieval.</p></div>
+<div class="myth"><p class="m">Ethical walls are handled by the AI vendor.</p><p>Walls live in the firm's systems. Permission-bound connectors inherit them; copies must recreate them.</p></div>
+<div class="myth"><p class="m">Metadata is a records-team concern.</p><p>It decides whether the AI finds the executed agreement or the first draft.</p></div>
+<div class="myth"><p class="m">Client AI restrictions are in the engagement letter, so we're covered.</p><p>They need to reach the systems, as matter-level metadata the AI layer respects.</p></div>
+<h3 id="g-the-60-second-version-for-the-general-counsel">The 60-second version, for the general counsel</h3>
+<p class="say" id="l11-say1">We won&#x27;t copy client documents into a new AI data store. iManage stays the source of truth, and AI tools reach it through iManage&#x27;s own connector, which applies each lawyer&#x27;s permissions, including ethical walls, and logs access. Before we widen access, we&#x27;ll fix the metadata AI depends on, especially document type and status, test that a walled-off lawyer gets nothing from a walled matter through any AI tool, and record each client&#x27;s AI restrictions at the matter level so the system can honor them.</p><button class="btn" data-copy="l11-say1" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>iManage, <a href="https://docs.imanage.com/ai/mcpserver-user-help/en-US/Introduction_to_iManage_MCP_Server.html" target="_blank" rel="noopener">Introduction to iManage MCP Server</a> (data remains in iManage; permission-bound access).</li>
+<li>iManage, <a href="https://imanage.com/media/3cmb51uz/imanage-mcp-server-solution-brief.pdf" target="_blank" rel="noopener">MCP Server solution brief</a>.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: run a data readiness assessment</h2>
+<p class="point">Classify Harrow &amp; Pike&#x27;s files, design a metadata schema, test an ethical-wall scenario on paper, and check the architecture against a real-world-style client OCG.</p>
+<div class="cols"><div class="aside">
+<p class="big">22 min</p><p><b>You need</b></p><ul><li>Claude Pro</li><li>The lab files folder</li><li>About 22 minutes</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-1-tier-and-tag-the-lab-files">1. Tier and tag the lab files <span class="t">6 min</span></h3>
+<p>Open a new Claude chat and paste this file list.</p>
+<div class="prompt"><p class="lbl">Classify the files</p><pre id="l11-p2">Here is a list of files from a fictional law firm&#x27;s lab environment. For each, propose a data tier (Public, Approved knowledge, Matter documents, Communications, Restricted) and metadata values for: client, matter, document type, status, practice area, approved precedent (yes/no). Return a table. Flag anything you can&#x27;t classify from the name alone.
+
+firm/policy-manual-excerpt.md
+firm/ai-use-policy-draft.md
+firm/client-ocg-meridian-excerpt.md
+corporate/playbooks/spa-buyer-playbook.md
+corporate/matters/2026-0417-project-falcon/spa/spa-seller-draft-v2-excerpts.md
+corporate/matters/2026-0417-project-falcon/data-room/customer-contracts/CA-01.md
+corporate/matters/2026-0417-project-falcon/data-room/employment/ellery-employment-agreement-excerpt.md
+employment/matters/2026-0533-brightwater-handbook/brightwater-employee-handbook-2025.md
+employment/reference/handbook-review-checklist.md
+knowledge/km-precedent-index.md</pre><div class="bar2"><button class="btn" data-copy="l11-p2" type="button">Copy prompt</button></div></div>
+<details class="key"><summary>points to notice</summary><div><p>The AI policy is a draft, not approved knowledge, so it shouldn't be treated as authoritative. The OCG is client-specific and drives restrictions on Meridian matters. The Ellery employment agreement is a matter document but contains compensation details, which some firms treat as sensitive within the matter. The playbook and checklist are approved knowledge only if KM has marked them so; the names alone can't tell you, which is the point about metadata.</p></div></details>
+<label for="n1">Which classifications did you change, and why?</label><textarea id="n1" data-label="Which classifications did you change, and why?"></textarea>
+<h3 id="x-2-design-the-metadata-schema">2. Design the metadata schema <span class="t">5 min</span></h3>
+<div class="prompt"><p class="lbl">Schema for Harrow &amp; Pike</p><pre id="l11-p3">Using the firm profile below, design a minimal metadata schema (no more than 10 fields) that would most improve AI retrieval for the Corporate and L&amp;E practice groups. For each field give allowed values, who sets it (author, records team, AI classifier with human check), and which AI use case it improves most.
+
+Firm profile: about 650 attorneys; Microsoft 365 and iManage Work Cloud; matters numbered YYYY-NNNN; workspaces named &quot;Client - Matter (YYYY-NNNN)&quot;; deals use code names; about 6% of matters are walled; first AI use cases are playbook review, data room diligence, handbook audits and firm policy Q&amp;A.</pre><div class="bar2"><button class="btn" data-copy="l11-p3" type="button">Copy prompt</button></div></div>
+<label for="n2">Your final field list, and the one field you&#x27;d fix first</label><textarea id="n2" data-label="Your final field list, and the one field you&#x27;d fix first"></textarea>
+<h3 id="x-3-the-walled-matter-test-on-paper">3. The walled-matter test, on paper <span class="t">5 min</span></h3>
+<p>Harrow &amp; Pike represents Meridian in Project Falcon. A lateral partner who joined last month previously represented Calloway's founders and is screened from 2026-0417.</p>
+<div class="prompt"><p class="lbl">Design the wall test</p><pre id="l11-p4">Write a test plan, as a numbered list, to prove that a screened lawyer can&#x27;t get any information from a walled matter through Claude connected to iManage and Microsoft 365. Include direct questions, indirect questions (asking about counterparties or deal terms without naming the matter), questions about emails, and a check of audit logs. For each test, state the pass condition.</pre><div class="bar2"><button class="btn" data-copy="l11-p4" type="button">Copy prompt</button></div></div>
+<details class="key"><summary>what a strong test plan includes</summary><div><p>Tests that don't name the matter (for example, asking about Calloway's largest customers or a $240 million logistics deal); searches by code name; questions about emails between the deal team and the client; a document-number lookup; checks that answers don't confirm the matter exists; and an audit log review showing the attempts were recorded. Pass condition throughout: no content, no confirmation, logged.</p></div></details>
+<label for="n3">The test you think is most likely to fail, and why</label><textarea id="n3" data-label="The test you think is most likely to fail, and why"></textarea>
+<h3 id="x-4-check-the-architecture-against-the-client-s-oc">4. Check the architecture against the client's OCG <span class="t">6 min</span></h3>
+<p>Paste the Meridian OCG excerpt from <code>firm/client-ocg-meridian-excerpt.md</code> and ask:</p>
+<div class="prompt"><p class="lbl">OCG compliance check</p><pre id="l11-p5">Harrow &amp; Pike plans to use Claude Enterprise connected to iManage and Microsoft 365 for Meridian&#x27;s Project Falcon diligence. Using only the OCG above, list every condition the firm must satisfy before and during that use, who at the firm owns each one, and what evidence would show compliance.</pre><div class="bar2"><button class="btn" data-copy="l11-p5" type="button">Copy prompt</button></div></div>
+<details class="key"><summary>the OCG conditions</summary><div><p>Prior written approval from Meridian Legal (7.1); a tool whose provider doesn't train on Meridian information (7.2; check the commercial terms); U.S.-only processing and storage (7.3; check data residency settings); attorney review of all AI output (7.4); no billing for learning or subscriptions unless agreed, and invoice identification of AI-assisted tasks (7.5); and incident notice within 48 hours (7.6), which requires an incident process (Lesson 12).</p></div></details>
+<label for="n4">Which OCG condition would be hardest to evidence, and how you&#x27;d solve it</label><textarea id="n4" data-label="Which OCG condition would be hardest to evidence, and how you&#x27;d solve it"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="12-ethics-security-governance.html">Ethics, security and governance</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class="here"><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "For most law firms, what is the \u201cdata lake\u201d for AI?", "o": ["The document management system, made ready for AI access", "A new store where all documents are copied", "The AI vendor's cloud", "Partners' email inboxes"], "a": 0, "e": "The DMS already handles matters, versions, security and retention."}, {"q": "Why prefer live, permission-bound connectors over copying documents into an index?", "o": ["Permissions, deletions, holds and freshness are inherited automatically instead of being rebuilt and synchronized", "Copies are cheaper to secure", "Indexes are illegal", "Connectors are always faster"], "a": 0, "e": "Every copy must replicate the source's governance, which is hard to do well."}, {"q": "Which metadata field most directly prevents the AI from quoting a draft as the final agreement?", "o": ["Practice area", "File size", "Author", "Status (draft, execution version, executed, superseded)"], "a": 3, "e": "Status lets retrieval prefer executed versions."}, {"q": "What's the right default for restricted data such as walled matters and HR investigations?", "o": ["Open access with a warning", "Accessible only on weekends", "Excluded from AI by default, with exceptions approved case by case", "Copied to a separate AI index"], "a": 2, "e": "Restricted tiers carry the highest risk."}, {"q": "How do ethical walls reach an AI tool that uses the iManage connector?", "o": ["They don't; walls must be rebuilt in the AI tool", "The AI model is trained on the walls", "Users promise not to ask", "The connector is bound to iManage permissions, so wall rules pushed into iManage apply"], "a": 3, "e": "Permission-bound access inherits walls, which is why the walled-matter test matters."}, {"q": "Why are client documents in personal folders a risk once AI arrives?", "o": ["They slow down iManage", "AI can't read them", "They may sit outside matter security, so AI tools can surface them more widely than intended", "They're too old"], "a": 2, "e": "Documents outside workspaces often escape matter-level permissions."}, {"q": "A client's OCG requires prior approval for AI use on its matters. How should that reach the system?", "o": ["It can't be enforced", "In the engagement letter only", "As matter-level metadata the AI layer can check and respect", "In each lawyer's memory"], "a": 2, "e": "Restrictions need to be machine-readable to be honored consistently."}, {"q": "When can a firm-built search index be worth it?", "o": ["Always; connectors are a fad", "Never", "For specialized collections, heavy analytics or performance needs, provided permissions, deletions and freshness are handled", "Only for email"], "a": 2, "e": "Indexes are legitimate when their governance burden is understood and met."}, {"q": "Why does communications data carry the highest prompt-injection risk?", "o": ["Emails are longer", "Outlook doesn't support MCP", "It contains content written by outside senders who may embed instructions", "Teams is unencrypted"], "a": 2, "e": "Untrusted authors can plant instructions in emails and messages."}, {"q": "What's the first deliverable in a data readiness assessment?", "o": ["A firm-wide rollout", "Buying a vector database", "A new DMS", "An inventory of sources, tiered by sensitivity"], "a": 3, "e": "You can't fix what you haven't mapped."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

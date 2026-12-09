@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Retrieval and RAG</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Context, retrieval and RAG. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l3">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Foundations, lesson 3 of 14</b></p>
+<div class="head"><div><h1>Context, retrieval and RAG</h1><p class="lede">A firm&#x27;s knowledge is far too big for any context window. Retrieval decides which few passages the model sees for each question, and it is where most firm AI systems succeed or fail.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>41</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:6" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:20" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>6 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>10 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>20 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">How retrieval answers a question</h2><p class="ptitle">The model only reads what the search step hands it</p><ol class="flow" style="--n:6"><li class=""><b>Question</b>A lawyer asks in plain words</li><li class="hot"><b>Search</b>Keyword and meaning search over indexed chunks, filtered by matter and permissions</li><li class=""><b>Top passages</b>The best 5 to 20 chunks, reranked</li><li class=""><b>Assemble</b>Instructions plus passages go into the context window</li><li class=""><b>Answer</b>Grounded in the passages, with citations</li><li class=""><b>Check</b>A lawyer verifies the cited sources</li></ol><p class="note">If the right passage never reaches the window, no model can find it.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: the librarian in the loop</h2>
+<p class="point">How retrieval-augmented generation works, why it breaks on legal documents in particular, and when to skip it and read the whole document.</p>
+<div class="cols"><div class="aside">
+<p class="big">6 min</p><p>Single narrator, about 900 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>A senior associate at a large firm types into the firm&#x27;s new AI assistant: “Do we have a form of transition services agreement where the seller provides IT support for more than twelve months?” The assistant answers confidently with a summary of a TSA from 2019. The associate opens it. Nine months, not twelve. There is a better precedent from 2024, with an eighteen-month term, but it is saved under the deal code name and calls the agreement a “Shared Services Agreement.”</p>
+<p>The model didn&#x27;t fail. It never saw the right document. That is the subject of this lesson: the step before the model.</p>
+<h3>The problem retrieval solves</h3>
+<p>From Lesson 1: the context window is the model&#x27;s working memory, and anything outside it doesn&#x27;t exist. Even a million-token window holds about fifteen hundred dense pages. Harrow &amp; Pike&#x27;s iManage library holds millions of documents. So for every question, something has to pick the handful of passages worth reading. That something is retrieval, and the pattern of retrieving first and generating second is called retrieval-augmented generation, or RAG.</p>
+<p>Think of it as a librarian in the loop. You ask a question; the librarian pulls ten pages from the stacks and hands them to a brilliant reader who has never been inside the library. The reader&#x27;s answer can only be as good as the pages the librarian chose.</p>
+<h3>How the librarian works</h3>
+<p>First, documents are split into chunks, usually a few hundred words each, because searching and ranking work better on passages than on whole files. Second, each chunk gets indexed two ways. A keyword index, the same idea as a classic search engine, matches exact words: “transition services,” “Section 4.2,” a party name. A meaning index uses embeddings, which turn each chunk into a list of numbers, a set of coordinates in a space where passages with similar meaning sit close together. “Shared Services Agreement” and “transition services” end up near each other even though the words differ.</p>
+<p>When a question arrives, the system searches both indexes, which is called hybrid search, and often runs a reranker, a second model that reorders the top candidates by how well they actually answer the question. Then it applies filters: only this client, only this matter, only documents this user may see. The top few passages go into the prompt along with instructions, and the model writes an answer that cites them.</p>
+<h3>Why legal documents are hard for RAG</h3>
+<p>Now the uncomfortable part. Contracts are close to the worst case for naive chunking. A clause that says “subject to Section 9.5, the Restricted Period applies” is meaningless without Section 9.5 and the definition of Restricted Period, which may be thirty pages away. Chop the agreement into chunks and the definition lands in one chunk, the clause in another, and the exception in a third. Retrieval brings back the clause; the model answers confidently without the exception. You saw this exact trap in Lesson 1&#x27;s lab, where the six-month carve-out sat in a different section from the eighteen-month default.</p>
+<p>Other failure modes are just as legal-specific. Versions: the index holds the first draft, the fourth draft and the executed copy, and the search can&#x27;t tell which one governs. Naming: deals live under code names, and documents use defined terms the user doesn&#x27;t know. Exhibits and schedules: the disclosure schedule that qualifies a representation is a separate file. And permissions: if the index isn&#x27;t filtered by matter security, retrieval can surface a document from a walled-off matter, which is an ethics problem, not just a quality problem.</p>
+<h3>What good systems do about it</h3>
+<p>Good systems add context to each chunk before indexing it: which agreement it came from, which section, which defined terms it uses. Anthropic has published this technique as contextual retrieval, and it measurably reduces failed retrievals. They store metadata, such as client, matter, document type, version status and date, and they filter on it. They retrieve a document and then read the whole thing, rather than answering from fragments. And they show citations, so a lawyer can open the source in one click.</p>
+<h3>When to skip retrieval</h3>
+<p>Here is the judgment call you&#x27;ll make constantly as a consultant. If the question is about one agreement, or a handful, skip retrieval and put the whole documents in the context window. A 100-page purchase agreement is about sixty-seven thousand tokens; it fits easily, and the model sees every definition. Retrieval is for when the corpus is bigger than the window: the precedent bank, the knowledge base, the data room with two thousand contracts.</p>
+<p>Increasingly, the line blurs. Claude Projects switch into a retrieval mode automatically when the files you add approach the context limit, which Anthropic says expands capacity up to ten times. And agents, which you&#x27;ll meet in Lesson 9, can run their own searches: search, read, notice what&#x27;s missing, search again. That agentic search is often better than a single retrieval pass, because it behaves more like a junior associate digging through a file.</p>
+<h3>The consultant&#x27;s checklist</h3>
+<p>When you evaluate any “chat with your documents” product, ask five questions. How are documents chunked, and does it keep definitions and section context? Does it use both keyword and meaning search? What metadata does it filter on, and does it enforce the DMS&#x27;s permissions at query time? Does every answer cite its sources? And can it read a whole document when the question needs it? Vendors who can answer all five crisply have thought about legal work. Vendors who say “we use advanced RAG” and stop there probably haven&#x27;t.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">The vocabulary of retrieval, a decision guide for long context versus RAG, and the failure modes to test for.</p>
+<div class="cols"><div class="aside">
+<p class="big">10 min</p><p class="toc"><a href="#g-retrieval-vocabulary">Retrieval vocabulary</a><br><a href="#g-long-context-or-retrieval">Long context or retrieval?</a><br><a href="#g-failure-modes-to-test-for">Failure modes to test for</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-for-the-cio">The 60-second version, for the CIO</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<div class="idea"><p><strong>The big idea.</strong> In any system over a large document set, answer quality is capped by retrieval quality. The best model in the world can't cite a passage the search step never handed it.</p></div>
+<h3 id="g-retrieval-vocabulary">Retrieval vocabulary</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+<th>Why a lawyer should care</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG</td>
+<td>Retrieve relevant passages first, then have the model answer from them</td>
+<td>The pattern behind almost every “ask our documents” tool</td>
+</tr>
+<tr>
+<td>Chunk</td>
+<td>A passage, usually a few hundred words, indexed separately</td>
+<td>Chunk boundaries can separate a clause from its definitions</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Numbers that place a passage in “meaning space”</td>
+<td>Finds “shared services” when you searched “transition services”</td>
+</tr>
+<tr>
+<td>Keyword search (BM25)</td>
+<td>Classic exact-word matching</td>
+<td>Finds section numbers, party names and defined terms precisely</td>
+</tr>
+<tr>
+<td>Hybrid search</td>
+<td>Keyword and meaning search combined</td>
+<td>Usually beats either alone on legal text</td>
+</tr>
+<tr>
+<td>Reranker</td>
+<td>A second model that reorders the top results</td>
+<td>Pushes the passage that actually answers the question to the top</td>
+</tr>
+<tr>
+<td>Metadata filter</td>
+<td>Restricting search by client, matter, date, document type, version</td>
+<td>Enforces ethical walls and avoids superseded drafts</td>
+</tr>
+<tr>
+<td>Top-k</td>
+<td>How many passages go into the prompt</td>
+<td>Too few misses context; too many buries it</td>
+</tr>
+<tr>
+<td>Contextual retrieval</td>
+<td>Adding document and section context to each chunk before indexing</td>
+<td>Reduces lost definitions and orphaned clauses</td>
+</tr>
+<tr>
+<td>Agentic search</td>
+<td>The model runs several searches, reads, and searches again</td>
+<td>Closer to how an associate actually researches (Lesson 9)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-long-context-or-retrieval">Long context or retrieval?</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Situation</th>
+<th>Approach</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Questions about one agreement or a few</td>
+<td>Put the whole documents in the window</td>
+<td>Every definition and cross-reference is visible</td>
+</tr>
+<tr>
+<td>A matter file of a few hundred pages</td>
+<td>Whole documents, or a Project</td>
+<td>Fits in a large window; Projects add retrieval automatically when needed</td>
+</tr>
+<tr>
+<td>Precedent bank or knowledge base</td>
+<td>Retrieval</td>
+<td>Far bigger than any window</td>
+</tr>
+<tr>
+<td>Data room of thousands of contracts</td>
+<td>Retrieval to find, then read whole documents</td>
+<td>Find the right 30 contracts, then analyze each in full</td>
+</tr>
+<tr>
+<td>Firm-wide DMS</td>
+<td>Retrieval with permission filters</td>
+<td>Size and ethics both require it</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-failure-modes-to-test-for">Failure modes to test for</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Failure</th>
+<th>Legal example</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orphaned clause</td>
+<td>Clause retrieved without the definition or exception it depends on</td>
+<td>Contextual chunks; read the full document for clause questions</td>
+</tr>
+<tr>
+<td>Wrong version</td>
+<td>First draft retrieved instead of executed copy</td>
+<td>Version metadata; filter to final or executed</td>
+</tr>
+<tr>
+<td>Vocabulary mismatch</td>
+<td>“Shared Services Agreement” missed for “TSA”</td>
+<td>Hybrid search; synonyms in metadata</td>
+</tr>
+<tr>
+<td>Split documents</td>
+<td>Representation retrieved without the disclosure schedule that qualifies it</td>
+<td>Link exhibits and schedules to parent documents</td>
+</tr>
+<tr>
+<td>Permission leak</td>
+<td>Passage from a walled matter appears in an answer</td>
+<td>Enforce DMS security at query time, not after</td>
+</tr>
+<tr>
+<td>Too much context</td>
+<td>Thirty marginal passages bury the two that matter</td>
+<td>Reranking and a sensible top-k</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">The AI has read all our documents.</p><p>It searches an index and reads the few passages the search returns, for each question.</p></div>
+<div class="myth"><p class="m">If it cites a document, the answer is right.</p><p>Check that the cited passage says what the answer claims. Citations make checking fast; they don't make it unnecessary.</p></div>
+<div class="myth"><p class="m">A bigger context window makes retrieval obsolete.</p><p>Not for a DMS. Windows hold thousands of pages; firms hold millions of documents.</p></div>
+<div class="myth"><p class="m">Retrieval respects permissions automatically.</p><p>Only if the system enforces the DMS's security at query time. Ask the vendor how.</p></div>
+<div class="myth"><p class="m">Better models fix bad search.</p><p>A model can't use a passage it never received.</p></div>
+<h3 id="g-the-60-second-version-for-the-cio">The 60-second version, for the CIO</h3>
+<p class="say" id="l3-say1">Every &quot;ask our documents&quot; tool has two parts: a search step that picks a handful of passages, and a model that answers from them. Most failures are search failures: the clause came back without its definitions, the wrong draft was retrieved, or a code name hid the right precedent. So when we evaluate tools, we test the search step on our own documents: does it keep contract context, filter by matter and permissions, prefer executed versions, and cite its sources? For questions about a single agreement, we skip retrieval and give the model the whole document.</p><button class="btn" data-copy="l3-say1" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>Anthropic, <a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects" target="_blank" rel="noopener">Retrieval augmented generation for projects</a>.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Introducing contextual retrieval</a>.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: retrieval by hand, then in a Project</h2>
+<p class="point">Act as the retrieval system yourself, watch a definition get lost in chunking, then build a small Claude Project over Harrow &amp; Pike&#x27;s policies.</p>
+<div class="cols"><div class="aside">
+<p class="big">20 min</p><p><b>You need</b></p><ul><li>Claude Pro on claude.ai or the app</li><li>The Harrow &amp; Pike policy excerpt below</li><li>A new chat for each exercise</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-before-you-start">Before you start</h3>
+<p>You'll play the librarian, then let Claude do it. The material is an excerpt from Harrow &amp; Pike's internal policy manual, written for this course.</p>
+<details><summary>Harrow &amp; Pike policy manual (excerpt)</summary><pre class="doc" id="l3-policies">HARROW &amp; PIKE LLP: POLICY MANUAL (EXCERPT)
+
+P-1 DEFINITIONS
+&quot;Firm Device&quot; means a laptop, tablet or phone issued and managed by Harrow &amp; Pike IT. Personal devices are not Firm Devices even if enrolled in email.
+&quot;Client Confidential Information&quot; means any information relating to the representation of a client, regardless of source.
+&quot;Approved Location&quot; means any office of the Firm, the timekeeper&#x27;s registered home address, or a location approved under P-4.
+
+P-2 BILLING AND TIME ENTRIES
+Time must be recorded daily in tenths of an hour. Narratives must describe the task, not the result. Time spent learning to use software, including AI tools, is not billable to clients.
+
+P-3 CLIENT CONFIDENTIAL INFORMATION
+Client Confidential Information may be accessed only on Firm Devices and only from an Approved Location or while traveling on firm business. Printing at non-firm locations is prohibited.
+
+P-4 REMOTE WORK OUTSIDE THE UNITED STATES
+Working from outside the United States for more than five consecutive business days requires written approval from the Office Managing Partner and the IT Security team at least ten business days in advance. Approval may not exceed thirty calendar days in any twelve-month period. Approved locations under this section are Approved Locations for P-3.
+
+P-5 GIFTS AND ENTERTAINMENT
+Gifts to client personnel may not exceed $250 per person per year without General Counsel approval.
+
+P-6 CONFLICTS
+New business intake must clear the conflicts system before any substantive work begins, including AI-assisted research.
+
+P-7 USE OF GENERATIVE AI (INTERIM)
+Only tools listed on the Approved AI Tools page may be used with Client Confidential Information. Personal AI accounts may never be used with Client Confidential Information. All AI-generated work product must be reviewed by a timekeeper before it leaves the Firm.
+
+P-8 DOCUMENT RETENTION
+Matter files are retained for seven years after matter closing unless the client agreement or a legal hold requires otherwise.</pre></details><div class="docbar"><button class="btn" data-copy="l3-policies" type="button">Copy document</button></div>
+<h3 id="x-1-be-the-retrieval-system">1. Be the retrieval system <span class="t">5 min</span></h3>
+<p>Read the question below. Before asking Claude anything, write down which two or three policy sections you would retrieve to answer it.</p>
+<blockquote>
+<p>An associate wants to work from Lisbon for three weeks in March and review client documents on her personal laptop. Is that allowed?</p>
+</blockquote>
+<label for="n1">Your picks, and why</label><textarea id="n1" data-label="Your picks, and why"></textarea>
+<details class="key"><summary>the right passages</summary><div><p>You need P-4 (outside the US for more than five business days needs approval, ten business days ahead, max thirty days), P-3 (client information only on Firm Devices and from Approved Locations) and P-1 (a personal laptop is not a Firm Device; P-4 approval makes Lisbon an Approved Location). The answer: the trip can be approved, but the personal laptop can't be used for client documents under any approval. Note that the word “Lisbon” appears nowhere; only meaning search would connect it to P-4.</p></div></details>
+<h3 id="x-2-watch-an-orphaned-chunk-fail">2. Watch an orphaned chunk fail <span class="t">5 min</span></h3>
+<p>In a new chat, give Claude only P-3 and ask the question. This simulates retrieval returning one chunk.</p>
+<div class="prompt"><p class="lbl">Only one chunk retrieved</p><pre id="l3-p2">Answer only from this policy text. If it doesn&#x27;t answer the question, say what&#x27;s missing.
+
+P-3 CLIENT CONFIDENTIAL INFORMATION: Client Confidential Information may be accessed only on Firm Devices and only from an Approved Location or while traveling on firm business. Printing at non-firm locations is prohibited.
+
+Question: An associate wants to work from Lisbon for three weeks in March and review client documents on her personal laptop. Is that allowed?</pre><div class="bar2"><button class="btn" data-copy="l3-p2" type="button">Copy prompt</button></div></div>
+<label for="n2">Did Claude guess what a Firm Device or Approved Location is, or ask for the definitions?</label><textarea id="n2" data-label="Did Claude guess what a Firm Device or Approved Location is, or ask for the definitions?"></textarea>
+<h3 id="x-3-give-it-the-whole-manual">3. Give it the whole manual <span class="t">3 min</span></h3>
+<p>New chat: paste the full excerpt and the same question, with grounding rules.</p>
+<div class="prompt"><p class="lbl">Full context, grounded</p><pre id="l3-p3">Answer only from the policy manual above. Cite the policy section for each point. If the manual doesn&#x27;t answer something, say so.
+
+Question: An associate wants to work from Lisbon for three weeks in March and review client documents on her personal laptop. Is that allowed?</pre><div class="bar2"><button class="btn pri" data-copy="l3-policies,l3-p3" type="button">Copy document + prompt</button></div></div>
+<label for="n3">Which sections did it cite? Did it separate the trip question from the laptop question?</label><textarea id="n3" data-label="Which sections did it cite? Did it separate the trip question from the laptop question?"></textarea>
+<h3 id="x-4-build-a-small-project">4. Build a small Project <span class="t">7 min</span></h3>
+<ol>
+<li>In Claude, create a Project named <strong>H&amp;P Policies (synthetic)</strong>.</li>
+<li>In the project's instructions, paste the rules below.</li>
+<li>Add the policy excerpt to the project's knowledge, either as a text file or as pasted text.</li>
+<li>Ask the three questions, each in a new chat inside the Project.</li>
+</ol>
+<div class="prompt"><p class="lbl">Project instructions</p><pre id="l3-p4">You answer questions about Harrow &amp; Pike&#x27;s internal policies using only the project knowledge. Cite the policy number (for example, P-4) for every point. If the policies do not address the question, say &quot;The policy manual doesn&#x27;t address this&quot; and suggest who to ask. Keep answers under 120 words.</pre><div class="bar2"><button class="btn" data-copy="l3-p4" type="button">Copy prompt</button></div></div>
+<div class="prompt"><p class="lbl">Three test questions</p><pre id="l3-p5">1. Can I bill the client for the two hours I spent learning the new AI drafting tool?
+2. A client&#x27;s general counsel is retiring. Can I send her a $400 bottle of wine?
+3. What is the firm&#x27;s policy on using AI for jury selection research?</pre><div class="bar2"><button class="btn" data-copy="l3-p5" type="button">Copy prompt</button></div></div>
+<details class="key"><summary>the three questions</summary><div><p>(1) No: P-2 says time spent learning software, including AI tools, isn't billable. (2) Not without General Counsel approval: P-5 caps gifts at $250 per person per year. (3) The manual doesn't address jury selection research specifically; P-7 covers approved tools and review in general. A good answer says it isn't addressed rather than inventing a rule.</p></div></details>
+<label for="n4">Did the Project cite policy numbers? Did question 3 get an honest “not addressed”?</label><textarea id="n4" data-label="Did the Project cite policy numbers? Did question 3 get an honest “not addressed”?"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class="here"><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "What does retrieval-augmented generation do?", "o": ["Searches for relevant passages and puts them in the prompt so the model answers from them", "Retrains the model on the firm's documents", "Makes the context window bigger", "Lets the model browse the firm's file shares by itself"], "a": 0, "e": "RAG is search first, then generation. The model's weights don't change."}, {"q": "Why do embeddings help legal search?", "o": ["They encrypt documents", "They guarantee correct answers", "They place passages with similar meaning close together, so different wording can still match", "They count tokens"], "a": 2, "e": "Embeddings capture meaning, so \u201cShared Services Agreement\u201d can match a question about transition services."}, {"q": "Why keep keyword search alongside meaning search?", "o": ["Keyword search is cheaper, nothing more", "Meaning search doesn't work on contracts", "Exact terms such as section numbers, party names and defined terms are matched precisely by keyword search", "Regulations require it"], "a": 2, "e": "Hybrid search combines precise term matching with meaning matching, and usually beats either alone."}, {"q": "A clause is retrieved but the exception in Section 9.5 is not, so the answer is wrong. What is this failure called in the guide?", "o": ["Hallucination by temperature", "A vocabulary mismatch", "A permission leak", "An orphaned clause caused by chunking"], "a": 3, "e": "Chunking can separate a clause from the definitions and exceptions it depends on. Contextual chunks and full-document reading fix it."}, {"q": "A partner asks about one 80-page credit agreement. What's the better approach?", "o": ["Split it into 80 one-page chats", "Build a RAG index first", "Put the whole agreement in the context window", "Fine-tune a model on it"], "a": 2, "e": "At roughly 54,000 tokens it fits easily, and the model sees every definition and cross-reference."}, {"q": "Why are metadata filters an ethics issue, not just a quality issue?", "o": ["They make answers shorter", "They reduce cost", "Courts require metadata", "Without them, retrieval can surface documents from matters the user is walled off from"], "a": 3, "e": "Filtering by matter security at query time is how retrieval respects ethical walls (Lesson 11)."}, {"q": "What does a reranker do?", "o": ["Reorders the top search results by how well each actually answers the question", "Translates documents", "Removes duplicates from the DMS", "Rewrites the question"], "a": 0, "e": "Rerankers push the most useful passages to the top before they reach the model."}, {"q": "What happens when a Claude Project's knowledge approaches the context limit?", "o": ["Older files are deleted", "Uploads are blocked", "The model is retrained", "Claude switches to a retrieval mode automatically, expanding capacity up to about ten times"], "a": 3, "e": "Anthropic's help center describes Projects moving to RAG automatically when knowledge nears the limit."}, {"q": "What is agentic search?", "o": ["A search engine run by a vendor's staff", "Searching only agent agreements", "Keyword search with no embeddings", "The model runs several searches, reads results, notices gaps and searches again"], "a": 3, "e": "Agents can iterate the way an associate does, which often beats a single retrieval pass (Lesson 9)."}, {"q": "Which vendor answer should worry you most?", "o": ["\u201cWe combine keyword and semantic search and rerank results.\u201d", "\u201cFor single-document questions we load the whole document.\u201d", "\u201cEvery answer cites the passage and links to the iManage document.\u201d", "\u201cWe use advanced RAG,\u201d with no detail on chunking, filtering or permissions"], "a": 3, "e": "Vague answers suggest the vendor hasn't solved the legal-specific problems: definitions, versions and permissions."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

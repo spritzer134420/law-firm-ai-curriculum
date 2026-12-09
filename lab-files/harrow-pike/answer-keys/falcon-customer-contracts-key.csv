@@ -1,0 +1,25 @@
+file,customer,annual_volume_musd,change_of_control,termination_for_convenience,exclusivity,mfn,governing_law,initial_term_end,auto_renew,risk,issues
+CA-01.md,"Northfield Grocers, Inc.",18.4,Consent required on change of control,None,Yes,No,Delaware,2027-01-01,Yes,High,"Consent required on change of control; Exclusivity restricts Carrier (and, after closing, possibly Buyer's affiliates) in OH, IN, MI"
+CA-02.md,Bramble & Finch Home Goods LLC,3.1,None,None,No,No,Illinois,2024-06-01,Yes,None,None
+CA-03.md,Keystone Auto Parts Co.,11.7,Customer may terminate after change of control,90 days,No,Yes,New York,2030-01-01,Yes,High,Customer may terminate after change of control; Termination for convenience on 90 days; Most-favored-customer pricing
+CA-04.md,Larkspur Beverage Company,6.2,Anti-assignment only; does not address change of control (check whether 'by operation of law' reaches a stock sale under governing law),None,No,No,Texas,2027-06-01,No,Medium,Anti-assignment only; does not address change of control (check whether 'by operation of law' reaches a stock sale under governing law)
+CA-05.md,"Orchard Valley Foods, Inc.",2.4,None,None,No,No,Ohio,2027-03-01,Yes,Low,"Expires March 2027, shortly after expected closing"
+CA-06.md,Pinecrest Building Supply LLC,4.8,None,None,No,No,Ohio,2026-07-01,Yes,None,None
+CA-07.md,Redwater Chemical Distributors,9.6,Consent required on change of control,None,No,No,Pennsylvania,2030-01-01,Yes,High,Consent required on change of control
+CA-08.md,Silverline Electronics Retail,7.3,None,None,No,No,Ohio,2027-09-01,No,None,None
+CA-09.md,Tallgrass Farm Cooperative,1.2,Notice within 30 days after change of control,None,No,No,Delaware,2027-03-01,Yes,Low,Notice within 30 days after change of control
+CA-10.md,Union Mill Paper Products,5.5,None,None,No,No,Illinois,2028-10-01,Yes,None,None
+CA-11.md,Vantage Pharmacy Holdings,14.9,Customer may terminate after change of control,None,No,Yes,New York,2027-03-01,Yes,High,Customer may terminate after change of control; Most-favored-customer pricing
+CA-12.md,Westbrook Furniture Group,2.9,None,None,No,No,Texas,2027-02-01,No,Low,"Expires February 2027, shortly after expected closing"
+CA-13.md,Alder Creek Outdoor Supply,1.8,None,None,No,No,Ohio,2024-09-01,Yes,None,None
+CA-14.md,Beacon Hill Medical Supply,8.8,Consent required on change of control,60 days,No,No,Ohio,2030-05-01,Yes,High,Consent required on change of control; Termination for convenience on 60 days
+CA-15.md,Cedar Point Hardware Stores,3.6,Consent required on change of control,None,No,No,Pennsylvania,2028-06-01,Yes,High,Consent required on change of control
+CA-16.md,Driftwood Pet Supply Co.,2.2,None,None,No,No,Ohio,2027-05-01,No,None,None
+CA-17.md,Evergreen Office Products,4.1,Notice within 30 days after change of control,None,No,No,Delaware,2024-02-01,Yes,Low,Notice within 30 days after change of control
+CA-18.md,"Foxglove Cosmetics, Inc.",1.5,None,None,No,No,Illinois,2029-04-01,Yes,None,None
+CA-19.md,Granite State Tire & Service,6.9,Customer may terminate after change of control,None,Yes,No,New York,2025-01-01,Yes,High,"Customer may terminate after change of control; Exclusivity restricts Carrier (and, after closing, possibly Buyer's affiliates) in OH, IN, MI"
+CA-20.md,Harborview Seafood Distributors,3.3,None,None,No,No,Texas,2027-02-01,No,Low,"Expires February 2027, shortly after expected closing"
+CA-21.md,Ironwood Tools Corporation,5.0,None,None,No,No,Ohio,2027-02-01,Yes,None,None
+CA-22.md,Juniper Lane Apparel,2.6,Consent required on change of control,None,No,No,Ohio,2028-12-01,Yes,High,Consent required on change of control
+CA-23.md,Kestrel Sporting Goods,1.9,None,None,No,No,Pennsylvania,2026-12-01,Yes,None,None
+CA-24.md,Lakeshore Dairy Cooperative,12.2,Customer may terminate after change of control,90 days,No,No,Ohio,2027-02-01,No,High,Customer may terminate after change of control; Termination for convenience on 90 days

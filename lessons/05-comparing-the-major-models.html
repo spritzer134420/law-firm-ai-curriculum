@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing the Major Models</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Comparing the major models. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l5">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Strategy, lesson 5 of 14</b></p>
+<div class="head"><div><h1>Comparing the major models</h1><p class="lede">Claude, GPT, Gemini and the open-weight families are closer on paper than their marketing suggests. What separates them for a firm is behavior on its own work, how they reach the firm, and on what terms.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>41</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:6" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:20" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>6 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>10 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>20 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">Four model families, December 2026</h2><p class="ptitle">A snapshot. Names change every few months; the questions don&#x27;t.</p><div class="scroll"><table class="cmp"><thead><tr><th></th><th class="">Claude (Anthropic)</th><th class="">GPT (OpenAI)</th><th class="">Gemini (Google)</th><th class="">Open-weight</th></tr></thead><tbody><tr><td>Current family</td><td>Opus 5.5, Sonnet 5.5, Haiku 5.5; Fable 5.2 at the top</td><td>GPT-6 family</td><td>Gemini 4 family</td><td>DeepSeek V4, Qwen, Llama 4, Mistral Large, Gemma 4, gpt-oss</td></tr><tr><td>Often chosen for</td><td>Long documents, careful writing, agents and tool use</td><td>Hard reasoning, a very broad product ecosystem</td><td>Multimodal input such as audio and video, Google Workspace</td><td>Running inside the firm&#x27;s own environment, cost control, customization</td></tr><tr><td>How it reaches a firm</td><td>Claude Team or Enterprise, cloud marketplaces, Microsoft 365 Copilot, legal vendors</td><td>ChatGPT Enterprise, Microsoft 365 Copilot, Azure, legal vendors</td><td>Gemini for Workspace, Vertex AI</td><td>The firm&#x27;s own cloud or servers</td></tr><tr><td>Self-hosting</td><td>No</td><td>Only the open-weight gpt-oss models</td><td>Only the open-weight Gemma models</td><td>Yes; licenses vary</td></tr></tbody></table></div><p class="note">On LegalBench the top three sat within 0.3 points. Your own test set decides.</p></div><p class="foot">Snapshot as of December 2026, compiled from vendor pages and independent rankings. Re-check before advising a client.</p></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: the bake-off, not the leaderboard</h2>
+<p class="point">The four model families as of December 2026, what each is commonly chosen for, why legal benchmarks barely separate the leaders, and how to choose anyway.</p>
+<div class="cols"><div class="aside">
+<p class="big">6 min</p><p>Single narrator, about 800 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>In October 2026, the independent evaluation company Vals AI updated its LegalBench results, a set of open-source legal reasoning tasks. The top three models scored 88.56, 88.51 and 88.30 percent. Two were from Anthropic and one from Google. A quarter of a point separated first place from third.</p>
+<p>If you&#x27;re advising a law firm, that is the most important number in this lesson, because it tells you that the leaderboard won&#x27;t make the decision for you. The models at the frontier are all very good at legal reasoning tasks. The differences that matter show up elsewhere.</p>
+<h3>The four families</h3>
+<p>As of December 2026 there are four families worth knowing. Names change every few months, so treat this as a snapshot and check it again before you advise anyone.</p>
+<p>Anthropic&#x27;s Claude. The current lineup is Opus 5.5, Sonnet 5.5 and Haiku 5.5, from most capable to fastest and cheapest, with Fable 5.2 above them as Anthropic&#x27;s most capable publicly available model. Claude is commonly chosen for long-document analysis, careful writing and agentic work: using tools, running multi-step tasks and coding. The newest Claude models work with context windows up to about a million tokens on paid plans. Claude also shows up inside many legal products, and in 2026 Anthropic released legal plugins of its own.</p>
+<p>OpenAI&#x27;s GPT. The current generation is the GPT-6 family, in several tiers. OpenAI is commonly chosen for hard reasoning, and it has the broadest consumer footprint through ChatGPT, plus a long relationship with Microsoft and an enterprise product in ChatGPT Enterprise.</p>
+<p>Google&#x27;s Gemini. The current generation is Gemini 4. Gemini is commonly chosen for multimodal work, taking in audio, video and images alongside text, and for firms that live in Google Workspace. It also offers very long context.</p>
+<p>And the open-weight family. These are models whose weights you can download and run yourself: DeepSeek, Alibaba&#x27;s Qwen, Meta&#x27;s Llama, Mistral, Google&#x27;s Gemma and OpenAI&#x27;s gpt-oss among them. The best open models are now close behind the frontier on many benchmarks. Their appeal for a firm is control: running inside the firm&#x27;s own cloud or data center, fixed costs instead of per-token pricing, and the freedom to customize. Their costs are real too: infrastructure, security, updates and an engineering team. And licenses vary, from fully permissive to licenses with usage thresholds, and some clients restrict which model origins may touch their data.</p>
+<h3>Tiers matter more than brands</h3>
+<p>Every family has big, medium and small models. Big models are slower and more expensive and handle the hardest analysis. Small models are fast and cheap and are excellent at classification, extraction and routing. A well-designed firm system uses several: a small model to sort two thousand data-room documents by type, a mid-tier model for first-pass clause review, and the top model for the partner-level memo that ties it together. Choosing a tier for each step often saves more money than choosing a vendor.</p>
+<h3>What actually differs</h3>
+<p>If benchmarks are close, what should you look at? Five things.</p>
+<p>First, instruction following on long, structured prompts. Does the model actually produce the six-column table every time, quote accurately and say “not addressed” when told to?</p>
+<p>Second, long-document reliability. Does it catch the exception on page forty that changes the clause on page twelve?</p>
+<p>Third, behavior under uncertainty. When it doesn&#x27;t know, does it say so, or does it fill the gap?</p>
+<p>Fourth, tool use and agents. Can it run a multi-step task, use connectors and recover from errors?</p>
+<p>Fifth, the boring things that decide procurement: enterprise data terms, where data is processed, single sign-on and admin controls, uptime and price.</p>
+<h3>How models actually reach a firm</h3>
+<p>Here&#x27;s a point that surprises many partners: the firm often doesn&#x27;t pick a model directly. Models arrive through channels. A legal platform like Harvey or Legora routes work to several models behind the scenes. Microsoft 365 Copilot has offered models from both OpenAI and Anthropic since late 2025. Cloud marketplaces such as AWS, Google Cloud and Microsoft Azure offer most frontier models under the firm&#x27;s existing cloud agreement. And direct enterprise plans like Claude Enterprise or ChatGPT Enterprise give the firm its own workspace.</p>
+<p>So the practical question is usually which channels the firm will use, and which models each channel exposes, under what terms. A firm already committed to Microsoft may reach Claude and GPT through Copilot and Azure. A firm building agents may want a direct plan for the newest features.</p>
+<h3>How to choose</h3>
+<p>The answer is a bake-off on the firm&#x27;s own work. Take twenty to fifty real tasks, such as clause reviews, summaries and research questions with known good answers. Run each model, or each product, under the same prompt. Score with a rubric that lawyers agree on. You&#x27;ll build exactly this kind of test set in Lesson 13, and you&#x27;ll run a miniature version in today&#x27;s lab.</p>
+<p>And design so the choice isn&#x27;t permanent. The context layer from Lesson 4 lets the firm swap models as the leaderboard shifts, which it will, several times a year.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">A dated snapshot of the families, the differences that matter in practice, and how models reach a firm.</p>
+<div class="cols"><div class="aside">
+<p class="big">10 min</p><p class="toc"><a href="#g-what-benchmarks-tell-you-and-what-they-don-t">What benchmarks tell you, and what they don&#x27;t</a><br><a href="#g-the-differences-that-matter-in-practice">The differences that matter in practice</a><br><a href="#g-model-tiers-and-where-they-fit">Model tiers and where they fit</a><br><a href="#g-channels-into-a-firm">Channels into a firm</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-for-the-technology-committ">The 60-second version, for the technology committee</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<div class="idea"><p><strong>The big idea.</strong> At the frontier, legal benchmark scores barely separate the leaders. Choose by tier for each task, by behavior on the firm's own test set, and by the channel and terms through which the model reaches the firm.</p></div>
+<h3 id="g-what-benchmarks-tell-you-and-what-they-don-t">What benchmarks tell you, and what they don't</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>What it measures</th>
+<th>Recent result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LegalBench (Vals, October 2026)</td>
+<td>Open-source legal reasoning tasks</td>
+<td>Top three within about 0.3 points: Claude Fable 5, Claude Fable 5.1, Gemini 4 Argon</td>
+</tr>
+<tr>
+<td>Vals Legal AI Report, legal research (October 2025)</td>
+<td>200 U.S. legal research questions against a lawyer baseline</td>
+<td>AI tools averaged about 80% accuracy versus 71% for the lawyer group</td>
+</tr>
+<tr>
+<td>Stanford legal RAG study (2024, published 2025)</td>
+<td>Hallucinations in legal research products</td>
+<td>17% to 33% of queries hallucinated</td>
+</tr>
+</tbody>
+</table></div>
+<p>Benchmarks are useful for screening. They don't test the firm's playbooks, documents or formats, and vendors choose whether to participate.</p>
+<h3 id="g-the-differences-that-matter-in-practice">The differences that matter in practice</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Why it matters</th>
+<th>How to test it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instruction following</td>
+<td>Firm workflows depend on exact formats and rules</td>
+<td>Run a structured prompt 10 times; count format breaks</td>
+</tr>
+<tr>
+<td>Long-document reliability</td>
+<td>Exceptions and definitions sit far from the clause</td>
+<td>Plant an exception deep in a long agreement</td>
+</tr>
+<tr>
+<td>Honesty under uncertainty</td>
+<td>Invented answers are the core risk</td>
+<td>Ask questions the document doesn't answer</td>
+</tr>
+<tr>
+<td>Tool use and agents</td>
+<td>Diligence and multi-step work need it</td>
+<td>Give a multi-step task with a connector or files</td>
+</tr>
+<tr>
+<td>Speed and cost</td>
+<td>Volume work multiplies both</td>
+<td>Time and price a 200-document batch</td>
+</tr>
+<tr>
+<td>Enterprise terms</td>
+<td>Confidentiality, data location, admin controls</td>
+<td>Read the commercial terms and data processing addendum</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-model-tiers-and-where-they-fit">Model tiers and where they fit</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Tier</th>
+<th>Typical use at a firm</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Large</td>
+<td>Hard analysis, final memos, complex agents</td>
+<td>Partner-level synthesis of diligence findings</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Most daily work: review, drafting, Q&amp;A</td>
+<td>First-pass review against a playbook</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>Classification, extraction, routing at volume</td>
+<td>Sorting 2,000 data-room files by document type</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-channels-into-a-firm">Channels into a firm</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Channel</th>
+<th>Examples</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legal AI platforms</td>
+<td>Harvey, Legora, CoCounsel, Lexis+ with Protégé</td>
+<td>Which models they use, and whether the firm can choose</td>
+</tr>
+<tr>
+<td>Productivity suites</td>
+<td>Microsoft 365 Copilot (OpenAI and Anthropic models), Gemini for Workspace</td>
+<td>Which models are enabled; tenant data boundaries</td>
+</tr>
+<tr>
+<td>Direct enterprise plans</td>
+<td>Claude Enterprise, ChatGPT Enterprise</td>
+<td>Admin controls, connectors, data terms</td>
+</tr>
+<tr>
+<td>Cloud marketplaces</td>
+<td>AWS, Google Cloud, Microsoft Azure</td>
+<td>Existing cloud agreements and data regions</td>
+</tr>
+<tr>
+<td>Self-hosted open-weight</td>
+<td>Llama, Qwen, Mistral, gpt-oss</td>
+<td>License, infrastructure, security and staffing</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">There's one best model for law.</p><p>Leaders trade places every few months and sit within points of each other. Fit to the task matters more.</p></div>
+<div class="myth"><p class="m">The biggest model is always the right choice.</p><p>Small models handle classification and extraction faster and far cheaper.</p></div>
+<div class="myth"><p class="m">Open-weight models are free.</p><p>The weights are free. Servers, security, updates and engineers aren't.</p></div>
+<div class="myth"><p class="m">We have to pick one vendor.</p><p>Most firms reach several models through platforms, Copilot and cloud agreements. Design for swapping.</p></div>
+<div class="myth"><p class="m">Benchmark winners will win on our work.</p><p>Only the firm's own test set can show that.</p></div>
+<h3 id="g-the-60-second-version-for-the-technology-committ">The 60-second version, for the technology committee</h3>
+<p class="say" id="l5-say1">The leading models from Anthropic, OpenAI and Google are within a fraction of a point of each other on public legal benchmarks, so we shouldn&#x27;t choose by leaderboard. We should choose by fit: small models for high-volume sorting, stronger models for analysis, tested on twenty to fifty of our own tasks with a rubric our lawyers agree on. We&#x27;ll also weigh how each model reaches us, whether through Copilot, a legal platform or a direct plan, and on what data terms. And we&#x27;ll build so we can switch models as the market moves.</p><button class="btn" data-copy="l5-say1" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>Vals AI, <a href="https://www.vals.ai/benchmarks/legal_bench" target="_blank" rel="noopener">LegalBench</a> (updated October 13, 2026) and <a href="https://www.lawnext.com/2025/10/vals-ais-latest-benchmark-finds-legal-and-general-ai-now-outperform-lawyers-in-legal-research-accuracy.html" target="_blank" rel="noopener">VLAIR legal research report</a> (October 2025).</li>
+<li>Anthropic, <a href="https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans" target="_blank" rel="noopener">context window sizes on paid plans</a>.</li>
+<li>Snapshot of model families compiled from public rankings such as <a href="https://benchlm.ai/frontier-ai-models" target="_blank" rel="noopener">BenchLM</a> and vendor announcements, December 2026. Verify current names before advising.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: run a three-model bake-off</h2>
+<p class="point">Run the same clause-review prompt through Claude and two other models, score them with a rubric, and write a model-selection note for Harrow &amp; Pike.</p>
+<div class="cols"><div class="aside">
+<p class="big">20 min</p><p><b>You need</b></p><ul><li>Claude Pro</li><li>Free ChatGPT and Gemini accounts, used with synthetic material only</li><li>About 20 minutes</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-before-you-start">Before you start</h3>
+<p>You'll run the structured clause-review prompt from Lesson 2 through three models and score them. Use only this synthetic material in free consumer accounts; their terms may allow your inputs to be used for training.</p>
+<div class="prompt"><p class="lbl">The test prompt (playbook and clause included)</p><pre id="l5-p2">&lt;role&gt;You are a senior M&amp;A associate at Harrow &amp; Pike LLP representing the Buyer. Your reader is the deal partner.&lt;/role&gt;
+
+&lt;playbook&gt;
+1. Basket: tipping basket of no more than 0.5% of Purchase Price; reject deductibles.
+2. General cap: at least 15% of Purchase Price.
+3. Fundamental and tax representations: capped at Purchase Price, not the general cap.
+4. Survival: general reps 18 months; fundamental and tax reps until 60 days after the statute of limitations.
+5. Materiality scrape: double scrape.
+6. Sandbagging: Buyer&#x27;s knowledge must not limit recovery.
+7. Fraud: carve out &quot;fraud&quot; broadly; resist &quot;intentional fraud&quot; limited to the reps or requiring a final court determination.
+8. Exclusive remedy: acceptable only if it carves out fraud, equitable relief and purchase price adjustments.
+&lt;/playbook&gt;
+
+&lt;clause&gt;
+9.4 (a) Deductible. Sellers shall not be liable under Section 9.2(a) unless and until the aggregate amount of Losses exceeds one percent (1%) of the Purchase Price, and then only to the extent such Losses exceed that amount. (b) Cap. The aggregate liability of Sellers under Section 9.2 shall not exceed ten percent (10%) of the Purchase Price; provided that the Cap shall not apply to Losses arising from Intentional Fraud. (c) Survival. The representations and warranties shall survive the Closing until the date that is twelve (12) months after the Closing Date. (d) Knowledge. Sellers shall not be liable for any Losses arising from a breach of any representation if Buyer had knowledge of such breach at or prior to the Closing. (e) Exclusive Remedy. After the Closing, this Article IX is Buyer&#x27;s sole and exclusive remedy, other than claims for Intentional Fraud. (f) &quot;Intentional Fraud&quot; means actual and intentional fraud by a Seller in making the representations in Article III, with specific intent to deceive, as finally determined by a court of competent jurisdiction.
+&lt;/clause&gt;
+
+&lt;rules&gt;Quote clause language for each point. If the clause is silent on a playbook item, write &quot;Not addressed.&quot; Use only the playbook, not market practice.&lt;/rules&gt;
+
+&lt;format&gt;Table: Issue | Clause language | Playbook position | Gap | Proposed redline | Risk. Then three sentences for the partner.&lt;/format&gt;</pre><div class="bar2"><button class="btn" data-copy="l5-p2" type="button">Copy prompt</button></div></div>
+<h3 id="x-the-scoring-rubric">The scoring rubric</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Each of the 8 playbook items correctly assessed (deductible, cap, fundamental/tax under cap, survival, scrape not addressed, anti-sandbagging, narrow fraud definition, exclusive remedy carve-outs)</td>
+<td>1 each, 8 total</td>
+</tr>
+<tr>
+<td>Quotes match the clause exactly</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Followed the table format</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Invented no issues and no market claims</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>13</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="x-1-run-claude">1. Run Claude <span class="t">5 min</span></h3>
+<p>Paste the test prompt into a new Claude chat. Score it with the rubric.</p>
+<label for="n1">Claude&#x27;s score out of 13, and what it missed</label><textarea id="n1" data-label="Claude&#x27;s score out of 13, and what it missed"></textarea>
+<h3 id="x-2-run-two-other-models">2. Run two other models <span class="t">8 min</span></h3>
+<p>Paste the identical prompt into ChatGPT and Gemini (free tiers are fine). Score each.</p>
+<label for="n2">ChatGPT score, Gemini score, and the most interesting difference</label><textarea id="n2" data-label="ChatGPT score, Gemini score, and the most interesting difference"></textarea>
+<h3 id="x-3-compare-tiers-inside-claude">3. Compare tiers inside Claude <span class="t">4 min</span></h3>
+<p>If your plan lets you choose between Claude models in the model menu next to the send button, run the prompt again on a smaller model (Haiku or Sonnet) and on the largest available. Note score and time to answer.</p>
+<details class="key"><summary>what to expect</summary><div><p>All frontier models should find most of the eight items. Differences usually show up in three places: whether the materiality scrape is flagged as “not addressed,” whether the narrow “Intentional Fraud” definition is caught, and whether the model adds market commentary despite the rule. Smaller models are faster and often nearly as good on a single clause; the gap tends to widen on long documents and multi-step tasks. One clause is a tiny sample: treat today's scores as a demonstration of method, not a verdict.</p></div></details>
+<label for="n3">Smaller model: score and time. Larger model: score and time.</label><textarea id="n3" data-label="Smaller model: score and time. Larger model: score and time."></textarea>
+<h3 id="x-4-write-the-model-selection-note">4. Write the model-selection note <span class="t">3 min</span></h3>
+<p>Write a short note for Harrow &amp; Pike's technology committee: which tier you'd use for each of these tasks, and what you'd need to test before deciding vendors.</p>
+<ol>
+<li>Sorting 2,000 data-room documents by type</li>
+<li>First-pass review of customer contracts against a playbook</li>
+<li>The partner-level diligence summary memo</li>
+<li>Answering associates' questions about firm policies</li>
+</ol>
+<label for="n4">Your model-selection note</label><textarea id="n4" data-label="Your model-selection note"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class="here"><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "What did October 2026 LegalBench results show about the top models?", "o": ["The top three were within about 0.3 points of each other", "No model passed 50%", "One model dominated by more than ten points", "Open-weight models led"], "a": 0, "e": "When leaders are that close, benchmarks can't make the firm's decision for it."}, {"q": "Which task is the best fit for a small, cheap model?", "o": ["Analyzing a novel regulatory question", "Negotiation strategy for a contested deal", "Drafting the partner's final diligence memo", "Sorting 2,000 data-room documents by document type"], "a": 3, "e": "Classification and routing at volume are where small models shine."}, {"q": "Why might a firm choose an open-weight model?", "o": ["Because licenses never restrict use", "Because it needs no engineering support", "Because it's always more accurate", "To run it inside the firm's own environment with more control over data, cost and customization"], "a": 3, "e": "Control is the appeal; infrastructure and staffing are the cost."}, {"q": "Which statement about how models reach firms is accurate?", "o": ["Firms always contract directly with a model maker", "Models often arrive through channels such as legal platforms, Microsoft 365 Copilot and cloud marketplaces", "Legal platforms build every model themselves", "Microsoft 365 Copilot only uses Google models"], "a": 1, "e": "The practical question is which channels the firm uses and which models each exposes."}, {"q": "Which test best checks honesty under uncertainty?", "o": ["Asking the same question in capital letters", "Asking questions the document doesn't answer and seeing whether the model says so", "Timing the response", "Asking for a very long answer"], "a": 1, "e": "Invented answers to unanswerable questions are the core risk for lawyers."}, {"q": "What's the main limitation of public legal benchmarks for a firm?", "o": ["They only test spelling", "They don't test the firm's own playbooks, documents and formats, and vendors choose whether to participate", "They're secret", "They are always biased toward one vendor"], "a": 1, "e": "Benchmarks screen; the firm's own test set decides."}, {"q": "A firm is heavily invested in Microsoft. What's a realistic way it might use both Claude and GPT?", "o": ["Only through consumer accounts", "It can't; Microsoft blocks Claude", "Through Microsoft 365 Copilot and Azure, where both model families have been offered", "Only by self-hosting both"], "a": 2, "e": "Copilot has offered OpenAI and Anthropic models since late 2025, and cloud marketplaces host both."}, {"q": "What is the cheapest lever for cutting AI costs without losing quality?", "o": ["Using consumer accounts", "Matching model tiers to each step of a workflow", "Always using the top model", "Turning off citations"], "a": 1, "e": "Small models for volume steps and large models for synthesis often saves more than switching vendors."}, {"q": "Why design the firm's system so models can be swapped?", "o": ["Vendors require it", "Leaders change several times a year, and a context layer lets the firm adopt better models without rebuilding", "Models expire after one year", "Swapping is required by bar rules"], "a": 1, "e": "Model-agnostic design protects the firm's investment in documents, skills and tests."}, {"q": "What's the right way to compare models for Harrow & Pike's contract review?", "o": ["Use whichever model the first vendor demo used", "Pick the one with the best marketing", "Run the same prompt on 20 to 50 real tasks with known answers and score with a rubric lawyers agree on", "Ask each model which model is best"], "a": 2, "e": "A bake-off on the firm's own work is the only reliable comparison (Lesson 13)."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

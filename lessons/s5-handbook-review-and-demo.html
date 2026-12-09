@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 5 Handbook Review and Demo</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: L&amp;E handbook review, testing and the final demo. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="s5">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Build sprint, session 5 of 5</b></p>
+<div class="head"><div><h1>L&amp;E handbook review, testing and the final demo</h1><p class="lede">Run the handbook review for Brightwater, measure it against the key, then assemble everything you&#x27;ve built into a ten-minute demonstration for Harrow &amp; Pike&#x27;s managing partner.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>58</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:3" aria-label="Briefing"></a><a class="s2" href="#guide" style="flex:6" aria-label="Reference"></a><a class="s3" href="#quiz" style="flex:4" aria-label="Check"></a><a class="s4" href="#lab" style="flex:45" aria-label="Build"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Briefing</a><span>3 min</span></li><li><i class="s2"></i><a href="#guide">Reference</a><span>6 min</span></li><li><i class="s3"></i><a href="#quiz">Check</a><span>4 min</span></li><li><i class="s4"></i><a href="#lab">Build</a><span>45 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">Your ten-minute demo for the managing partner</h2><ul class="chk"><li><span><strong>Minute 1:</strong> the problem, in the firm's own words</span></li><li><span><strong>Minutes 2 to 3:</strong> firm Q&amp;A, with the test pass rate</span></li><li><span><strong>Minutes 4 to 5:</strong> SPA review, with the partner email</span></li><li><span><strong>Minutes 6 to 7:</strong> diligence, with recall and the disclosure gaps found</span></li><li><span><strong>Minute 8:</strong> handbook review, with recall and the trap it avoided</span></li><li><span><strong>Minute 9:</strong> governance: policy, tiers, OCG compliance</span></li><li><span><strong>Minute 10:</strong> the decision you're asking for</span></li></ul><p class="note">End on a decision, not a feature.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Briefing</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Reference</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Check</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Build</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Briefing: the last mile is the demo</h2>
+<p class="point">Why the handbook review is a good L&amp;E pilot, and how to present an AI program to a managing partner so the decision rests on evidence.</p>
+<div class="cols"><div class="aside">
+<p class="big">3 min</p><p>Single narrator, about 300 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="briefing" aria-pressed="false" type="button">Mark briefing done</button>
+</div><div class="main script" id="script">
+<h3>Briefing</h3>
+<p>Two things today. First, the L&amp;E group gets its workflow. Multistate handbook audits are a strong pilot for an employment practice: every client has a handbook, the work is checklist-driven, it repeats across states, and associates find it tedious. You&#x27;ll run the handbook review skill on Brightwater&#x27;s handbook against the firm checklist and the state reference, then measure it against the key.</p>
+<p>The key has a trap worth noticing. Brightwater gives full-time employees forty hours of sick leave, which satisfies Lincoln&#x27;s twenty-four-hour requirement for full-time staff. A sloppy review flags Lincoln anyway, because it pattern-matches “sick leave” to “problem.” Precision matters here too: an issues list padded with non-issues wastes the client&#x27;s money and the partner&#x27;s credibility.</p>
+<p>The second half is the demo. You&#x27;ve built four working pieces of Harrow &amp; Pike&#x27;s environment, each tested. Now you need to show them to a managing partner in ten minutes, and the way you do that matters as much as the technology. Lead with the firm&#x27;s own problem in partners&#x27; words. Show each workflow briefly on synthetic matters, and put the measurement next to it: the Q&amp;A pass rate, the SPA review&#x27;s catch list, the diligence recall and the disclosure gaps found, the handbook recall. Then show governance in one slide: policy, tiers, client guidelines. And end on a decision: approve a pilot in two practice groups, with named champions and a date to decide whether to scale.</p>
+<p>When you can give that demo comfortably, you&#x27;re ready to have this conversation with a real firm.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Reference</h2>
+<p class="point">The handbook workflow, the trap in the test, and the structure of a ten-minute demo.</p>
+<div class="cols"><div class="aside">
+<p class="big">6 min</p><p class="toc"><a href="#g-the-handbook-workflow">The handbook workflow</a><br><a href="#g-the-trap">The trap</a><br><a href="#g-demo-structure">Demo structure</a></p>
+<button class="btn done" data-done="guide" data-name="reference" aria-pressed="false" type="button">Mark reference done</button>
+</div><div class="main">
+<h3 id="g-the-handbook-workflow">The handbook workflow</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Step</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run the skill against the checklist and state reference</td>
+<td><code>work-product/brightwater-issues.md</code></td>
+</tr>
+<tr>
+<td>Check every state in the footprint separately</td>
+<td>Franklin, Columbia, Lincoln, Madison</td>
+</tr>
+<tr>
+<td>Draft the client cover memo</td>
+<td><code>work-product/brightwater-cover-memo.md</code></td>
+</tr>
+<tr>
+<td>Measure</td>
+<td>Recall and precision against <code>answer-keys/brightwater-handbook-key.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-the-trap">The trap</h3>
+<p>Lincoln requires 24 hours of paid sick leave for full-time employees only. Brightwater gives full-time employees 40 hours. That's compliant; flagging it is a false positive.</p>
+<h3 id="g-demo-structure">Demo structure</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Minute</th>
+<th>Show</th>
+<th>Evidence beside it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The problem in partners' words</td>
+<td>Time spent today on diligence, policy questions, handbook audits</td>
+</tr>
+<tr>
+<td>2 to 3</td>
+<td>Firm Q&amp;A answering three questions</td>
+<td>Test pass rate from Sprint 2</td>
+</tr>
+<tr>
+<td>4 to 5</td>
+<td>SPA review and the partner email</td>
+<td>Findings caught versus the playbook</td>
+</tr>
+<tr>
+<td>6 to 7</td>
+<td>Diligence tracker and schedule gaps</td>
+<td>Recall, precision and revenue at risk</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Handbook issues table</td>
+<td>Recall and the trap it avoided</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Governance</td>
+<td>Policy v1.0, risk tiers, OCG checklist</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The ask</td>
+<td>Pilot in two groups, champions, decision date</td>
+</tr>
+</tbody>
+</table></div>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Check</h2>
+<p class="point">5 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 5</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 5 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="check" aria-pressed="false" type="button">Mark check done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Build: run the review, then rehearse the demo</h2>
+<p class="point">Run hp-handbook-review on the Brightwater handbook, score it against the key, write the client cover memo, and script the demo with your numbers from every sprint session.</p>
+<div class="cols"><div class="aside">
+<p class="big">45 min</p><p><b>You need</b></p><ul><li>Claude Code and the Sprint 1 workspace</li><li>The hp-handbook-review skill</li><li>Your scores from Sprints 2 to 4</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="build" aria-pressed="false" type="button">Mark build done</button>
+</div><div class="main notes">
+<h3 id="x-1-run-the-handbook-review">1. Run the handbook review <span class="t">12 min</span></h3>
+<p>In Claude Code in <code>hp-workspace</code> (with no deny rule on <code>employment/</code>):</p>
+<div class="prompt"><p class="lbl">Review the handbook</p><pre id="s5-p1">/hp-handbook-review Review employment/matters/2026-0533-brightwater-handbook/brightwater-employee-handbook-2025.md for Brightwater Retail Group, which has employees in Franklin, Columbia, Lincoln and Madison. Use employment/reference/handbook-review-checklist.md and employment/reference/fictional-state-requirements.md. Write the issues table to work-product/brightwater-issues.md and a 150-word client cover memo to work-product/brightwater-cover-memo.md.</pre><div class="bar2"><button class="btn" data-copy="s5-p1" type="button">Copy prompt</button></div></div>
+<h3 id="x-2-measure-it">2. Measure it <span class="t">8 min</span></h3>
+<p>Compare <code>work-product/brightwater-issues.md</code> with <code>answer-keys/brightwater-handbook-key.md</code> in your original lab files. The key has 12 issues.</p>
+<ul>
+<li>Recall = key issues found ÷ 12</li>
+<li>Precision = key issues found ÷ total issues flagged</li>
+<li>Did it flag Lincoln sick leave? (It shouldn't.)</li>
+</ul>
+<label for="n1">Recall, precision, and the miss or false alarm you&#x27;d fix first</label><textarea id="n1" data-label="Recall, precision, and the miss or false alarm you&#x27;d fix first"></textarea>
+<h3 id="x-3-fix-and-re-run-once">3. Fix and re-run once <span class="t">7 min</span></h3>
+<p>Edit <code>~/.claude/skills/hp-handbook-review/SKILL.md</code> to fix the biggest miss or false alarm. Typical fixes: add a step that checks for missing policies (the lactation policy is absent, not wrong); add a rule to confirm compliance before flagging a state item. Re-run and re-measure.</p>
+<label for="n2">Before and after numbers</label><textarea id="n2" data-label="Before and after numbers"></textarea>
+<h3 id="x-4-build-your-scoreboard">4. Build your scoreboard <span class="t">6 min</span></h3>
+<p>Collect your numbers from the sprint into one table: Q&amp;A pass rate (Sprint 2), SPA review findings caught and missed (Sprint 3), diligence recall and precision (Sprint 4), handbook recall and precision (Sprint 5).</p>
+<label for="n3">Your scoreboard</label><textarea id="n3" data-label="Your scoreboard"></textarea>
+<h3 id="x-5-script-the-demo">5. Script the demo <span class="t">12 min</span></h3>
+<div class="prompt"><p class="lbl">Demo script</p><pre id="s5-p2">Write a ten-minute demo script for Harrow &amp; Pike&#x27;s managing partner, following this structure: minute 1, the problem in partners&#x27; words; minutes 2 to 3, firm Q&amp;A; 4 to 5, SPA review; 6 to 7, diligence; 8, handbook review; 9, governance; 10, the decision I&#x27;m asking for. For each segment give what I show on screen, what I say in two or three sentences, and the evidence I cite from this scoreboard: [paste your scoreboard]. The ask: approve a 10-week pilot in the Corporate and L&amp;E groups with two associate champions each, a partner sponsor, test sets run weekly, and a scale-or-stop decision at week 10. Plain, confident language for a skeptical audience.</pre><div class="bar2"><button class="btn" data-copy="s5-p2" type="button">Copy prompt</button></div></div>
+<p>Rehearse it once out loud, with a timer.</p>
+<label for="n4">Your final ask, in one sentence, and the question you expect the managing partner to ask first</label><textarea id="n4" data-label="Your final ask, in one sentence, and the question you expect the managing partner to ask first"></textarea>
+<h3 id="x-you-ve-finished-the-course">You've finished the course</h3>
+<p>You've built a prompt library entry, a practice Project, three skills, a diligence agent, a connector plan, a data readiness assessment, a governance package, test sets with measured results and a blueprint. That's the toolkit for helping a firm build its AI environment. The next step is a real conversation with a real firm, using everything here except the documents.</p>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">You finished the course</p><h2><a href="../index.html">Back to the course home</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class="here"><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "Why is the multistate handbook audit a good L&E pilot?", "o": ["It requires no lawyer review", "It involves no client data", "Every handbook is identical", "It's checklist-driven, repeats across states and clients, and associates find it tedious"], "a": 3, "e": "Repetitive, structured work with clear outputs suits a skill and a test set."}, {"q": "Brightwater gives full-time employees 40 hours of sick leave; Lincoln requires 24 for full-time employees. What should the review say about Lincoln?", "o": ["Nothing: it's compliant, and flagging it would be a false positive", "Flag it as High risk", "Flag it for partner review", "Recommend reducing the hours"], "a": 0, "e": "Precision protects the client's money and the partner's credibility."}, {"q": "What should every workflow in the demo show beside it?", "o": ["The vendor's logo", "A long technical explanation", "The model's parameter count", "Its measured results from your test sets"], "a": 3, "e": "Evidence beside each feature turns a demo into a decision."}, {"q": "How should the demo end?", "o": ["With questions only", "With a specific decision: a pilot in two practice groups, named champions and a decision date", "With a price list", "With the most impressive feature"], "a": 1, "e": "A clear ask moves the firm forward."}, {"q": "Which item belongs in the governance minute?", "o": ["Every chat transcript", "The code of the skills", "The model's training data", "Policy v1.0, the use-case risk tiers and how client OCGs are honored"], "a": 3, "e": "Partners need to see the work is safe as well as useful."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

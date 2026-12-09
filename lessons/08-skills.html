@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills for Law Firms</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Skills: packaging firm know-how. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l8">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Building blocks, lesson 8 of 14</b></p>
+<div class="head"><div><h1>Skills: packaging firm know-how</h1><p class="lede">A skill is a folder of instructions, examples and reference files that Claude loads on its own when a task matches. It&#x27;s how a tested prompt and a playbook become a reusable firm workflow.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>43</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:4" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:8" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:26" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>4 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>8 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>26 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">From prompt to skill</h2><p class="ptitle">How a tested prompt becomes a firm workflow</p><ol class="flow" style="--n:6"><li class=""><b>Tested prompt</b>The Lesson 2 prompt that works on more than one clause</li><li class="hot"><b>SKILL.md</b>Name, description, steps, format, rules, one example</li><li class=""><b>Reference files</b>The playbook, loaded only when needed</li><li class=""><b>Package</b>Zip the folder; the folder is the zip&#x27;s root</li><li class=""><b>Test triggers</b>Does it load when it should, and only then?</li><li class=""><b>Govern</b>Owner, version, test set, change log</li></ol><p class="note">The description decides when the skill fires. Write it like a docket entry.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: from prompt to playbook skill</h2>
+<p class="point">What a skill is, how Claude decides to load one, why the description line matters most, and how a firm governs a skill library.</p>
+<div class="cols"><div class="aside">
+<p class="big">4 min</p><p>Single narrator, about 600 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>In Lesson 2 you built a prompt that reviews indemnification clauses against Harrow &amp; Pike&#x27;s playbook. It works. Now picture two hundred associates using it. Half paste an old version. A quarter forget the playbook. Someone improves it and the improvement lives in their own notes. That&#x27;s the problem skills solve.</p>
+<h3>What a skill is</h3>
+<p>A skill is a folder. Inside is a file called SKILL.md: a short header with a name and a description, then plain instructions, the steps, the output format, the rules and an example. The folder can also hold reference files, such as the playbook, and even scripts that Claude can run.</p>
+<p>The clever part is how it loads. Claude always sees the name and description of every enabled skill, which costs almost nothing. When a request matches a description, Claude reads the full instructions. Only if the instructions point to a reference file and the task needs it does Claude open that file. Anthropic&#x27;s documentation calls this progressive disclosure, and it means a firm can have dozens of skills enabled without cluttering every conversation.</p>
+<h3>Why the description matters most</h3>
+<p>Because Claude decides whether to use a skill from its description, the description is the most important sentence you&#x27;ll write. Too vague, and the skill never fires. Too broad, and it fires on the wrong task. A good description says what the skill does and when to use it, with the words a lawyer would actually type: “Reviews indemnification and limitations provisions in a stock or asset purchase agreement against Harrow &amp; Pike&#x27;s buyer-side playbook. Use when asked to review, mark up or compare an indemnity, basket, cap, survival, sandbagging or fraud provision for a buyer.” Think of it as a docket entry: specific enough that the right matter finds it.</p>
+<h3>Where skills run</h3>
+<p>Skills work across Anthropic&#x27;s products. In the Claude app, you upload a zipped skill folder under Customize, then Skills, and Claude uses it in any chat; this needs code execution turned on. In Claude Code, skills live in a folder on your computer, either personal ones for all your work or project ones inside a matter folder, and you can call them by name with a slash. Developers can also upload skills through the API. And in 2026 Anthropic published legal plugins that bundle skills for contract review and NDA triage, which is a useful model to study before writing your own.</p>
+<h3>Skills versus Projects versus prompts</h3>
+<p>A quick way to keep them straight. A prompt is a one-time assignment. A Project is a place: standing instructions and a shelf of documents for a group of chats. A skill is a procedure: a repeatable way of doing a specific task, which travels with the user into any chat or any matter folder. In practice they combine. The L&amp;E Project from Lesson 7 can hold the references while a handbook-review skill supplies the procedure.</p>
+<h3>Governing a skill library</h3>
+<p>Once skills exist, they need the same care as precedents. Each one needs an owner, a version number, a test set that proves it works, and a change log. On Team and Enterprise plans, administrators can provision skills for the whole organization, which is how a firm makes sure everyone uses the approved version. And skills that include scripts deserve a security review, because a script is code that runs.</p>
+<h3>For the consultant</h3>
+<p>Skills are where your earlier work compounds. The prompt library from Lesson 2 becomes the first batch of skills. The playbooks the practice groups already maintain become reference files. And the test sets you&#x27;ll build in Lesson 13 prove each skill works before rollout. Today you&#x27;ll build the first one.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">Skill anatomy, writing descriptions that trigger reliably, where skills run, and how to manage a firm skill library.</p>
+<div class="cols"><div class="aside">
+<p class="big">8 min</p><p class="toc"><a href="#g-anatomy-of-a-skill-folder">Anatomy of a skill folder</a><br><a href="#g-how-a-skill-loads">How a skill loads</a><br><a href="#g-writing-descriptions-that-trigger-reliably">Writing descriptions that trigger reliably</a><br><a href="#g-where-skills-run">Where skills run</a><br><a href="#g-prompt-project-or-skill">Prompt, Project or skill?</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-for-the-knowledge-manageme">The 60-second version, for the knowledge management director</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<div class="idea"><p><strong>The big idea.</strong> A skill packages a procedure, its rules, its format and its reference material into a folder Claude loads only when the task matches. The description decides when it fires; the test set proves it works.</p></div>
+<h3 id="g-anatomy-of-a-skill-folder">Anatomy of a skill folder</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Part</th>
+<th>Required?</th>
+<th>What it holds</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Folder name</td>
+<td>Yes</td>
+<td>Must match the skill's name</td>
+<td><code>hp-indemnity-review/</code></td>
+</tr>
+<tr>
+<td>SKILL.md header</td>
+<td>Yes</td>
+<td><code>name</code> and <code>description</code> between <code>---</code> lines</td>
+<td>name: hp-indemnity-review</td>
+</tr>
+<tr>
+<td>SKILL.md body</td>
+<td>Yes</td>
+<td>Steps, output format, rules, one example</td>
+<td>Six-column table; quote exactly</td>
+</tr>
+<tr>
+<td>Reference files</td>
+<td>No</td>
+<td>Long material read only when needed</td>
+<td><code>reference/playbook.md</code></td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td>No</td>
+<td>Code Claude can run for deterministic steps</td>
+<td>A script that builds a CSV tracker</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-how-a-skill-loads">How a skill loads</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Stage</th>
+<th>What Claude reads</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Always</td>
+<td>Name and description of every enabled skill</td>
+<td>Tiny</td>
+</tr>
+<tr>
+<td>When a request matches</td>
+<td>The full SKILL.md body</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td>When the steps need it</td>
+<td>Reference files and scripts</td>
+<td>Only when used</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-writing-descriptions-that-trigger-reliably">Writing descriptions that trigger reliably</h3>
+<ul>
+<li>Start with what it does, then “Use when…” with the words users type.</li>
+<li>Name the document types (SPA, APA, handbook) and the clause names (basket, cap, survival).</li>
+<li>Say who it's for (buyer side), so it doesn't fire for seller-side work.</li>
+<li>Avoid generic phrases like “helps with contracts.”</li>
+<li>Test with five prompts that should trigger it and two that shouldn't.</li>
+</ul>
+<h3 id="g-where-skills-run">Where skills run</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Surface</th>
+<th>How to add a skill</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude app (web, desktop)</td>
+<td>Upload a zip under Customize &gt; Skills</td>
+<td>Requires code execution enabled</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>~/.claude/skills/&lt;name&gt;/SKILL.md</code> (personal) or <code>.claude/skills/&lt;name&gt;/SKILL.md</code> in a project folder</td>
+<td>Call by name with <code>/name</code></td>
+</tr>
+<tr>
+<td>Claude API</td>
+<td>Upload through the Skills API</td>
+<td>For firm-built applications</td>
+</tr>
+<tr>
+<td>Team and Enterprise</td>
+<td>Administrators provision skills to the organization</td>
+<td>How firms enforce approved versions</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-prompt-project-or-skill">Prompt, Project or skill?</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Use a…</th>
+<th>When</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>One-off task</td>
+<td>“Summarize this deposition for the partner.”</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>A group of chats needs the same instructions and references</td>
+<td>L&amp;E practice assistant</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>A repeatable procedure should travel into any chat or matter</td>
+<td>Buyer-side indemnity review</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">A skill is just a long prompt.</p><p>It's a package: procedure, format, rules, examples and reference files, loaded only when relevant.</p></div>
+<div class="myth"><p class="m">More skills slow Claude down.</p><p>Only names and descriptions load until a skill is needed.</p></div>
+<div class="myth"><p class="m">If it works for me, it's ready for the firm.</p><p>It needs an owner, a version, a test set and admin provisioning.</p></div>
+<div class="myth"><p class="m">Skills replace the playbook.</p><p>The playbook becomes the skill's reference file. The practice group still owns it.</p></div>
+<div class="myth"><p class="m">Scripts in skills are harmless.</p><p>Scripts are code. Review them like any software.</p></div>
+<h3 id="g-the-60-second-version-for-the-knowledge-manageme">The 60-second version, for the knowledge management director</h3>
+<p class="say" id="l8-say1">Skills are how our playbooks become workflows. Each skill is a folder with step-by-step instructions, the required output format and the playbook as a reference file, and Claude loads it automatically when a lawyer asks for that task. We manage them like precedents: an owner in the practice group, version numbers, a test set that proves each one works, and central provisioning so everyone uses the approved version.</p><button class="btn" data-copy="l8-say1" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>Anthropic, <a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" target="_blank" rel="noopener">How to create custom skills</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/" target="_blank" rel="noopener">Agent Skills overview</a>.</li>
+<li>Claude Code docs, <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a>.</li>
+<li>Anthropic, <a href="https://claude.com/marketplace/plugins/legal" target="_blank" rel="noopener">Legal plugin</a> and the open-source <a href="https://github.com/anthropic-experimental/claude-for-legal" target="_blank" rel="noopener">claude-for-legal repository</a>.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: build Harrow &amp; Pike&#x27;s indemnity-review skill</h2>
+<p class="point">Turn Lesson 2&#x27;s prompt and the buyer playbook into a skill, upload it to Claude, and test that it triggers and performs on two clauses.</p>
+<div class="cols"><div class="aside">
+<p class="big">26 min</p><p><b>You need</b></p><ul><li>Claude Pro on claude.ai, with code execution enabled</li><li>The lab files folder</li><li>A text editor (Notepad, TextEdit in plain-text mode, or VS Code)</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-before-you-start">Before you start</h3>
+<p>You need the lab files on your computer, and code execution turned on in Claude's settings (skills require it). A reference solution is in <code>lab-files/harrow-pike/solutions/skills/hp-indemnity-review/</code> if you get stuck. Try first without looking.</p>
+<h3 id="x-1-make-the-folder">1. Make the folder <span class="t">4 min</span></h3>
+<ol>
+<li>Create a folder named exactly <code>hp-indemnity-review</code>.</li>
+<li>Inside it, create a folder named <code>reference</code>.</li>
+<li>Copy <code>lab-files/harrow-pike/corporate/playbooks/spa-buyer-playbook.md</code> into <code>reference</code> and rename the copy <code>playbook.md</code>.</li>
+</ol>
+<h3 id="x-2-write-skill-md">2. Write SKILL.md <span class="t">10 min</span></h3>
+<p>Create a plain-text file named <code>SKILL.md</code> inside <code>hp-indemnity-review</code>. Start from this skeleton and fill in the parts in capitals, using what you learned in Lesson 2.</p>
+<div class="prompt code"><p class="lbl">SKILL.md skeleton</p><pre id="l8-p2">---
+name: hp-indemnity-review
+description: WRITE ONE OR TWO SENTENCES: WHAT IT DOES, THEN &quot;Use when...&quot; WITH THE WORDS A LAWYER WOULD TYPE.
+---
+
+# Harrow &amp; Pike buyer-side indemnity review
+
+## When to use
+WHO IS THE CLIENT, WHAT DOCUMENT, WHAT TASK.
+
+## Steps
+1. Read reference/playbook.md for items 1 to 8 (basket through exclusive remedy).
+2. QUOTE FIRST: EXTRACT THE CLAUSE LANGUAGE FOR EACH ITEM, INCLUDING ANY DEFINITION THAT MATTERS.
+3. CLASSIFY EACH ITEM: Meets opening position / Within fallback (needs partner approval) / Beyond walk-away / Not addressed.
+4. DRAFT A REDLINE FOR EACH ITEM NOT AT THE OPENING POSITION.
+5. SUMMARIZE FOR THE DEAL PARTNER IN THREE SENTENCES.
+
+## Output format
+DESCRIBE THE TABLE COLUMNS.
+
+## Rules
+- WRITE AT LEAST FOUR RULES (QUOTING, SILENCE, NO MARKET TALK, DON&#x27;T INVENT ISSUES).
+
+## Example row
+WRITE ONE FINISHED ROW SHOWING THE FORM.</pre><div class="bar2"><button class="btn" data-copy="l8-p2" type="button">Copy</button></div></div>
+<label for="n1">Your description line, exactly as written</label><textarea id="n1" data-label="Your description line, exactly as written"></textarea>
+<h3 id="x-3-package-and-upload">3. Package and upload <span class="t">4 min</span></h3>
+<ol>
+<li>Zip the <code>hp-indemnity-review</code> folder itself. On a Mac: right-click the folder, then Compress. On Windows: right-click, Send to, Compressed (zipped) folder. The zip must contain the folder, with SKILL.md inside it.</li>
+<li>In Claude, open Customize, then Skills, and upload the zip. Make sure the skill is turned on.</li>
+</ol>
+<h3 id="x-4-test-that-it-triggers">4. Test that it triggers <span class="t">4 min</span></h3>
+<p>In new chats (outside any Project), send each prompt and check whether Claude used the skill. You'll usually see it mentioned in Claude's thinking or response.</p>
+<div class="prompt"><p class="lbl">Should trigger</p><pre id="l8-p3">We represent the buyer. Mark up this limitations clause against our playbook:
+
+9.4 (a) Sellers shall not be liable until Losses exceed one percent (1%) of the Purchase Price, and then only for the excess. (b) The aggregate liability of Sellers shall not exceed ten percent (10%) of the Purchase Price, except for Intentional Fraud. (c) Representations survive for twelve (12) months. (d) Sellers shall not be liable for any breach of which Buyer had knowledge before Closing.</pre><div class="bar2"><button class="btn" data-copy="l8-p3" type="button">Copy prompt</button></div></div>
+<div class="prompt"><p class="lbl">Should not trigger</p><pre id="l8-p4">Draft a two-paragraph client alert about a new state law requiring paid sick leave for part-time employees.</pre><div class="bar2"><button class="btn" data-copy="l8-p4" type="button">Copy prompt</button></div></div>
+<label for="n2">Did each prompt behave as expected? If not, how did you change the description?</label><textarea id="n2" data-label="Did each prompt behave as expected? If not, how did you change the description?"></textarea>
+<h3 id="x-5-test-quality-on-two-clauses">5. Test quality on two clauses <span class="t">4 min</span></h3>
+<p>Run the skill on the Falcon clause and on Case B from <code>lab-files/harrow-pike/evals/indemnity-review-test-set.md</code>. Compare with the expected findings in that file.</p>
+<details class="key"><summary>what a passing skill does</summary><div><p>On the Falcon clause it finds all eight items, including “Not addressed” for the materiality scrape and the narrow Intentional Fraud definition. On Case B it reports only sandbagging as not addressed and invents nothing. If it adds market commentary, strengthen the rule. If it misses the fraud definition, add a step telling it to find and quote defined terms. Then bump the version: you just maintained a firm asset.</p></div></details>
+<label for="n3">Findings on each clause, and the change you&#x27;d make for v1.1</label><textarea id="n3" data-label="Findings on each clause, and the change you&#x27;d make for v1.1"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class="here"><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "What is the minimum a skill needs?", "o": ["A script and a model", "A folder containing SKILL.md with a name and description in its header", "A playbook file", "A Team plan"], "a": 1, "e": "Everything except SKILL.md is optional. The folder name must match the skill's name."}, {"q": "How does Claude decide to use a skill?", "o": ["The user must always type its name", "It uses every skill on every request", "It asks the administrator", "It matches the request against each enabled skill's description, then reads the full instructions"], "a": 3, "e": "Descriptions are always visible; the body loads when the request matches."}, {"q": "Why put the playbook in a reference file rather than in SKILL.md?", "o": ["The playbook must be hidden from Claude", "SKILL.md can't contain tables", "Long material is read only when the steps need it, keeping everyday use lightweight", "Reference files are encrypted"], "a": 2, "e": "Progressive disclosure keeps context lean and lets the practice group maintain the playbook separately."}, {"q": "Which description is most likely to trigger at the right times?", "o": ["\u201cIndemnity.\u201d", "\u201cThe best legal skill.\u201d", "\u201cHelps lawyers with contracts.\u201d", "\u201cReviews indemnification and limitations provisions in an SPA or APA against Harrow & Pike's buyer-side playbook. Use when asked to review a basket, cap, survival, sandbagging or fraud provision for a buyer.\u201d"], "a": 3, "e": "Specific actions, document types, clause names and side make triggering reliable."}, {"q": "Where do personal skills live in Claude Code?", "o": ["Inside every chat", "In the browser's downloads folder", "On Anthropic's servers only", "`~/.claude/skills/<skill-name>/SKILL.md`"], "a": 3, "e": "Project skills live in `.claude/skills/` inside a project folder."}, {"q": "You zip a skill and the upload fails. What's the most likely packaging mistake?", "o": ["SKILL.md sits at the zip's root instead of inside the skill folder", "The zip is too small", "The description is too specific", "The folder has a reference file"], "a": 0, "e": "The zip should contain the skill folder as its root, with SKILL.md inside it."}, {"q": "How does a skill differ from a Project?", "o": ["Projects can't use skills", "Skills can't contain reference files", "A skill is a repeatable procedure that travels into any chat or matter; a Project is a workspace with standing instructions and documents", "They're identical"], "a": 2, "e": "They combine well: the Project holds references; the skill supplies the procedure."}, {"q": "What makes a skill ready for firm-wide use?", "o": ["A long description", "Being shared in email", "It worked once", "An owner, a version, a passing test set, a change log and administrator provisioning"], "a": 3, "e": "Firm skills are governed like precedents."}, {"q": "Why do skills with scripts need a security review?", "o": ["Bar rules forbid scripts", "Scripts can't run in Claude", "Scripts slow Claude down", "Scripts are code that runs, so they need the review any software gets"], "a": 3, "e": "Treat executable content with the same care as other software."}, {"q": "What did Anthropic publish in 2026 that's useful to study before writing firm skills?", "o": ["Open-source legal plugins that bundle skills for contract review and NDA triage", "A model trained on case law", "A law school curriculum", "A billing system"], "a": 0, "e": "The legal plugins show how playbook-driven review can be packaged."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

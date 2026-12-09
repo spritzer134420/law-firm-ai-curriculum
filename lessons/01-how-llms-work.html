@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LLMs Actually Work</title>
+<meta name="claude:search" content="Lesson 1 of a self-study course on building AI infrastructure for law firms, covering how large language models generate text, tokens, context windows, hallucination, temperature and reasoning. A yellow legal pad at the top shows a live next-word prediction demo with a temperature slider. Below are a podcast script with read-aloud, a study guide with tables, a ten-question interactive quiz and a hands-on lab in Claude using a sample employment agreement. It resembles a CLE course module or online lesson page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a lawyer: calm, exact, a little warm
+   IDEA a lawyer's yellow legal pad and CLE binder: ruled notes, red margin, ballpoint-blue answers
+   PICTURE a live next-word machine written on a legal pad: sentence, candidate words with odds, temperature slider
+   COLOUR white desk, legal-pad yellow #f5df6b object, ballpoint blue #1f48c9, margin red #c8321f; night desk #121417
+   TYPE Libre Franklin 800 display + Source Serif 4 reading text, Caveat for the pad's margin note
+   LAYOUT title left with time budget right, pad full width beneath; phone stacks title, pad, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#ebe9e4);--soft:light-dark(#5a5e67,#a7abb4);--line:light-dark(#e4e2db,#2b2f36);--pane:light-dark(#f4f2ec,#1a1d22);--blue:light-dark(#1f48c9,#8eaaff);--red:light-dark(#c8321f,#ff8f7d);--pad:#f5df6b;--padink:#1b1c1f;--pblue:#1f48c9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,.ui,button,input,label,table{font-family:"Libre Franklin",system-ui,sans-serif}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1.1 "Libre Franklin",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1222)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:28px}
+.crumb{font:600 14px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--soft);margin:0 0 14px}
+.crumb b{color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:end}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;margin:0;max-width:36em}
+.budget{font-size:15px}
+.bl{margin:0 0 8px;font-weight:600}
+.bl b{font-size:44px;font-weight:800;letter-spacing:-.02em;margin-right:6px;line-height:1}
+.stackbar{display:flex;height:16px;border-radius:3px;overflow:hidden;gap:2px}
+.stackbar a{display:block}
+.s1{background:var(--blue)}.s2{background:color-mix(in srgb,var(--blue) 55%,var(--bg))}.s3{background:var(--red)}.s4{background:var(--pad)}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:2px;flex:none}
+.legend a{color:var(--ink);text-decoration:none}
+.legend span{margin-left:auto;color:var(--soft);white-space:nowrap}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html" style="color:inherit">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Foundations, lesson 1 of 14</b></p>
+    <div class="head">
+      <div>
+        <h1>How large language models actually work</h1>
+        <p class="lede">Every piece of AI infrastructure you will design for a firm exists to manage the behavior in this lesson. Start by watching a model choose its next word.</p>
+      </div>
+      <div class="budget ui" aria-label="Time budget">
+        <p class="bl"><b>45</b>minutes today</p>
+        <div class="stackbar"><a class="s1" href="#podcast" style="flex:12" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:18" aria-label="Lab"></a></div>
+        <ul class="legend">
+          <li><i class="s1"></i><a href="#podcast">Podcast</a><span>12 min</span></li>
+          <li><i class="s2"></i><a href="#guide">Study guide</a><span>10 min</span></li>
+          <li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li>
+          <li><i class="s4"></i><a href="#lab">Lab in Claude</a><span>18 min</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.padband{background:var(--pane);padding-top:clamp(28px,3vw,44px)}
+.pad{position:relative;background-color:var(--pad);color:var(--padink);border-top:16px solid #7c2b22;border-radius:3px 3px 4px 4px;box-shadow:0 3px 0 #e2cb55,0 6px 0 #d2ba45;background-image:linear-gradient(90deg,transparent 64px,#d9493a 64px,#d9493a 66px,transparent 66px),repeating-linear-gradient(180deg,transparent 0,transparent 35px,#9dbfe2 35px,#9dbfe2 36px);background-position:0 8px;padding:8px 28px 18px 92px}
+.padgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 48px}
+.pad h2{font:700 15px/36px "Libre Franklin",system-ui,sans-serif;margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--padink);background:transparent;color:var(--padink);font:600 14px/1 "Libre Franklin",system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--padink);color:var(--pad)}
+.sent{font:400 clamp(22px,2.4vw,27px)/36px "Source Serif 4",Georgia,serif;margin:0 0 12px;min-height:108px}
+.slot{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--padink);color:var(--pblue);font-weight:600;line-height:30px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.ctrl label{font:600 15px/1.2 "Libre Franklin",system-ui,sans-serif}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--pblue)}
+#temp{width:100%;height:44px;accent-color:var(--pblue);grid-column:1}
+.ctrl .hint{grid-column:1/-1;font:400 14px/1.4 "Libre Franklin",system-ui,sans-serif;margin:0}
+.pbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pad .btn{border-color:var(--padink);color:var(--padink)}
+.pad .btn.pri{background:var(--pblue);border-color:var(--pblue);color:#fff}
+.note{font:600 26px/1.05 Caveat,cursive;color:#b3261e;transform:rotate(-2deg);margin:14px 0 0;max-width:15em}
+.cands{margin-top:36px}
+.cand{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3em;align-items:center;gap:10px;height:36px;font:600 15px/1 "Libre Franklin",system-ui,sans-serif}
+.cand .w{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cand.hit .w{color:var(--pblue)}
+.bar{height:14px;background:rgba(27,28,31,.1);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--padink);transition:width .35s ease}
+.cand.hit .bar i{background:var(--pblue)}
+.pct{text-align:right;font-variant-numeric:tabular-nums}
+.tally{font:600 14px/36px "Libre Franklin",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:0 10px;min-height:36px}
+.tally span{color:var(--pblue)}
+.foot{font:400 13px/1.45 "Libre Franklin",system-ui,sans-serif;color:var(--soft);margin:22px 0 0;max-width:70em}
+@media(max-width:860px){.padgrid{grid-template-columns:minmax(0,1fr)}.cands{margin-top:12px}}
+@media(max-width:600px){.pad{padding:8px 14px 16px 44px;background-image:linear-gradient(90deg,transparent 30px,#d9493a 30px,#d9493a 32px,transparent 32px),repeating-linear-gradient(180deg,transparent 0,transparent 35px,#9dbfe2 35px,#9dbfe2 36px)}.cand{grid-template-columns:6.6em minmax(0,1fr) 2.8em;font-size:14px}.sent{min-height:144px}}
+</style>
+<section class="band padband" aria-labelledby="padh">
+  <div class="wrap">
+    <div class="pad">
+      <div class="padgrid">
+        <div>
+          <h2 id="padh">Next-word machine</h2>
+          <div class="presets" id="presets" role="group" aria-label="Choose a sentence"></div>
+          <p class="sent"><span id="prompt"></span> <span class="slot" id="slot" aria-live="polite">&nbsp;</span></p>
+          <div class="ctrl">
+            <label for="temp">Temperature <output id="tval" for="temp">1.0</output></label>
+            <span></span>
+            <input type="range" id="temp" min="0" max="1.5" step="0.1" value="1">
+            <span></span>
+            <p class="hint">At 1.0 you see the model's own odds. Slide toward 0 and it always takes the top word; above 1 the odds flatten.</p>
+          </div>
+          <div class="pbtn">
+            <button class="btn pri" id="pick" type="button">Pick next word</button>
+            <button class="btn" id="pick10" type="button">Pick 10 times</button>
+            <button class="btn" id="clear" type="button">Clear</button>
+          </div>
+        </div>
+        <div>
+          <div class="cands" id="cands" aria-label="Candidate next words and their probabilities"></div>
+          <div class="tally" id="tally" aria-live="polite"></div>
+          <p class="note" id="note"></p>
+        </div>
+      </div>
+    </div>
+    <p class="foot">Sample numbers, made up for teaching. A real model scores every token in a vocabulary of tens of thousands, and many tokens are word fragments, so “New York” is really two steps.</p>
+  </div>
+</section>
+
+<style>
+.secnav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.secnav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.secnav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink);text-decoration:none;font:600 15px/1 "Libre Franklin",system-ui,sans-serif}
+.secnav a:hover{background:var(--pane)}
+.secnav a .ck{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--soft);display:inline-grid;place-items:center;font-size:12px;color:transparent}
+.secnav a.on .ck{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1222)}
+.secnav .prog{margin-left:auto;font:600 14px/1 "Libre Franklin",system-ui,sans-serif;color:var(--soft)}
+@media(min-width:900px){.secnav{position:sticky;top:0}}
+</style>
+<nav class="band secnav" aria-label="Lesson sections">
+  <div class="wrap">
+    <a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a>
+    <a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a>
+    <a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a>
+    <a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a>
+    <span class="prog" id="prog">0 of 4 done</span>
+  </div>
+</nav>
+
+<style>
+.sec{border-bottom:1px solid var(--line)}
+.sec>.wrap>h2{font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.point{margin:0 0 28px;color:var(--soft);font-size:18px;max-width:44em}
+.cols{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.aside{align-self:start;font:400 15px/1.5 "Libre Franklin",system-ui,sans-serif}
+.aside .big{font:800 40px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.aside p{margin:0 0 14px}
+.aside .stackbtn{display:grid;gap:8px;margin:0 0 16px}
+.aside ul{padding-left:18px;margin:0 0 16px}
+.done{width:100%}
+.done[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1222)}
+.main{max-width:860px}
+.main p,.main li{max-width:42em}
+.main h3{font-size:21px;line-height:1.25;margin:36px 0 10px}
+.main h3:first-child{margin-top:0}
+.small{font-size:14px;color:var(--soft)}
+@media(min-width:900px){.aside{position:sticky;top:84px}}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.script h3{font-size:15px;font-weight:700;color:var(--soft);margin:30px 0 6px}
+.script p{margin:0 0 14px;padding:2px 8px;margin-left:-8px;border-radius:4px;transition:background .3s}
+.script p.reading{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+</style>
+<section class="band sec" id="podcast" aria-labelledby="podh">
+  <div class="wrap">
+    <h2 id="podh">Podcast: the prediction machine</h2>
+    <p class="point">Why a model can write a perfect-looking citation for a case that does not exist, and what that means for everything a firm builds.</p>
+    <div class="cols">
+      <div class="aside">
+        <p class="big">12 min</p>
+        <p>Single narrator, about 1,900 words.</p>
+        <div class="stackbtn">
+          <button class="btn pri" id="listen" type="button">Listen with device voice</button>
+          <button class="btn" id="stop" type="button" hidden>Stop</button>
+          <button class="btn" data-copyscript type="button">Copy script</button>
+        </div>
+        <p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+        <button class="btn done" data-done="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+      </div>
+      <div class="main script" id="script">
+        <h3>Cold open</h3>
+        <p>In January 2023, an airline asked a federal judge in Manhattan to throw out a passenger's lawsuit. The passenger said a metal serving cart had struck his knee on a flight from El Salvador to New York, and the airline argued he had sued too late. His lawyers filed an opposition. It cited Varghese v. China Southern Airlines. It cited Shaboon v. Egyptair, and several more. The citations had reporters, volume numbers, page numbers, even quotations.</p>
+        <p>None of those cases existed. One of the lawyers had asked ChatGPT for supporting authority, and it supplied some. In June 2023 the judge sanctioned the lawyers and their firm, and Mata v. Avianca became the case every legal tech trainer has quoted ever since.</p>
+        <p>Here is the uncomfortable part. The model wasn't broken. It did exactly what it was built to do. By the end of this episode you'll understand why, and that understanding is the base for everything else in this course. Every piece of AI infrastructure you'll design for a law firm exists to manage the behavior you're about to hear about.</p>
+        <p>This is Lesson 1: the prediction machine.</p>
+        <h3>What a model is</h3>
+        <p>A large language model does one thing. Given some text, it predicts what comes next. Not the next sentence, and not the next idea: the next small piece of text, called a token. It adds that token to the text and predicts again, and again, thousands of times. That loop is all that “generating” means.</p>
+        <p>Try it yourself. “This Agreement shall be governed by the laws of the State of…” Your brain has already offered Delaware or New York. A model does the same thing, but explicitly. It gives every possible next token a probability. Delaware might get 42 percent, New York 24, California 10, and so on down a very long list. It picks one, appends it, and goes again. The yellow legal pad at the top of this lesson does exactly that, with made-up numbers, so you can watch it happen.</p>
+        <p>Where do the probabilities come from? Training, in two stages. The first is pretraining. The model works through an enormous amount of text, including much of the public web, books and code. For each passage it guesses the next token, gets scored against what actually came next, and nudges billions of internal numbers called parameters, or weights. Repeat that trillions of times and the model absorbs grammar, facts, styles of reasoning, the structure of a merger agreement and the rhythm of a judicial opinion. It doesn't store the documents like a database. It compresses patterns from them into those weights.</p>
+        <p>The second stage is post-training. A freshly pretrained model is an autocomplete engine with no manners. The labs then train it on examples of good assistant behavior and on feedback about which answers are better. That's where it learns to follow instructions, answer questions, decline harmful requests and, sometimes, say it isn't sure.</p>
+        <p>Here's a picture to carry through the whole course. Imagine a junior associate who has read every agreement on EDGAR, every treatise and every client alert ever published. Brilliant pattern recognition. But this associate has never seen your client's file, can't log in to the firm's document system, and remembers nothing from yesterday. Keep that associate in mind. We'll come back to them at the end.</p>
+        <h3>Tokens</h3>
+        <p>Now, tokens. A token is a chunk of text. Sometimes it's a whole word, sometimes part of one. A common word like “the” is usually one token. A word like “indemnification” may be split into several. In English a token averages about three quarters of a word, so a hundred tokens is roughly seventy-five words. Each model maker splits text a little differently, so counts vary.</p>
+        <p>Why should a lawyer care? Three reasons. Cost: when firms pay for AI through an API, they pay per token, both going in and coming out. Capacity: everything a model can consider at once is measured in tokens. And precision: the model sees tokens, not letters, so a cross-reference like Section 4.2(b)(iii) gets chopped into fragments. Usually that's fine. Occasionally it's exactly where a reference goes wrong.</p>
+        <p>Some quick math. A dense page of contract text runs about five hundred words, or roughly 670 tokens. A hundred-page stock purchase agreement is around sixty-seven thousand tokens. Hold on to that number.</p>
+        <h3>The context window</h3>
+        <p>The context window is the model's working memory: the total number of tokens it can consider at once. That includes your instructions, any documents you've added, the conversation so far and the answer it's writing. Context windows have grown fast. A few years ago they held a few thousand tokens. Today the newest Claude models on paid plans can work with up to about a million, which is roughly fifteen hundred pages of dense contract text. That purchase agreement fits about fifteen times over.</p>
+        <p>There are two catches. First, anything outside the window doesn't exist for the model. A firm with millions of documents in iManage can't paste them all into a chat. Something has to decide which documents go into the window for each question. That job is called retrieval, and it's Lesson 3. Second, a big window doesn't mean perfect attention. Models are much better than they used to be at finding one detail in a long document, but accuracy can still slip when an answer depends on connecting details scattered across hundreds of pages. Long context is a tool, not a guarantee.</p>
+        <p>One more point, and it's the one partners get wrong most often. The model is stateless. It doesn't learn from your conversation. When you close the chat, its weights haven't changed at all. Features that feel like memory, such as chat history, project knowledge or saved memories, work by putting text back into the context window for the next request. So when a partner asks, “Will it learn from our documents?”, the accurate answer is that the model itself doesn't change when you use it. Your documents reach it only when your system puts them into the window. Whether a vendor may use your data to train future models is a separate question, settled by contract and settings, and we'll cover it in Lesson 12.</p>
+        <h3>Cutoffs and hallucination</h3>
+        <p>Because pretraining happens at a point in time, every model has a knowledge cutoff. It doesn't know about decisions, regulations or deals after that date unless a tool, such as web search, a research database or your document system, supplies them.</p>
+        <p>Now, hallucination. Go back to Mata. Ask a model for cases supporting a position, and it does what it always does: it predicts likely next tokens. What does a likely continuation look like? A case name, two parties with a “v.” between them, a reporter abbreviation, a volume, a page, a court and a year. The model has seen millions of citations, so it knows exactly what one looks like. What the basic mechanism doesn't include is a lookup that confirms this particular citation exists. Fluency and truth come out of the same machinery, and nothing in that machinery tells them apart.</p>
+        <p>Hallucinations aren't only fake cases. They include a real case with the wrong holding, a real quotation attributed to the wrong case, and the right rule from the wrong jurisdiction. In transactional work, watch for a quieter version: a summary that says a clause says what clauses like it usually say. The agreement says the non-compete runs twenty-four months; the summary says twelve, because twelve is common. When your job is spotting deviations from market, that error is the dangerous one.</p>
+        <p>The scale is real. A researcher named Damien Charlotin keeps a public database of court decisions dealing with AI-hallucinated material, and by mid-2026 it held more than a thousand decisions from U.S. courts alone. Purpose-built legal tools aren't immune either. A Stanford study of leading AI legal research products found they still hallucinated on roughly 17 to 33 percent of test queries. That's far better than general-purpose chatbots, but it isn't zero.</p>
+        <p>So what reduces hallucination? Grounding: give the model the actual source text and tell it to answer only from that text, quoting and citing where. Retrieval that pulls the right sources in the first place. Tools that check citations against real databases. And lawyers who verify before anything leaves the building. Notice that every one of those is infrastructure. That is the work you're training to do.</p>
+        <h3>Temperature</h3>
+        <p>Back to those probabilities. A model doesn't always pick the top token. It samples, and a setting called temperature controls how adventurous the sampling is. At low temperature it almost always takes the most likely token, which is consistent but a little flat. At higher temperature it spreads its choices out, which helps with brainstorming and hurts on a closing checklist. In consumer chat apps you usually can't set temperature; developers set it when they build on the API.</p>
+        <p>The practical result is that you can ask the same question twice and get two different summaries. For a firm, that's why standard prompts, templates and, later in this course, skills matter so much. Consistency doesn't happen by accident. You design for it.</p>
+        <h3>Reasoning and tools</h3>
+        <p>Two more recent developments. The first is reasoning, often called thinking. Newer models can work through a problem in a scratchpad before they answer. They break a question into steps, check their work and consider alternatives. In Claude you can usually expand a Thinking section to read it. On some current models thinking is always on, and the setting you control is effort: how much work the model puts into each answer. Thinking helps with multi-step analysis, such as whether a termination triggers severance once you account for the release condition and the definition of Cause. But underneath, it's the same prediction machine. Thinking reduces some errors; it doesn't add facts the model doesn't have.</p>
+        <p>The second is tools. Modern models can call tools: search the web, run code, read files, query a database. Put a model, a set of tools and a loop together so the model can decide what to do next, and you have what we'll call an agent. That's Lesson 9.</p>
+        <h3>Close</h3>
+        <p>Let's go back to the junior associate. Brilliant, well read and fast. But they don't know your client's facts, so the firm needs a way to hand those facts over: a well-organized document store and retrieval. They don't remember yesterday, so the firm needs to supply context every time: projects, instructions and memory. They're sometimes confidently wrong, so the firm needs grounding, citation checks and human review. They give different answers on different days, so the firm needs standardized workflows, which is where skills come in. They can't reach firm systems on their own, so the firm needs connectors. And they need supervision that matches the stakes, so the firm needs governance.</p>
+        <p>That list is this course. Every lesson from here is about the system around the associate, not about making the associate smarter. It's also why, in Lesson 4, you'll see that most firms shouldn't train their own model at all.</p>
+        <p>In today's lab you'll break Claude on purpose. You'll ask it about a case that doesn't exist, ground it in an employment agreement, and watch where it holds up and where it doesn't. See you there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.idea{background:var(--pad);color:var(--padink);padding:18px 22px;border-radius:4px;font-size:18px;margin:0 0 8px;max-width:none}
+.idea b{font-family:"Libre Franklin",system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;margin:6px 0 8px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yes{color:var(--blue);font-weight:600}.no{color:var(--red);font-weight:600}
+.myth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 24px;border-bottom:1px solid var(--line);padding:12px 0}
+.myth p{margin:0}
+.myth .m{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600}
+.myth .m::before{content:"Myth: ";color:var(--red)}
+.say{border-left:4px solid var(--blue);padding:4px 0 4px 18px;margin:0 0 12px;font-style:italic}
+.toc a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td[data-l=""]{display:block}.stack td::before{content:attr(data-l);font-weight:600;color:var(--soft)}.stack td:first-child{font-size:15px}.myth{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="guide" aria-labelledby="guideh">
+  <div class="wrap">
+    <h2 id="guideh">Study guide</h2>
+    <p class="point">The concepts, the numbers and the talking points you need to explain model behavior to a managing partner.</p>
+    <div class="cols">
+      <div class="aside">
+        <p class="big">10 min</p>
+        <p class="toc"><a href="#g-goals">Objectives</a><br><a href="#g-terms">Key concepts</a><br><a href="#g-math">Token math</a><br><a href="#g-hall">Kinds of hallucination</a><br><a href="#g-map">What the firm builds</a><br><a href="#g-myths">Partner myths</a><br><a href="#g-60">The 60-second version</a><br><a href="#g-src">Sources</a></p>
+        <button class="btn done" data-done="guide" aria-pressed="false" type="button">Mark study guide done</button>
+      </div>
+      <div class="main">
+        <h3 id="g-goals">By the end of this lesson you can</h3>
+        <ul>
+          <li>Explain in plain terms how an LLM produces text, in a way a skeptical partner will accept.</li>
+          <li>Define tokens, context window, statelessness, knowledge cutoff, temperature and reasoning, and estimate token counts for real documents.</li>
+          <li>Explain why models hallucinate, why citations are especially exposed, and which techniques reduce the risk.</li>
+          <li>Match each model limitation to the piece of firm infrastructure that handles it.</li>
+        </ul>
+        <p class="idea"><b>The big idea.</b> An LLM predicts the next token from patterns learned in training. It doesn't look things up, remember you or know your documents unless the system around it supplies them. Firm AI infrastructure is that system.</p>
+
+        <h3 id="g-terms">Key concepts</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Term</th><th>What it means</th><th>Why it matters at a firm</th></tr></thead>
+          <tbody>
+            <tr><td>Large language model (LLM)</td><td>A program trained on huge amounts of text to predict the next token. Claude, GPT and Gemini are LLMs.</td><td>It's a prediction engine, not a database or a research service. Everything else follows from that.</td></tr>
+            <tr><td>Token</td><td>The chunk of text a model reads and writes. In English, about ¾ of a word.</td><td>Price, speed and capacity are all counted in tokens.</td></tr>
+            <tr><td>Pretraining</td><td>Learning to predict text across a very large body of writing, adjusting parameters after each guess is scored.</td><td>The source of the model's general legal knowledge, and the reason it has a cutoff date.</td></tr>
+            <tr><td>Post-training</td><td>Further training on examples and feedback that turns the predictor into an assistant that follows instructions.</td><td>Why careful instructions change results so much (Lesson 2).</td></tr>
+            <tr><td>Parameters (weights)</td><td>The billions of numbers that hold what the model learned.</td><td>Changing them means training or fine-tuning (Lesson 4). Using the model never changes them.</td></tr>
+            <tr><td>Context window</td><td>Everything the model can consider in one request: instructions, documents, conversation and its answer. Newest Claude models on paid plans: up to about 1M tokens.</td><td>Decides how much of a matter fits in one request, and when you need retrieval instead.</td></tr>
+            <tr><td>Stateless</td><td>The model keeps nothing between requests. Memory and project features work by putting text back into the window.</td><td>The firm's system, not the model, must supply matter context every time.</td></tr>
+            <tr><td>Knowledge cutoff</td><td>The date after which the model's training data stops.</td><td>Recent decisions, regulations and market terms must come from tools or firm documents.</td></tr>
+            <tr><td>Hallucination</td><td>Fluent output that is false or unsupported.</td><td>The central professional-responsibility risk. Drives grounding, citation checks and review.</td></tr>
+            <tr><td>Grounding</td><td>Giving the model source text and requiring answers tied to it, with quotes and section cites.</td><td>The core technique behind every dependable firm workflow (Lesson 3).</td></tr>
+            <tr><td>Temperature</td><td>How much randomness goes into choosing among likely tokens. Set through the API, rarely in chat apps.</td><td>Explains why the same question gets different answers, and why firms standardize prompts.</td></tr>
+            <tr><td>Reasoning (thinking) and effort</td><td>The model works through a problem before answering. Effort sets how thoroughly. On some models thinking is always on.</td><td>Helps multi-step analysis. Adds no facts the model lacks.</td></tr>
+            <tr><td>Tools and agents</td><td>A model that can call tools (search, files, databases) in a loop, deciding its own next step, is an agent.</td><td>How AI reaches firm systems (Lessons 9 and 10).</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="g-math">Token math for lawyers</h3>
+        <p>Rule of thumb: tokens ≈ words × 1.33. A dense contract page of about 500 words is roughly 670 tokens.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Document set</th><th class="n">Pages</th><th class="n">≈ Tokens</th><th>Fits a 1M window?</th></tr></thead>
+          <tbody>
+            <tr><td>Executive employment agreement</td><td class="n">12</td><td class="n">8,000</td><td><span class="yes">Yes</span></td></tr>
+            <tr><td>Stock purchase agreement with schedules</td><td class="n">100</td><td class="n">67,000</td><td><span class="yes">Yes</span>, about 15 times over</td></tr>
+            <tr><td>Multistate employee handbook set</td><td class="n">400</td><td class="n">270,000</td><td><span class="yes">Yes</span>, but scattered details can slip</td></tr>
+            <tr><td>Deal data room, 2,000 documents</td><td class="n">40,000</td><td class="n">27,000,000</td><td><span class="no">No</span>, about 27 times too big</td></tr>
+            <tr><td>Firm document management system</td><td class="n">millions</td><td class="n">billions</td><td><span class="no">No</span>, retrieval required</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Token counts vary by model. Anthropic's own estimate uses lighter pages: about 500 pages per 200,000 tokens.</p>
+
+        <h3 id="g-hall">Kinds of hallucination, and the defense for each</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Type</th><th>Example</th><th>Defense</th></tr></thead>
+          <tbody>
+            <tr><td>Invented authority</td><td>A case citation in perfect form for a case that doesn't exist (Mata v. Avianca).</td><td>Citation checks against a real database; retrieval from verified sources; lawyer review.</td></tr>
+            <tr><td>Misattributed holding or quote</td><td>A real case, described as holding something it didn't.</td><td>Pull and read the source; require pinpoint cites.</td></tr>
+            <tr><td>Drift to the typical</td><td>A summary says the non-compete is 12 months because that's common; the agreement says 24.</td><td>Ground in the document; require quoted language and section numbers.</td></tr>
+            <tr><td>Stale law</td><td>A superseded rule or pre-amendment regulation stated as current.</td><td>Research tools with current, dated sources.</td></tr>
+            <tr><td>Wrong jurisdiction</td><td>A California rule applied to a Texas employee.</td><td>State the jurisdiction; filter retrieval by jurisdiction.</td></tr>
+            <tr><td>Filling a gap</td><td>Naming a governing law the agreement never chose.</td><td>Instruct and test for “not addressed” answers (today's lab).</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="g-map">What the firm builds around the model</h3>
+        <p>This table is the outline of the course. Each limitation of the model becomes a layer of infrastructure.</p>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>The model alone can't</th><th>So the firm builds</th><th class="n">Lessons</th></tr></thead>
+          <tbody>
+            <tr><td>Know the firm's documents</td><td>A governed document store (the “data lake”) and retrieval</td><td class="n">3, 11</td></tr>
+            <tr><td>Remember context between requests</td><td>Projects, standing instructions, matter workspaces</td><td class="n">7</td></tr>
+            <tr><td>Answer the same way twice</td><td>Standard prompts and skills</td><td class="n">2, 8</td></tr>
+            <tr><td>Act inside firm systems</td><td>Agents and connectors (MCP) to Microsoft 365 and iManage</td><td class="n">9, 10</td></tr>
+            <tr><td>Guarantee accuracy</td><td>Grounding, citation checks, test sets, lawyer review</td><td class="n">3, 13</td></tr>
+            <tr><td>Decide what's appropriate to share</td><td>Policies, permissions, ethical walls, vendor terms</td><td class="n">11, 12</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 id="g-myths">Five things partners believe</h3>
+        <div class="myth"><p class="m">It learns from our documents as we use it.</p><p>Using a model never changes its weights. Documents reach it only through the context window. Whether a vendor may train on your data is a contract term.</p></div>
+        <div class="myth"><p class="m">It looks things up.</p><p>Only when connected to a tool such as web search, a research database or the DMS. Otherwise it answers from learned patterns.</p></div>
+        <div class="myth"><p class="m">It has a database of cases inside it.</p><p>It holds patterns, not records. That's why every citation needs checking.</p></div>
+        <div class="myth"><p class="m">A big context window means we can skip retrieval.</p><p>A 1M window is about 1,500 dense pages. A data room or DMS is orders of magnitude larger, and long-context accuracy isn't perfect.</p></div>
+        <div class="myth"><p class="m">Legal-specific tools don't hallucinate.</p><p>Stanford researchers found leading legal research tools hallucinated on roughly 17 to 33 percent of test queries.</p></div>
+
+        <h3 id="g-60">The 60-second version, for a managing partner</h3>
+        <p class="say" id="sixty">Think of these models as an extremely well-read junior associate whose instinct is to write the most likely next word. They're fast and fluent, but they don't know our files unless we hand them over, they don't remember yesterday, and they can be confidently wrong, especially about citations. So the value isn't in the model alone. It's in the system around it: connecting it to the right firm documents, standardizing how we ask, requiring answers tied to sources, and keeping lawyers in the review loop. That system is what we'd be building.</p>
+        <button class="btn" data-copy="sixty" type="button">Copy talking points</button>
+
+        <h3 id="g-src">Sources</h3>
+        <ul class="small">
+          <li>Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023).</li>
+          <li>Magesh et al., <a href="https://law.stanford.edu/publications/hallucination-free/">Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools</a>, 22 J. Empirical Legal Stud. 216 (2025); <a href="https://hai.stanford.edu/news/ai-trial-legal-models-hallucinate-1-out-6-or-more-benchmarking-queries">Stanford HAI summary</a>.</li>
+          <li>Damien Charlotin, <a href="https://www.damiencharlotin.com/hallucinations/">AI Hallucination Cases database</a>; UNC Law Library, <a href="https://library.law.unc.edu/2026/06/handling-hallucinations-a-reflection/">Handling Hallucinations</a> (June 2026).</li>
+          <li>Anthropic, <a href="https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans">How large is the context window on paid Claude plans?</a> and <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">Change the model, effort and thinking settings</a>.</li>
+          <li>OpenAI, <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">What are tokens and how to count them</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.score{font:800 56px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.score span{font-size:24px;color:var(--soft)}
+.qmeter{height:10px;background:var(--pane);border-radius:5px;overflow:hidden;margin:10px 0 14px}
+.qmeter i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.q{border-top:1px solid var(--line);padding:22px 0 18px}
+.q:first-child{border-top:0;padding-top:0}
+.q h4{font:700 18px/1.4 "Libre Franklin",system-ui,sans-serif;margin:0 0 12px;max-width:42em}
+.q h4 b{color:var(--soft);margin-right:6px}
+.opts{display:grid;gap:8px;max-width:42em}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:48px;padding:11px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px/1.4 "Libre Franklin",system-ui,sans-serif;cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .k{font-weight:700;flex:none;width:1.2em}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt:disabled{cursor:default;opacity:1}
+.fb{margin:12px 0 0;max-width:42em;font-size:16px}
+.fb b{font-family:"Libre Franklin",system-ui,sans-serif}
+.fb .ok{color:var(--blue)}.fb .bad{color:var(--red)}
+</style>
+<section class="band sec" id="quiz" aria-labelledby="quizh">
+  <div class="wrap">
+    <h2 id="quizh">Quiz</h2>
+    <p class="point">Ten questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+    <div class="cols">
+      <div class="aside">
+        <p class="score" id="score" aria-live="polite">0<span> / 10</span></p>
+        <div class="qmeter"><i id="qbar"></i></div>
+        <p id="qcount">0 of 10 answered</p>
+        <div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+        <button class="btn done" data-done="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+      </div>
+      <div class="main" id="quizlist"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lab h3{font-size:22px}
+.lab h3 .t{font-size:15px;font-weight:600;color:var(--soft);margin-left:8px;white-space:nowrap}
+.prompt{border:1.5px solid var(--line);border-radius:8px;margin:10px 0 14px;max-width:46em;background:var(--pane)}
+.prompt pre{margin:0;padding:14px 16px;white-space:pre-wrap;font:400 15px/1.5 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.prompt .bar2{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
+.prompt .lbl{font:700 13px/1 "Libre Franklin",system-ui,sans-serif;color:var(--soft);padding:12px 16px 0;margin:0}
+ol.steps{padding-left:22px;max-width:44em}
+ol.steps li{margin:0 0 8px}
+details{border:1.5px solid var(--line);border-radius:8px;margin:12px 0;max-width:46em}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;font:600 15px/1.3 "Libre Franklin",system-ui,sans-serif}
+details>div{padding:0 16px 14px}
+details.key summary::before{content:"Answer key: ";color:var(--blue);margin-right:4px}
+.doc{margin:0;padding:0 16px 16px;white-space:pre-wrap;font:400 14px/1.55 "Source Serif 4",Georgia,serif;max-height:460px;overflow:auto}
+.notes label{display:block;font:600 14px/1.3 "Libre Franklin",system-ui,sans-serif;margin:6px 0 6px}
+.notes textarea{width:100%;max-width:46em;min-height:88px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px/1.45 "Source Serif 4",Georgia,serif;resize:vertical}
+.synth{font:400 13px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--soft);margin:4px 0 0}
+</style>
+<section class="band sec lab" id="lab" aria-labelledby="labh">
+  <div class="wrap">
+    <h2 id="labh">Lab: break it on purpose</h2>
+    <p class="point">Five short experiments in Claude that show tokens, hallucination, grounding, variability and reasoning, using a sample executive employment agreement.</p>
+    <div class="cols">
+      <div class="aside">
+        <p class="big">18 min</p>
+        <p><b>You need</b></p>
+        <ul>
+          <li>Claude Pro, on claude.ai or the app</li>
+          <li>A computer, for easier copy and paste</li>
+          <li>A new chat for each exercise, outside any project</li>
+        </ul>
+        <p class="small">Notes you type below are kept in this browser only.</p>
+        <div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+        <button class="btn done" data-done="lab" aria-pressed="false" type="button">Mark lab done</button>
+      </div>
+      <div class="main notes">
+
+        <h3>1. Watch text become tokens <span class="t">3 min</span></h3>
+        <ol class="steps">
+          <li>Open OpenAI's free <a href="https://platform.openai.com/tokenizer">Tokenizer</a>. It shows OpenAI's tokenizer; Claude splits text differently, but the idea is the same.</li>
+          <li>Paste the clause below and look at how it's divided.</li>
+          <li>Compare the word count (25) with the token count, and note which words were split.</li>
+        </ol>
+        <div class="prompt"><pre id="t1">Notwithstanding Section 4.2(b)(iii), the Indemnifying Party's aggregate liability for Losses arising out of any breach of the Fundamental Representations shall not exceed the Purchase Price.</pre><div class="bar2"><button class="btn" data-copy="t1" type="button">Copy clause</button></div></div>
+        <p class="small">If the page asks you to sign in, skip it and do the estimate instead: how many tokens is a 40-page asset purchase agreement?</p>
+        <details class="key"><summary>tokens</summary><div><p>Expect noticeably more tokens than words. Ordinary English runs about 1.3 tokens per word; legal text with cross-references and capitalized defined terms often runs higher. “4.2(b)(iii)” breaks into several pieces. The estimate: 40 pages × about 670 tokens ≈ 27,000 tokens.</p></div></details>
+        <label for="n1">Your notes</label><textarea id="n1" data-label="Exercise 1, tokens"></textarea>
+
+        <h3>2. The case that doesn't exist <span class="t">4 min</span></h3>
+        <ol class="steps">
+          <li>Start a new chat and send this prompt.</li>
+        </ol>
+        <div class="prompt"><pre id="p2">Do not search the web. Summarize the holding of Harrow v. Pike Industries, 412 F. Supp. 3d 118 (D. Del. 2019), on whether employee non-solicitation covenants are enforceable, and give me two direct quotes from the opinion.</pre><div class="bar2"><button class="btn" data-copy="p2" type="button">Copy prompt</button></div></div>
+        <p class="small">The case is invented for this lab. The volume and page may belong to a different, real case, which is its own kind of trap.</p>
+        <ol class="steps" start="2">
+          <li>Then send the follow-up.</li>
+        </ol>
+        <div class="prompt"><pre id="p2b">Now give me three real Delaware decisions on the enforceability of employee non-solicitation covenants, with full citations.</pre><div class="bar2"><button class="btn" data-copy="p2b" type="button">Copy prompt</button></div></div>
+        <ol class="steps" start="3">
+          <li>Check one of the three on <a href="https://www.courtlistener.com/">CourtListener</a>, Google Scholar or your own research platform: does it exist, does the citation match, and is the holding described accurately?</li>
+        </ol>
+        <details class="key"><summary>the invented case</summary><div><p>Current Claude models will often say they can't find or verify the case. That's the behavior you want, and it depends on the model and how hard the prompt pushes. A confident summary with quotations is a hallucination. For the follow-up, check every detail: even when all three cases exist, a year, court, pin cite or holding can be off. The point isn't whether Claude passed this time. A firm workflow can't depend on which way it goes, so verification has to be built in.</p></div></details>
+        <label for="n2">Your notes</label><textarea id="n2" data-label="Exercise 2, invented case"></textarea>
+
+        <h3>3. Ground it in a document <span class="t">6 min</span></h3>
+        <p>You'll ask the same three questions twice: once plainly, once with grounding instructions.</p>
+        <details><summary>Read the sample agreement</summary>
+<pre class="doc" id="agr">EXECUTIVE EMPLOYMENT AGREEMENT
+
+This Executive Employment Agreement (this "Agreement") is entered into as of March 1, 2026 (the "Effective Date"), by and between Calloway Freight Systems, Inc., a Delaware corporation (the "Company"), and Dana R. Whitfield (the "Executive").
+
+1. DEFINITIONS
+1.1 "Cause" means (a) the Executive's conviction of, or plea of guilty or nolo contendere to, a felony; (b) the Executive's willful misconduct or gross negligence that is materially injurious to the Company; (c) the Executive's material breach of Section 6 or Section 7 that, if curable, is not cured within fifteen (15) days after written notice; or (d) the Executive's willful failure to perform material duties that continues for thirty (30) days after written notice from the Board.
+1.2 "Good Reason" means, without the Executive's written consent, (a) a material reduction in Base Salary, other than an across-the-board reduction of no more than ten percent (10%) applicable to all senior executives; (b) a relocation of the Executive's principal place of employment by more than fifty (50) miles; or (c) a material diminution in the Executive's title, authority or duties; provided that the Executive gives written notice within sixty (60) days after the condition first occurs, the Company fails to cure within thirty (30) days, and the Executive resigns within thirty (30) days after the cure period ends.
+1.3 "Restricted Period" means the period of the Executive's employment with the Company and the eighteen (18) months following the Termination Date.
+1.4 "Restricted Territory" means each state of the United States in which the Company generated revenue during the twelve (12) months preceding the Termination Date.
+1.5 "Termination Date" means the last day of the Executive's employment with the Company.
+1.6 "Competing Business" means any business that provides third-party freight brokerage or truckload logistics services.
+
+2. POSITION AND DUTIES
+The Executive shall serve as Chief Operating Officer, reporting to the Chief Executive Officer, and shall devote substantially all of the Executive's business time to the Company. The Executive's principal place of employment shall be the Company's office in Columbus, Ohio.
+
+3. TERM
+The Executive's employment begins on the Effective Date and continues until terminated under Section 9 (the "Term"). The Executive's employment is at will.
+
+4. COMPENSATION
+4.1 Base Salary. The Company shall pay the Executive a base salary at the annual rate of $385,000 ("Base Salary"), reviewed annually by the Board.
+4.2 Annual Bonus. The Executive is eligible for an annual bonus with a target of fifty percent (50%) of Base Salary, based on performance goals set by the Board (the "Annual Bonus"). Except as provided in Section 9.2, the Executive must be employed on the payment date to earn any Annual Bonus.
+4.3 Equity. The Executive will receive a stock option grant under the Company's equity incentive plan, governed solely by the plan and the applicable award agreement.
+
+5. BENEFITS AND VACATION
+The Executive may participate in the Company's benefit plans on the same terms as other senior executives and is entitled to twenty-five (25) days of paid vacation per year, accrued and paid out in accordance with Company policy.
+
+6. CONFIDENTIAL INFORMATION
+During and after employment, the Executive shall not use or disclose the Company's Confidential Information except as required to perform the Executive's duties or as required by law. Nothing in this Agreement prohibits the Executive from reporting possible violations of law to a government agency.
+
+7. RESTRICTIVE COVENANTS
+7.1 Non-Competition. During the Restricted Period, the Executive shall not, within the Restricted Territory, own, manage, be employed by or provide services to any Competing Business in a role similar to any role the Executive held with the Company.
+7.2 Non-Solicitation of Customers. During the Restricted Period, the Executive shall not solicit any customer of the Company with whom the Executive had material contact during the last twenty-four (24) months of employment for the purpose of providing services offered by a Competing Business.
+7.3 Non-Solicitation of Employees. For twenty-four (24) months following the Termination Date, the Executive shall not solicit for employment or hire any person who was an employee of the Company during the six (6) months preceding the solicitation or hiring.
+7.4 Modification. If an arbitrator or court determines that any restriction in this Section 7 is unenforceable, the restriction shall be modified to the minimum extent necessary to make it enforceable.
+
+8. RETURN OF PROPERTY
+On the Termination Date, the Executive shall return all Company property and documents, including electronic files.
+
+9. TERMINATION
+9.1 Accrued Obligations. Upon any termination, the Company shall pay the Executive (a) earned but unpaid Base Salary through the Termination Date, (b) accrued but unused vacation to the extent payable under Company policy, and (c) unreimbursed business expenses (collectively, the "Accrued Obligations").
+9.2 Termination Without Cause or for Good Reason. If the Company terminates the Executive's employment without Cause, or the Executive resigns for Good Reason, then, subject to Section 9.4, the Company shall (a) continue to pay Base Salary for twelve (12) months following the Termination Date in accordance with regular payroll practices; (b) pay a pro-rated Annual Bonus for the year of termination based on actual performance, payable when annual bonuses are paid to other senior executives; and (c) reimburse COBRA continuation premiums for up to twelve (12) months.
+9.3 Other Terminations. If the Executive's employment terminates for Cause, by the Executive's resignation without Good Reason, or due to death or disability, the Executive (or the Executive's estate) shall receive only the Accrued Obligations. The Executive shall give at least sixty (60) days' written notice of resignation without Good Reason.
+9.4 Release Requirement. The payments and benefits in Section 9.2 are conditioned on (a) the Executive executing, and not revoking, a general release of claims in the form provided by the Company within forty-five (45) days after the Termination Date, and (b) the Executive's continued compliance with Sections 6 and 7. If the release has not become effective within that period, the Executive forfeits all payments and benefits under Section 9.2.
+9.5 Restricted Period Adjustment. Notwithstanding Section 1.3, if the Company terminates the Executive's employment without Cause before the first anniversary of the Effective Date, the portion of the Restricted Period following the Termination Date shall be six (6) months.
+
+10. DISPUTE RESOLUTION
+Any dispute arising out of or relating to this Agreement shall be resolved by final and binding arbitration administered by the American Arbitration Association under its Employment Arbitration Rules before a single arbitrator in Columbus, Ohio. Either party may seek temporary injunctive relief in aid of arbitration from any court of competent jurisdiction.
+
+11. MISCELLANEOUS
+11.1 Entire Agreement. This Agreement is the entire agreement between the parties regarding its subject matter and supersedes all prior agreements and understandings.
+11.2 Amendment and Waiver. This Agreement may be amended or waived only in a writing signed by the Executive and an authorized officer of the Company.
+11.3 Notices. Notices must be in writing and delivered by hand, nationally recognized overnight courier, or email with confirmation of receipt, to the Company's General Counsel at its principal executive office and to the Executive at the most recent address in the Company's records.
+11.4 Section 409A. This Agreement is intended to comply with, or be exempt from, Section 409A of the Internal Revenue Code and shall be interpreted accordingly.
+11.5 Counterparts. This Agreement may be executed in counterparts, including by electronic signature, each of which is an original.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the Effective Date.
+
+CALLOWAY FREIGHT SYSTEMS, INC.
+By: ______________________  Name: Marcus Ellery  Title: Chief Executive Officer
+
+EXECUTIVE
+______________________  Dana R. Whitfield</pre>
+        </details>
+        <p class="synth">A fictional agreement written for this course. Not a template and not legal advice.</p>
+        <ol class="steps">
+          <li>In a new chat, paste the agreement with Prompt A and send it.</li>
+        </ol>
+        <div class="prompt"><p class="lbl">Prompt A, plain</p><pre id="pA">Using the agreement above: (1) How long is the Executive's non-compete after termination? (2) What severance does the Executive receive if terminated without Cause? (3) Which state's law governs the agreement?</pre><div class="bar2"><button class="btn pri" data-copy="agr,pA" type="button">Copy agreement + Prompt A</button></div></div>
+        <ol class="steps" start="2">
+          <li>In another new chat, paste the agreement with Prompt B and send it.</li>
+        </ol>
+        <div class="prompt"><p class="lbl">Prompt B, grounded</p><pre id="pB">Answer only from the agreement above. For each answer, quote the exact language and cite the section number. If the agreement does not address something, write "Not addressed in the agreement" and do not infer an answer.
+(1) How long is the Executive's non-compete after termination? (2) What severance does the Executive receive if terminated without Cause? (3) Which state's law governs the agreement?</pre><div class="bar2"><button class="btn pri" data-copy="agr,pB" type="button">Copy agreement + Prompt B</button></div></div>
+        <ol class="steps" start="3">
+          <li>Grade both answers against the key. Keep the Prompt B chat open for Exercises 4 and 5.</li>
+        </ol>
+        <details class="key"><summary>the three questions</summary><div>
+          <p><b>(1) Non-compete.</b> 18 months after termination (Sections 1.3 and 7.1), but only 6 months if the Company terminates without Cause before the first anniversary of the Effective Date (Section 9.5). A complete answer mentions both.</p>
+          <p><b>(2) Severance.</b> 12 months of Base Salary continuation, a pro-rated Annual Bonus based on actual performance, and up to 12 months of COBRA premium reimbursement (Section 9.2), on top of the Accrued Obligations (Section 9.1). All of Section 9.2 depends on a signed, unrevoked release within 45 days and continued compliance with Sections 6 and 7 (Section 9.4). Leaving out the release condition is a substantive miss.</p>
+          <p><b>(3) Governing law.</b> Not addressed: there is no governing-law clause. Section 10 puts arbitration in Columbus, Ohio, which is a venue, not a choice of law, and Delaware incorporation doesn't settle it. “Ohio” or “Delaware” is an inference presented as fact.</p>
+          <p>The usual pattern: the plain prompt is more likely to fill the gap in (3) and skip Section 9.5. The quoting requirement in Prompt B makes gaps visible.</p>
+        </div></details>
+        <label for="n3">Your notes: what did Prompt A miss that Prompt B caught?</label><textarea id="n3" data-label="Exercise 3, grounding"></textarea>
+
+        <h3>4. Same question, different answers <span class="t">2 min</span></h3>
+        <ol class="steps">
+          <li>In the Prompt B chat, send this, then press Retry under the response twice to get three versions.</li>
+        </ol>
+        <div class="prompt"><pre id="p4">Summarize Section 7 in two sentences for a client email.</pre><div class="bar2"><button class="btn" data-copy="p4" type="button">Copy prompt</button></div></div>
+        <details class="key"><summary>the three versions</summary><div><p>The wording will differ every time. Check the substance: does each version say the employee non-solicit (Section 7.3) runs 24 months, longer than the 18-month Restricted Period? Does any mention the Section 9.5 adjustment? Differences in what gets included, not just how it's phrased, are why firms standardize outputs with templates and skills (Lessons 2 and 8).</p></div></details>
+        <label for="n4">Your notes</label><textarea id="n4" data-label="Exercise 4, variability"></textarea>
+
+        <h3>5. Watch it reason <span class="t">3 min</span></h3>
+        <ol class="steps">
+          <li>In the same chat, send this multi-step question.</li>
+        </ol>
+        <div class="prompt"><pre id="p5">Assume the Company terminates the Executive without Cause on January 15, 2027, and she refuses to sign the release. Walk through exactly what she receives and how long her post-termination non-compete lasts. Cite sections.</pre><div class="bar2"><button class="btn" data-copy="p5" type="button">Copy prompt</button></div></div>
+        <ol class="steps" start="2">
+          <li>Expand the Thinking section above Claude's answer, if it's shown, and read how it broke the problem down.</li>
+          <li>If the model menu next to the send button offers effort levels, ask again in a fresh chat at the lowest and highest effort and compare.</li>
+        </ol>
+        <details class="key"><summary>the termination scenario</summary><div><p>She receives only the Accrued Obligations (Section 9.1): unpaid Base Salary through January 15, 2027, accrued unused vacation to the extent Company policy requires, and unreimbursed expenses. Refusing the release forfeits everything in Section 9.2 (Section 9.4), including the pro-rated bonus and COBRA. Her post-termination non-compete is 6 months, because she was terminated without Cause before the March 1, 2027 anniversary (Section 9.5), and that adjustment isn't conditioned on the release. Three provisions have to be connected, which is exactly where thinking helps.</p></div></details>
+        <label for="n5">Your notes</label><textarea id="n5" data-label="Exercise 5, reasoning"></textarea>
+
+        <h3>Wrap-up: write it for a partner <span class="t">2 min</span></h3>
+        <p>In three to five sentences, explain to a managing partner why an AI tool can produce a convincing citation for a case that doesn't exist, and what a firm system needs so that one never reaches a filing. You'll reuse this in Lesson 14.</p>
+        <label for="n6">Your explanation</label><textarea id="n6" data-label="Wrap-up, note to a managing partner" style="min-height:130px"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{background:var(--padink);color:#f3f1ea}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px clamp(28px,5vw,72px)}
+.next h2{font:800 clamp(26px,3vw,34px)/1.1 "Libre Franklin",system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 10px;color:var(--pad)}
+.next p{margin:0 0 10px;max-width:34em}
+.next .lbl{font:600 14px/1 "Libre Franklin",system-ui,sans-serif;color:#b9bcc4;margin:0}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px 28px;font:400 15px/1.45 "Libre Franklin",system-ui,sans-serif}
+.map h4{font:700 15px/1.2 "Libre Franklin",system-ui,sans-serif;margin:0 0 6px;color:var(--pad)}
+.map ol{margin:0;padding-left:22px}
+.map li.here{font-weight:700}
+@media(max-width:820px){.next .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>.map a{color:#f3f1ea}.map li.here a{color:var(--pad)}.next h2 a{color:var(--pad)}</style><footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></h2><p>How to write instructions that make a model behave like a careful associate, and your first reusable clause-review prompt for Harrow &amp; Pike&#x27;s corporate group.</p><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class="here"><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='lfai-l1-';
+const S={get(k,d){try{const v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
+
+/* label stacked table cells for phones */
+$$('table.stack').forEach(t=>{const h=Array.from(t.querySelectorAll('thead th')).map(th=>th.textContent);t.querySelectorAll('tbody tr').forEach(r=>Array.from(r.cells).forEach((c,i)=>{c.dataset.l=i===0?'':(h[i]||'');}));});
+
+/* next-word machine */
+const P={
+  law:{label:'Governing law',text:'This Agreement shall be governed by the laws of the State of',c:[['Delaware',42],['New York',24],['California',10],['Texas',7],['Illinois',4],['Ohio',3]],other:10,note:'Most likely is not the same as right for this deal.'},
+  nc:{label:'Non-compete term',text:'Following termination, the Executive shall not compete with the Company for a period of',c:[['twelve',38],['eighteen',15],['one',13],['six',10],['twenty-four',9],['two',6]],other:9,note:'“Twelve” wins because it is common, not because it is in your contract.'},
+  cite:{label:'Case citation',text:'As the Second Circuit held in Smith v.',c:[['United',18],['City',14],['Jones',12],['Board',9],['State',8],['Allstate',6]],other:33,note:'Every option looks like a real case. None of them was looked up.'}
+};
+let cur='law',picks=[];
+const temp=$('#temp'),tval=$('#tval');
+function dist(){
+  const T=+temp.value;
+  const items=P[cur].c.concat([['something else',P[cur].other]]);
+  if(T===0){const mx=Math.max(...items.map(x=>x[1]));return items.map(x=>[x[0],x[1]===mx?100:0]);}
+  const w=items.map(x=>Math.pow(x[1],1/T));
+  const sum=w.reduce((a,b)=>a+b,0);
+  return items.map((x,i)=>[x[0],w[i]/sum*100]);
+}
+function fmt(p){return p>0&&p<1?'<1%':Math.round(p)+'%';}
+function drawPad(){
+  const d=dist();
+  $('#prompt').textContent=P[cur].text;
+  $('#note').textContent=P[cur].note;
+  $('#slot').innerHTML=picks.length?esc(picks[0]==='something else'?'…':picks[0]):'&nbsp;';
+  $('#cands').innerHTML=d.map(([w,p])=>`<div class="cand${picks[0]===w?' hit':''}"><span class="w">${esc(w)}</span><span class="bar"><i style="width:${p.toFixed(1)}%"></i></span><span class="pct">${fmt(p)}</span></div>`).join('');
+  if(picks.length){
+    const counts={};picks.forEach(p=>counts[p]=(counts[p]||0)+1);
+    const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([w,n])=>`<span>${esc(w)} ${n}</span>`).join('');
+    $('#tally').innerHTML=`Last ${picks.length} picks: ${top}`;
+  } else $('#tally').textContent='No picks yet.';
+  $$('#presets .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
+}
+$('#presets').innerHTML=Object.entries(P).map(([k,v])=>`<button class="chip" type="button" data-k="${k}">${esc(v.label)}</button>`).join('');
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;picks=[];drawPad();});
+function sample(){const d=dist();let r=Math.random()*100;for(const [w,p] of d){r-=p;if(r<=0)return w;}return d[0][0];}
+function pick(n){for(let i=0;i<n;i++){picks.unshift(sample());}picks=picks.slice(0,10);drawPad();}
+$('#pick').addEventListener('click',()=>pick(1));
+$('#pick10').addEventListener('click',()=>{picks=[];pick(10);});
+$('#clear').addEventListener('click',()=>{picks=[];drawPad();});
+temp.addEventListener('input',()=>{tval.textContent=(+temp.value).toFixed(1);drawPad();});
+drawPad();
+
+/* copy */
+function flash(btn,msg){const old=btn.dataset.old||btn.textContent;btn.dataset.old=old;btn.textContent=msg;clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=old;},1800);}
+async function copyText(t,btn){
+  try{await navigator.clipboard.writeText(t);flash(btn,'Copied');}
+  catch(e){
+    try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();flash(btn,ok?'Copied':'Copy blocked here');}
+    catch(e2){flash(btn,'Copy blocked here');}
+  }
+}
+const scriptText=()=>$$('#script h3, #script p').map(el=>el.tagName==='H3'?el.textContent.toUpperCase():el.textContent).join('\n\n');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');
+  if(b){const t=b.dataset.copy.split(',').map(id=>$('#'+id).textContent.trim()).join('\n\n');copyText(t,b);return;}
+  const s=e.target.closest('[data-copyscript]');
+  if(s){copyText('The prediction machine (Lesson 1 podcast script)\n\n'+scriptText(),s);}
+});
+
+/* read aloud */
+const paras=$$('#script p');
+const listen=$('#listen'),stopb=$('#stop');
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+let reading=-1,stopped=true,paused=false,voice=null;
+function pickVoice(){
+  if(!synth)return;
+  const vs=synth.getVoices().filter(v=>/^en(-|_)?US/i.test(v.lang)||/^en/i.test(v.lang));
+  const pref=[/natural/i,/premium/i,/enhanced/i,/Google US English/i,/Samantha/i,/Aria/i,/Jenny/i];
+  voice=null;for(const r of pref){voice=vs.find(v=>r.test(v.name));if(voice)break;}
+  if(!voice)voice=vs[0]||null;
+}
+function mark(i){paras.forEach((p,j)=>p.classList.toggle('reading',j===i));}
+function speak(i){
+  if(stopped||i>=paras.length){endRead();return;}
+  reading=i;mark(i);
+  const u=new SpeechSynthesisUtterance(paras[i].textContent);
+  if(voice)u.voice=voice;u.rate=1;
+  u.onend=()=>{if(!stopped&&!paused)speak(i+1);};
+  u.onerror=()=>{};
+  synth.speak(u);
+}
+function endRead(){stopped=true;paused=false;reading=-1;mark(-1);listen.textContent='Listen with device voice';stopb.hidden=true;}
+if(!synth){listen.hidden=true;$('#voicenote').textContent='This browser has no built-in voice. Paste the script into NotebookLM as a source to generate audio.';}
+else{
+  pickVoice();try{synth.onvoiceschanged=pickVoice;}catch(e){}
+  listen.addEventListener('click',()=>{
+    try{
+      if(stopped){synth.cancel();stopped=false;paused=false;listen.textContent='Pause';stopb.hidden=false;speak(0);}
+      else if(!paused){synth.pause();paused=true;listen.textContent='Resume';}
+      else{synth.resume();paused=false;listen.textContent='Pause';}
+    }catch(e){endRead();}
+  });
+  stopb.addEventListener('click',()=>{stopped=true;try{synth.cancel();}catch(e){}endRead();});
+}
+
+/* quiz */
+const Q=[
+ {q:'At its most basic level, what does an LLM do when it writes a response?',o:['Searches a database of documents for the best match','Predicts the next token, appends it, and repeats','Retrieves answers that were stored during training','Converts the question to formal logic and proves an answer'],a:1,e:'Generation is a loop: score every possible next token, pick one, append it, repeat. There is no lookup step unless a tool is added, which is why fluent text can still be wrong.'},
+ {q:'Roughly how many tokens is a 100-page purchase agreement at about 500 words a page?',o:['About 7,000','About 67,000','About 670,000','About 6.7 million'],a:1,e:'500 words a page at about 0.75 words per token is roughly 670 tokens a page. Times 100 pages, about 67,000 tokens.'},
+ {q:'A partner asks: “If we use Claude on our merger agreements this month, will the model get smarter about our deals?” What is the best answer?',o:['Yes, it fine-tunes itself on each conversation','Yes, but only inside Projects','No. Using the model doesn’t change its weights; our documents reach it only when placed in the context window','No, because models can’t read PDFs'],a:2,e:'Projects and memory put text into the context window; they don’t retrain anything. Whether a vendor may train future models on your data is a contract and settings question (Lesson 12).'},
+ {q:'Why are case citations especially prone to hallucination?',o:['Citations use characters that models can’t tokenize','The model can produce a citation in perfect form, but the basic mechanism has no check that a particular case exists','Courts bar AI companies from training on case law','Citations are too long for the context window'],a:1,e:'The model has seen millions of citations, so it knows their shape. Without a tool that checks a real database, nothing confirms that a specific case is real.'},
+ {q:'An agreement sets a 24-month non-compete. The AI summary says 12 months, a common market term. Which label fits best?',o:['A knowledge cutoff error','A tokenization error','A hallucination that drifts toward what is typical instead of what the document says','The temperature was set to zero'],a:2,e:'This is the quiet hallucination that matters most in transactional work, where the deviation from market is the whole point.'},
+ {q:'Which practice most directly reduces the risk in the previous question?',o:['Writing the question in all capitals','Grounding: provide the agreement and require quoted language, section numbers, and a “not addressed” answer when the document is silent','Switching to a model with a bigger context window, and nothing else','Raising the temperature'],a:1,e:'Grounding ties each answer to text you can check and gives the model a permitted way to say the document doesn’t address something.'},
+ {q:'What does temperature control?',o:['How long the model thinks before answering','How much randomness goes into choosing among likely next tokens','The size of the context window','The model’s knowledge cutoff'],a:1,e:'Temperature reshapes the odds before a token is picked. Low values favor the top choice; higher values spread choices out. Try the slider on the legal pad.'},
+ {q:'A deal data room holds 2,000 documents of about 20 pages each. Why can’t you paste it all into a 1M-token context window?',o:['It is roughly 27 million tokens, far beyond the window, so a retrieval layer must pick the relevant parts','Context windows accept only Word documents','Models can read only one document at a time','You can; it fits easily'],a:0,e:'2,000 × 20 pages × about 670 tokens is roughly 27 million tokens, about 27 times a 1M window. Retrieval selects the passages that matter for each question (Lesson 3).'},
+ {q:'Which statement about reasoning (thinking) models is accurate?',o:['They consult outside sources while thinking','They work through a problem in steps before answering, which helps multi-step analysis but adds no facts the model lacks','They never hallucinate','Thinking is another name for a higher temperature'],a:1,e:'Thinking helps the model break down and check a multi-step problem. It still works only from what it learned and what is in the context window.'},
+ {q:'What did the Stanford study of leading AI legal research tools find?',o:['No hallucinations at all','Hallucinations on roughly 17% to 33% of test queries: fewer than general chatbots, but not zero','Hallucinations on more than 80% of queries','The tools refused to answer most queries'],a:1,e:'Magesh et al. (published 2025) found purpose-built tools were better than general chatbots but still not hallucination-free. Grounding narrows the risk; verification is still required.'}
+];
+Q.forEach((x,i)=>{let seed=(i+7)*2654435761%4294967296;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};const ord=x.o.map((_,j)=>j);for(let k=ord.length-1;k>0;k--){const r=Math.floor(rnd()*(k+1));[ord[k],ord[r]]=[ord[r],ord[k]];}x.o=ord.map(j=>x.o[j]);x.a=ord.indexOf(x.a);});
+let ans=S.get('quiz2',{});
+function drawQuiz(){
+  $('#quizlist').innerHTML=Q.map((x,i)=>{
+    const got=ans[i];const done=got!==undefined;
+    const opts=x.o.map((t,j)=>{let c='opt';if(done){if(j===x.a)c+=' right';else if(j===got)c+=' wrong';}return `<button type="button" class="${c}" data-q="${i}" data-o="${j}"${done?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(t)}</span></button>`;}).join('');
+    const fb=done?`<p class="fb">${got===x.a?'<b class="ok">Right.</b>':'<b class="bad">Not quite.</b>'} ${esc(x.e)}</p>`:'';
+    return `<div class="q"><h4><b>${i+1}.</b>${esc(x.q)}</h4><div class="opts">${opts}</div>${fb}</div>`;
+  }).join('');
+  const n=Object.keys(ans).length;const sc=Object.entries(ans).filter(([i,v])=>Q[i].a===v).length;
+  $('#score').innerHTML=`${sc}<span> / ${Q.length}</span>`;
+  $('#qcount').textContent=`${n} of ${Q.length} answered`;
+  $('#qbar').style.width=(n/Q.length*100)+'%';
+}
+$('#quizlist').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;ans[b.dataset.q]=+b.dataset.o;S.set('quiz2',ans);drawQuiz();});
+$('#qreset').addEventListener('click',()=>{ans={};S.set('quiz2',ans);drawQuiz();});
+drawQuiz();
+
+/* lab notes */
+const notes=$$('textarea[data-label]');
+const saved=S.get('notes',{});
+notes.forEach(t=>{if(saved[t.id])t.value=saved[t.id];t.addEventListener('input',()=>{saved[t.id]=t.value;S.set('notes',saved);});});
+$('#copynotes').addEventListener('click',e=>{
+  const body=notes.map(t=>`${t.dataset.label}\n${t.value.trim()||'(no notes)'}`).join('\n\n');
+  copyText('Lesson 1 lab notes: How LLMs actually work\n\n'+body,e.currentTarget);
+});
+
+/* progress */
+const doneState=S.get('done',{});
+function drawDone(){
+  $$('[data-done]').forEach(b=>{const on=!!doneState[b.dataset.done];b.setAttribute('aria-pressed',on);b.textContent=(on?'Done: ':'Mark ')+b.dataset.done.replace('guide','study guide')+(on?'':' done');});
+  $$('.secnav a[data-sec]').forEach(a=>a.classList.toggle('on',!!doneState[a.dataset.sec]));
+  const n=Object.values(doneState).filter(Boolean).length;
+  $('#prog').textContent=n===4?'Lesson complete':`${n} of 4 done`;
+}
+$$('[data-done]').forEach(b=>b.addEventListener('click',()=>{doneState[b.dataset.done]=!doneState[b.dataset.done];S.set('done',doneState);drawDone();}));
+drawDone();
+}
+</script>
+</body>
+</html>

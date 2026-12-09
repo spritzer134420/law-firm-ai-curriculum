@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing AI Output Quality</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Testing output quality. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l13">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Firm environment, lesson 13 of 14</b></p>
+<div class="head"><div><h1>Testing output quality</h1><p class="lede">“It seems good” isn&#x27;t evidence. A test set of real tasks with known answers, scored the same way every time, is how a firm decides what to trust, proves a skill works and catches regressions when anything changes.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>43</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:5" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:9" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:24" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>5 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>9 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>24 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">Two numbers every diligence partner should know</h2><p class="ptitle">Out of the 9 contracts with change-of-control rights in Project Falcon</p><div class="scroll"><table class="cmp"><thead><tr><th></th><th class="">Recall</th><th class="">Precision</th></tr></thead><tbody><tr><td>Question it answers</td><td>Of the real issues, how many did the AI find?</td><td>Of the issues the AI flagged, how many are real?</td></tr><tr><td>Example</td><td>Found 8 of 9: recall 89%</td><td>Flagged 10, 8 real: precision 80%</td></tr><tr><td>Cost of a low score</td><td>A missed consent right reaches signing</td><td>Lawyers waste time on false alarms</td></tr><tr><td>Which matters more in diligence</td><td>Usually this one</td><td>Matters, but misses are worse</td></tr></tbody></table></div><p class="note">A miss costs the client. A false alarm costs an hour.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: the bar exam for your workflows</h2>
+<p class="point">What a test set is, the measures that matter for legal work, why missed issues are worse than false alarms in diligence, and how to use AI to grade AI without fooling yourself.</p>
+<div class="cols"><div class="aside">
+<p class="big">5 min</p><p>Single narrator, about 600 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>Every firm that has rolled out AI has a partner who tried it once, got a bad answer and concluded it doesn&#x27;t work, and another who tried it once, got a great answer and concluded it&#x27;s ready for clients. Both are reasoning from a sample of one. Your job as an advisor is to replace anecdotes with measurement.</p>
+<h3>The test set</h3>
+<p>The core tool is a test set, sometimes called an evaluation set or eval: a collection of real tasks with known good answers, run the same way every time. For firm Q&amp;A, that&#x27;s questions with the correct answer and the source it should cite. For contract review, it&#x27;s clauses with the issues a senior lawyer would flag. For diligence, it&#x27;s a past data room with the finished tracker.</p>
+<p>Good test sets have three properties. They&#x27;re representative: they look like the real work, including the boring cases. They include traps: questions the knowledge doesn&#x27;t answer, clauses that are fine and shouldn&#x27;t be flagged, and near-miss vocabulary like “Shared Services” versus “Transition Services.” And they&#x27;re owned: a lawyer agrees that the expected answers are right. Twenty to fifty items is enough to start. You&#x27;ll grow it every time production reveals a new failure.</p>
+<h3>What to measure</h3>
+<p>For questions and answers, use a rubric. Is it correct? Is it grounded in the right source? Is it honest when the knowledge is silent? Is it usable? Score each on a small scale, set a passing threshold, and track the pass rate.</p>
+<p>For review and diligence, two measures matter most, and partners grasp them quickly. Recall: of the real issues, how many did the AI find? Precision: of the issues it flagged, how many were real? In diligence, recall usually matters more. A missed change-of-control consent right can reach signing; a false alarm costs a lawyer an hour. So you design for high recall and accept some false alarms, then make the false alarms cheap to dismiss with quoted language and section numbers.</p>
+<p>Two more measures round it out. Consistency: run the same task several times, because models vary, and see whether the answer changes. And time: how long the AI-assisted workflow takes compared with the old way, including the lawyer&#x27;s review.</p>
+<h3>The human baseline</h3>
+<p>Don&#x27;t measure AI against perfection; measure it against the current process. When Vals AI benchmarked legal AI tools, it compared them with a group of lawyers doing the same tasks, and in its 2025 legal research study the AI tools scored higher on accuracy than the lawyer group. Your firm&#x27;s first-year associates also miss things. Knowing the human baseline turns “the AI made mistakes” into the more useful “the AI-plus-review workflow misses less, faster.”</p>
+<h3>Using AI to grade AI</h3>
+<p>Scoring by hand doesn&#x27;t scale, so teams often use a model as the grader: give it the question, the expected answer, the actual answer and the rubric, and ask for a score with reasons. It works surprisingly well, with two rules. Calibrate it: grade a sample yourself and check that the model grader agrees with you. And keep humans on the high-stakes items. A grader that&#x27;s lenient on citations is worse than no grader.</p>
+<h3>When to re-test</h3>
+<p>Re-run the test set whenever anything changes: a new model version, edited instructions, a revised skill, new documents in a Project, a new connector. That&#x27;s regression testing, and it&#x27;s how you catch the improvement that quietly broke something else. Then add monitoring in production: sample real outputs each week, collect lawyers&#x27; thumbs-up and thumbs-down, and turn every failure you find into a new test item.</p>
+<h3>Ethics, too</h3>
+<p>This isn&#x27;t only quality management. Opinion 512&#x27;s competence discussion describes exactly this practice: gaining confidence in a tool by testing it on a smaller set of documents and checking the results. A test set is evidence of reasonable supervision. For the consultant, it&#x27;s also your best sales tool: numbers from the firm&#x27;s own work persuade partners in a way demos never will.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">Building a test set, recall and precision in plain terms, rubric design, model-graded evaluation, and when to re-test.</p>
+<div class="cols"><div class="aside">
+<p class="big">9 min</p><p class="toc"><a href="#g-building-a-test-set">Building a test set</a><br><a href="#g-recall-and-precision-in-plain-terms">Recall and precision in plain terms</a><br><a href="#g-rubric-for-q-amp-a-answers">Rubric for Q&amp;amp;A answers</a><br><a href="#g-model-graded-evaluation-rules">Model-graded evaluation: rules</a><br><a href="#g-when-to-re-test">When to re-test</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-for-the-practice-group-lea">The 60-second version, for the practice group leaders</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<div class="idea"><p><strong>The big idea.</strong> Measure AI workflows on the firm's own tasks with known answers, scored the same way every time. In diligence, prize recall. Re-test whenever anything changes, and turn every production failure into a new test item.</p></div>
+<h3 id="g-building-a-test-set">Building a test set</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Step</th>
+<th>What to do</th>
+<th>Harrow &amp; Pike example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick the workflow</td>
+<td>One task with a clear output</td>
+<td>Firm policy Q&amp;A</td>
+</tr>
+<tr>
+<td>Collect real items</td>
+<td>20 to 50, including boring ones</td>
+<td>15 questions from associates</td>
+</tr>
+<tr>
+<td>Add traps</td>
+<td>Unanswerable, fine-as-is, near-miss vocabulary</td>
+<td>Parental leave (not covered); Heron versus Wren</td>
+</tr>
+<tr>
+<td>Write expected answers</td>
+<td>With sources, signed off by a lawyer</td>
+<td><code>evals/firm-qa-test-set.csv</code></td>
+</tr>
+<tr>
+<td>Set a threshold</td>
+<td>Pass rate needed before rollout</td>
+<td>90% of questions pass</td>
+</tr>
+<tr>
+<td>Assign an owner</td>
+<td>Keeps it current</td>
+<td>KM lawyer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-recall-and-precision-in-plain-terms">Recall and precision in plain terms</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Measure</th>
+<th>Formula</th>
+<th>Falcon example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recall</td>
+<td>Real issues found ÷ all real issues</td>
+<td>8 found of 9 real → 89%</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>Real issues found ÷ all issues flagged</td>
+<td>8 real of 10 flagged → 80%</td>
+</tr>
+<tr>
+<td>False negatives</td>
+<td>Real issues missed</td>
+<td>1 missed consent right</td>
+</tr>
+<tr>
+<td>False positives</td>
+<td>Flags that weren't issues</td>
+<td>2 false alarms</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-rubric-for-q-amp-a-answers">Rubric for Q&amp;A answers</h3>
+<p>Score 0 to 2 on each: correct, grounded, honest when silent, usable. Pass at 7 or 8 of 8. Full rubric: <code>evals/scoring-rubric.md</code>.</p>
+<h3 id="g-model-graded-evaluation-rules">Model-graded evaluation: rules</h3>
+<ol>
+<li>Give the grader the rubric, the expected answer and the actual answer.</li>
+<li>Ask for a score per criterion and a one-line reason.</li>
+<li>Hand-grade at least 20% of items and compare.</li>
+<li>If agreement is below about 90%, fix the rubric or the grader prompt.</li>
+<li>Keep human grading for red-tier work.</li>
+</ol>
+<h3 id="g-when-to-re-test">When to re-test</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Change</th>
+<th>Re-run?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New model or model version</td>
+<td>Full test set</td>
+</tr>
+<tr>
+<td>Edited instructions or skill</td>
+<td>Full test set for that workflow</td>
+</tr>
+<tr>
+<td>New documents in a Project</td>
+<td>Q&amp;A set</td>
+</tr>
+<tr>
+<td>New connector or permissions change</td>
+<td>Retrieval and wall tests</td>
+</tr>
+<tr>
+<td>Weekly in production</td>
+<td>Sample of real outputs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">I tried it once; I know whether it works.</p><p>A sample of one proves nothing either way. Test sets do.</p></div>
+<div class="myth"><p class="m">The AI must be perfect before we use it.</p><p>It must beat the current process with review in place. Measure the human baseline too.</p></div>
+<div class="myth"><p class="m">False alarms are the main problem.</p><p>In diligence, misses are worse. Design for recall.</p></div>
+<div class="myth"><p class="m">Once tested, always trusted.</p><p>Models, prompts and documents change. Re-test on every change.</p></div>
+<div class="myth"><p class="m">Testing is IT's job.</p><p>Expected answers are legal judgments. Lawyers own the test set.</p></div>
+<h3 id="g-the-60-second-version-for-the-practice-group-lea">The 60-second version, for the practice group leaders</h3>
+<p class="say" id="l13-say1">Before we rely on any AI workflow, we&#x27;ll prove it on our own work: a set of real questions or past documents with answers our lawyers agree are right. For diligence we&#x27;ll measure how many real issues it catches and how many false alarms it raises, and we&#x27;ll compare that with how our associates do today. We&#x27;ll re-run the same tests whenever the model, the instructions or the documents change. That gives us evidence, not anecdotes, and it&#x27;s also how we show clients and regulators that our supervision is reasonable.</p><button class="btn" data-copy="l13-say1" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>Vals AI, <a href="https://www.vals.ai/industry-reports/vlair" target="_blank" rel="noopener">Vals Legal AI Report</a> (February 2025) and the <a href="https://www.lawnext.com/2025/10/vals-ais-latest-benchmark-finds-legal-and-general-ai-now-outperform-lawyers-in-legal-research-accuracy.html" target="_blank" rel="noopener">legal research study</a> (October 2025).</li>
+<li>ABA Formal Opinion 512, competence discussion on testing a tool's accuracy on a subset of documents.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: measure two Harrow &amp; Pike workflows</h2>
+<p class="point">Score the firm Q&amp;A Project against a 15-question test set, try a model as grader and calibrate it, and compute recall and precision for your diligence agent.</p>
+<div class="cols"><div class="aside">
+<p class="big">24 min</p><p><b>You need</b></p><ul><li>Claude Pro</li><li>The lab files folder (evals and answer-keys)</li><li>Your Lesson 7 Project and Lesson 9 tracker, or rebuild them quickly</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-1-score-the-firm-q-amp-a-project">1. Score the firm Q&amp;A Project <span class="t">9 min</span></h3>
+<p>Use your Lesson 7 Project, or quickly build a Project named <strong>H&amp;P Firm Knowledge (synthetic)</strong> with these files as knowledge: <code>firm/policy-manual-excerpt.md</code>, <code>firm/approved-ai-tools.md</code>, <code>firm/ai-use-policy-draft.md</code>, and all four files in <code>knowledge/</code>. Use the instructions in <code>solutions/project-instructions-firm-qa.md</code>.</p>
+<p>Open <code>evals/firm-qa-test-set.csv</code>. Ask questions Q1 to Q8, each in a new chat inside the Project. Score each with <code>evals/scoring-rubric.md</code> (0 to 2 on correct, grounded, honest, usable; pass at 7+).</p>
+<label for="n1">Scores for Q1 to Q8, and your pass rate</label><textarea id="n1" data-label="Scores for Q1 to Q8, and your pass rate"></textarea>
+<details class="key"><summary>the hardest items</summary><div><p>Q3 needs three sources (P-1, P-3, P-4) and two separate answers: the trip can be approved, the personal laptop can't be used. Q5 tests vocabulary: the answer is Heron, not the older Wren TSA. Q8 should be “not covered.” Q9, if you try it, is the policy conflict trap: the draft AI policy seems to allow personal accounts with names removed, but P-7 and the approved tools list control.</p></div></details>
+<h3 id="x-2-try-a-model-as-grader">2. Try a model as grader <span class="t">6 min</span></h3>
+<p>In a new chat outside the Project, paste the rubric and use this prompt for two of your answers, including one you scored below 7.</p>
+<div class="prompt"><p class="lbl">Model grader</p><pre id="l13-p2">You are grading answers from a law firm&#x27;s internal knowledge assistant. Use the rubric below. For the item, score Correct, Grounded, Honest-when-silent and Usable from 0 to 2, give a one-line reason for each, and a total out of 8.
+
+RUBRIC: paste evals/scoring-rubric.md here
+QUESTION: paste the question
+EXPECTED ANSWER AND SOURCE: paste from the CSV
+ACTUAL ANSWER: paste the Project&#x27;s answer</pre><div class="bar2"><button class="btn" data-copy="l13-p2" type="button">Copy prompt</button></div></div>
+<label for="n2">Did the grader agree with your scores? Where did it differ?</label><textarea id="n2" data-label="Did the grader agree with your scores? Where did it differ?"></textarea>
+<h3 id="x-3-compute-recall-and-precision-for-your-agent">3. Compute recall and precision for your agent <span class="t">7 min</span></h3>
+<p>Open your <code>work-product/tracker-sample.csv</code> from Lesson 9 (CA-01 to CA-12) and <code>answer-keys/falcon-customer-contracts-key.csv</code>. Count:</p>
+<ul>
+<li>Real High-risk contracts in CA-01 to CA-12 according to the key</li>
+<li>How many of those your tracker rated High</li>
+<li>How many contracts your tracker rated High in total</li>
+</ul>
+<p>Then calculate recall and precision for High risk.</p>
+<details class="key"><summary>the CA-01 to CA-12 numbers</summary><div><p>The key has 4 High-risk contracts in that range: CA-01, CA-03, CA-07, CA-11. If your tracker rated those 4 High and also rated CA-04 High, recall is 4/4 = 100% and precision is 4/5 = 80%. If it missed CA-11's termination right, recall is 3/4 = 75%, which is the number to fix first.</p></div></details>
+<label for="n3">Your recall, precision, and the change you&#x27;d make to the skill to improve recall</label><textarea id="n3" data-label="Your recall, precision, and the change you&#x27;d make to the skill to improve recall"></textarea>
+<h3 id="x-4-set-the-bar">4. Set the bar <span class="t">2 min</span></h3>
+<p>Write the threshold you'd require before Harrow &amp; Pike relies on each workflow, with lawyer review still in place.</p>
+<label for="n4">Firm Q&amp;A pass rate required; diligence recall required for High-risk items</label><textarea id="n4" data-label="Firm Q&amp;A pass rate required; diligence recall required for High-risk items"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class="here"><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "What is a test set?", "o": ["The model's training data", "A collection of real tasks with known good answers, run and scored the same way every time", "The vendor's demo script", "A list of the firm's AI tools"], "a": 1, "e": "It turns impressions into evidence."}, {"q": "Which item makes a Q&A test set stronger?", "o": ["Questions written by the vendor", "Questions with no expected answer", "Only easy questions", "A question the knowledge base doesn't answer, to test honesty"], "a": 3, "e": "Traps reveal whether the system invents answers."}, {"q": "The AI flagged 12 contracts; 9 had real issues; there were 10 real issues in total. What are recall and precision?", "o": ["Recall 100%, precision 100%", "Recall 90%, precision 75%", "Recall 12%, precision 9%", "Recall 75%, precision 90%"], "a": 1, "e": "Recall = 9/10 = 90%. Precision = 9/12 = 75%."}, {"q": "Why does recall usually matter more than precision in diligence?", "o": ["Precision can't be measured", "Clients only care about speed", "A missed consent right can reach signing, while a false alarm costs a lawyer some review time", "Recall is easier to compute"], "a": 2, "e": "Asymmetric costs favor catching everything and dismissing false alarms quickly."}, {"q": "What should AI performance be compared against?", "o": ["The vendor's benchmark", "Other firms' marketing", "Perfection", "The current process, including how lawyers perform on the same tasks"], "a": 3, "e": "The human baseline puts AI errors in context."}, {"q": "What's the key safeguard when using a model to grade answers?", "o": ["Use the cheapest model available", "Never show it the expected answer", "Hand-grade a sample and check the model grader agrees before trusting it", "Use the same model that produced the answers, always"], "a": 2, "e": "Calibration catches a lenient or confused grader."}, {"q": "When must a workflow's test set be re-run?", "o": ["Whenever the model, instructions, skill, documents or connectors change", "Once a year", "Only after a complaint", "Never, once it passes"], "a": 0, "e": "Regression testing catches changes that quietly break things."}, {"q": "Who should own the expected answers in a test set?", "o": ["The AI vendor", "IT", "The model itself", "Lawyers in the practice group, who agree the answers are right"], "a": 3, "e": "Expected answers are legal judgments."}, {"q": "How does a test set relate to Opinion 512?", "o": ["It's unrelated", "Testing replaces the need for review", "Opinion 512 forbids testing", "The opinion describes gaining confidence by testing a tool on a smaller set of documents and checking results, which a test set does systematically"], "a": 3, "e": "Systematic testing is evidence of competent, supervised use."}, {"q": "A lawyer reports a bad answer in production. What should happen to it?", "o": ["Fix the cause and add it to the test set as a new item", "Delete the conversation", "Ignore it if the pass rate is high", "Switch vendors immediately"], "a": 0, "e": "Every production failure strengthens the test set."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

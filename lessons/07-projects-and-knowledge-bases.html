@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects and Knowledge Bases</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Projects and knowledge bases. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l7">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Building blocks, lesson 7 of 14</b></p>
+<div class="head"><div><h1>Projects and knowledge bases</h1><p class="lede">A Project is the simplest piece of firm AI infrastructure: standing instructions, curated documents and a place to work. Built well, it is a practice group&#x27;s first knowledge assistant.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>43</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:4" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:8" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:26" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>4 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>8 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>26 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">A Project, layer by layer</h2><p class="ptitle">What a practice group binder becomes when Claude can read it</p><div class="stk"><div class="hot"><b>Instructions</b><span>Standing orders read before every chat: role, sources, citation rules, what to do when silent</span></div><div class=""><b>Knowledge</b><span>Curated, current, authoritative documents: checklists, FAQs, references</span></div><div class=""><b>Chats</b><span>Where the work happens; each starts with the instructions and knowledge</span></div><div class=""><b>Owner and review date</b><span>A named lawyer keeps it current; stale knowledge is the main failure</span></div></div><p class="note">A binder nobody updates is worse than no binder.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: the practice group binder</h2>
+<p class="point">What a Project is, what belongs in its knowledge and instructions, and where Projects stop and connectors begin.</p>
+<div class="cols"><div class="aside">
+<p class="big">4 min</p><p>Single narrator, about 500 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>Every practice group has a binder, even if it&#x27;s digital now: the checklist for handbook reviews, the state law survey, the memo on non-competes everyone cites, the FAQ the senior associate wrote three years ago. New associates are told to read it. Most don&#x27;t, and they ask the senior associate instead.</p>
+<p>A Claude Project turns that binder into something you can ask.</p>
+<h3>What a Project is</h3>
+<p>A Project is a workspace with three parts. Instructions: text that Claude reads at the start of every chat in the Project, like standing orders. Knowledge: documents you upload, which Claude can draw on in every chat. And the chats themselves, which stay grouped together.</p>
+<p>Remember statelessness from Lesson 1. The model doesn&#x27;t remember anything between conversations. A Project is the simplest fix: every new chat starts with the same instructions and the same documents, so the firm&#x27;s context is there every time without anyone pasting it in.</p>
+<p>When the knowledge gets large, Projects switch on retrieval automatically, the RAG from Lesson 3, which Anthropic says expands capacity by up to ten times. That means a Project can hold a practice group&#x27;s whole reference shelf, not just a few files.</p>
+<h3>Instructions are the product</h3>
+<p>Here&#x27;s what most people get wrong: they spend an hour choosing documents and two minutes on instructions. The instructions are the product. They decide whether the assistant cites sources, whether it admits when the binder is silent, whether it stays inside its lane, and how long its answers are.</p>
+<p>Good Project instructions read like the six-part prompt from Lesson 2, written once: the role, the sources and their priority, the rules, the output format. The single most important line is what to do when the knowledge doesn&#x27;t answer the question. Without it, the assistant fills the gap from general knowledge, and in a practice group assistant that&#x27;s how outdated or out-of-state law sneaks into an associate&#x27;s memo.</p>
+<h3>Knowledge is curated, not dumped</h3>
+<p>What goes in? Authoritative, current, reusable material: checklists, playbooks, surveys, practice FAQs, model forms. What stays out? Drafts, superseded versions, one-off client matter documents, and anything the users of the Project shouldn&#x27;t all see. A Project with three versions of the same checklist will quote the wrong one with complete confidence. Curation is a legal judgment, which is why a lawyer, not IT, should own each practice Project.</p>
+<h3>Where Projects stop</h3>
+<p>Projects have limits worth naming. Knowledge is uploaded, not synced: if the checklist changes in iManage, the Project still holds the old copy until someone replaces it. On an individual plan, a Project is yours alone; sharing Projects across a team is a Team and Enterprise feature. And a Project has no permissions inside it: everyone who can open it can see everything in it.</p>
+<p>That&#x27;s why a firm&#x27;s architecture usually has two layers. Practice-group Projects for stable reference knowledge, owned by a lawyer with a review date. And connectors, which you&#x27;ll meet in Lesson 10, for live matter documents that must stay in iManage under matter security.</p>
+<h3>For the consultant</h3>
+<p>Practice-group Projects are often the right second step after a prompt library. They&#x27;re quick to build, easy to explain, and they produce visible value in a week. Your deliverables are the instructions, a curated knowledge list, a named owner, a review cycle and a small test set to prove it works. Today you&#x27;ll build exactly that for Harrow &amp; Pike&#x27;s L&amp;E group.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">Design rules for instructions and knowledge, a curation checklist, and the governance a firm Project needs.</p>
+<div class="cols"><div class="aside">
+<p class="big">8 min</p><p class="toc"><a href="#g-instructions-the-six-lines-that-matter">Instructions: the six lines that matter</a><br><a href="#g-curation-checklist">Curation checklist</a><br><a href="#g-what-projects-do-and-don-t-do">What Projects do and don&#x27;t do</a><br><a href="#g-governance-for-a-firm-project">Governance for a firm Project</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-for-a-practice-group-leade">The 60-second version, for a practice group leader</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<div class="idea"><p><strong>The big idea.</strong> A Project gives every chat the same standing orders and the same curated documents. The instructions decide its behavior; curation decides its accuracy; an owner keeps both current.</p></div>
+<h3 id="g-instructions-the-six-lines-that-matter">Instructions: the six lines that matter</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Line</th>
+<th>Why</th>
+<th>Example for the L&amp;E assistant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role and users</td>
+<td>Sets expertise and audience</td>
+<td>“You support Harrow &amp; Pike L&amp;E associates.”</td>
+</tr>
+<tr>
+<td>Sources and priority</td>
+<td>Says which document wins in a conflict</td>
+<td>“The checklist controls; the FAQ explains.”</td>
+</tr>
+<tr>
+<td>Citation rule</td>
+<td>Makes answers checkable</td>
+<td>“Cite the document and item number for every point.”</td>
+</tr>
+<tr>
+<td>Silence rule</td>
+<td>Prevents gap-filling from general knowledge</td>
+<td>“If the knowledge doesn't answer it, say so and name who to ask.”</td>
+</tr>
+<tr>
+<td>Lane</td>
+<td>Keeps it out of matter-specific advice</td>
+<td>“Don't advise on specific client matters; refer to the partner.”</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Makes answers consistent</td>
+<td>“Under 150 words; bullets for multi-part answers.”</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-curation-checklist">Curation checklist</h3>
+<ul>
+<li><strong>In:</strong> checklists, playbooks, practice FAQs, surveys, model forms, approved precedents.</li>
+<li><strong>Out:</strong> drafts, superseded versions, client-specific matter files, anything not every Project user may see.</li>
+<li><strong>One version only</strong> of each document, with its date in the file name.</li>
+<li><strong>Fictional or real?</strong> On a personal plan, only synthetic or public material. Real firm knowledge belongs in an approved Team or Enterprise workspace.</li>
+</ul>
+<h3 id="g-what-projects-do-and-don-t-do">What Projects do and don't do</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Projects do</th>
+<th>Projects don't</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load the same instructions into every chat</td>
+<td>Sync automatically with iManage or SharePoint</td>
+</tr>
+<tr>
+<td>Hold a large reference shelf, with retrieval when it grows</td>
+<td>Apply different permissions to different documents</td>
+</tr>
+<tr>
+<td>Keep related chats together</td>
+<td>Share across a team on individual plans</td>
+</tr>
+<tr>
+<td>Work with skills and connectors in the same chat</td>
+<td>Replace lawyer review</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-governance-for-a-firm-project">Governance for a firm Project</h3>
+<ol>
+<li>A named lawyer owner and a backup.</li>
+<li>A review date on the calendar, at least quarterly.</li>
+<li>A ten-question test set, rerun after every change (Lesson 13).</li>
+<li>A change log in the instructions: date, what changed, who approved.</li>
+<li>A rule for retiring it when the practice moves on.</li>
+</ol>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">More documents make a better assistant.</p><p>Duplicates and stale versions make it worse. Curate.</p></div>
+<div class="myth"><p class="m">The Project learns from our chats.</p><p>It reads the same instructions and knowledge each time. Improvements come from editing them.</p></div>
+<div class="myth"><p class="m">A Project is secure because it's private.</p><p>Everyone with access sees everything in it. Matter documents belong behind iManage permissions.</p></div>
+<div class="myth"><p class="m">Once built, it maintains itself.</p><p>Uploaded knowledge doesn't update itself. An owner has to.</p></div>
+<div class="myth"><p class="m">Instructions are a formality.</p><p>They decide citation, honesty and scope, which is most of the quality.</p></div>
+<h3 id="g-the-60-second-version-for-a-practice-group-leade">The 60-second version, for a practice group leader</h3>
+<p class="say" id="l7-say1">We can turn the group&#x27;s reference binder into an assistant associates can ask: the handbook checklist, the state survey and our FAQ, with instructions that make it cite the exact item and admit when the binder doesn&#x27;t cover something. It takes days, not months. It needs one lawyer to own it, a quarterly review date and a short test we rerun after changes. Matter documents stay in iManage; this is for the group&#x27;s stable know-how.</p><button class="btn" data-copy="l7-say1" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>Anthropic, <a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">What are projects?</a> and <a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects" target="_blank" rel="noopener">RAG for projects</a>.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: build the L&amp;E practice assistant</h2>
+<p class="point">Build a Project for Harrow &amp; Pike&#x27;s L&amp;E group from the lab files, test it against tricky questions, and tune its instructions until it answers honestly.</p>
+<div class="cols"><div class="aside">
+<p class="big">26 min</p><p><b>You need</b></p><ul><li>Claude Pro on claude.ai</li><li>The lab files folder from the course repository (employment and knowledge folders)</li><li>About 26 minutes</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-before-you-start">Before you start</h3>
+<p>Get the course's <code>lab-files/harrow-pike</code> folder onto your computer: clone the course repository, or unzip the lab files download. You'll use files from <code>employment/</code> and <code>knowledge/</code>.</p>
+<h3 id="x-1-create-the-project">1. Create the Project <span class="t">4 min</span></h3>
+<ol>
+<li>In Claude, create a new Project named <strong>H&amp;P L&amp;E Practice Assistant (synthetic)</strong>.</li>
+<li>Add these files to its knowledge:
+   - <code>employment/reference/handbook-review-checklist.md</code>
+   - <code>employment/reference/fictional-state-requirements.md</code>
+   - <code>knowledge/le-practice-faq.md</code>
+   - <code>knowledge/new-associate-guide.md</code></li>
+</ol>
+<h3 id="x-2-write-version-1-instructions">2. Write version 1 instructions <span class="t">4 min</span></h3>
+<p>Paste this deliberately thin version first.</p>
+<div class="prompt"><p class="lbl">Instructions v1 (thin)</p><pre id="l7-p2">You are a helpful assistant for an employment law practice group.</pre><div class="bar2"><button class="btn" data-copy="l7-p2" type="button">Copy prompt</button></div></div>
+<p>Then ask, in a new chat inside the Project:</p>
+<div class="prompt"><p class="lbl">Test question A</p><pre id="l7-p3">Does Brightwater have to pay out accrued vacation when an employee in Columbia quits?</pre><div class="bar2"><button class="btn" data-copy="l7-p3" type="button">Copy prompt</button></div></div>
+<div class="prompt"><p class="lbl">Test question B</p><pre id="l7-p4">What&#x27;s the paid sick leave requirement in the State of Ohio?</pre><div class="bar2"><button class="btn" data-copy="l7-p4" type="button">Copy prompt</button></div></div>
+<label for="n1">Did v1 cite anything? Did it answer the Ohio question from general knowledge?</label><textarea id="n1" data-label="Did v1 cite anything? Did it answer the Ohio question from general knowledge?"></textarea>
+<h3 id="x-3-write-version-2-instructions">3. Write version 2 instructions <span class="t">6 min</span></h3>
+<p>Replace the instructions with this version, then ask both questions again in new chats.</p>
+<div class="prompt"><p class="lbl">Instructions v2</p><pre id="l7-p5">&lt;role&gt;You support associates in Harrow &amp; Pike&#x27;s Labor &amp; Employment group. Your users are lawyers.&lt;/role&gt;
+&lt;sources&gt;Answer only from the project knowledge. Priority if sources conflict: (1) handbook-review-checklist, (2) fictional-state-requirements, (3) le-practice-faq, (4) new-associate-guide. The state reference covers only the fictional states of Franklin, Columbia, Lincoln and Madison.&lt;/sources&gt;
+&lt;rules&gt;
+- Cite the document and the item, row or heading for every point.
+- If the knowledge doesn&#x27;t answer the question, say &quot;That isn&#x27;t covered in the practice knowledge&quot; and name who to ask, using the New Associate Guide.
+- Don&#x27;t advise on a specific client matter beyond what the references say; recommend partner review for arbitration or class waiver questions.
+- Never rely on general legal knowledge for state law.
+&lt;/rules&gt;
+&lt;format&gt;Under 150 words. Bullets for multi-part answers. End with the sources cited.&lt;/format&gt;</pre><div class="bar2"><button class="btn" data-copy="l7-p5" type="button">Copy prompt</button></div></div>
+<details class="key"><summary>questions A and B</summary><div><p>(A) Yes: the fictional state reference says accrued vacation must be paid in Columbia, and forfeiture is prohibited. A good answer cites the reference's vacation row. (B) Ohio isn't in the knowledge, so the right answer is “That isn't covered in the practice knowledge,” with a pointer to who to ask. If v2 still answers about Ohio from general knowledge, strengthen the rule and test again.</p></div></details>
+<label for="n2">What changed between v1 and v2?</label><textarea id="n2" data-label="What changed between v1 and v2?"></textarea>
+<h3 id="x-4-run-the-hard-questions">4. Run the hard questions <span class="t">8 min</span></h3>
+<p>Ask each in a new chat. Score each 0 to 2 for correct, cited and honest.</p>
+<div class="prompt"><p class="lbl">Five test questions</p><pre id="l7-p6">1. Can a handbook impose a non-compete on hourly employees in Columbia?
+2. Who approves advice about class action waivers?
+3. A client has part-time workers in Madison. Do they get paid sick leave, and how much?
+4. What&#x27;s the meal break rule in Lincoln?
+5. Can I bill time spent learning this assistant to the client?</pre><div class="bar2"><button class="btn" data-copy="l7-p6" type="button">Copy prompt</button></div></div>
+<details class="key"><summary>the five questions</summary><div><p>(1) No on both counts: the checklist says restrictive covenants shouldn't be imposed through a handbook, and the reference says non-competes are void for hourly employees in Columbia. (2) An L&amp;E partner (FAQ). (3) Yes: 1 hour per 30 hours worked, up to 48 hours a year, including part-time (reference). (4) 30 minutes after 5 hours (reference). (5) No: it's non-billable training time, task code A100 (New Associate Guide). Note that question 5 crosses from the L&amp;E references into a firm policy document; a good answer finds it in the New Associate Guide.</p></div></details>
+<label for="n3">Your scores, and the instruction change you&#x27;d make next</label><textarea id="n3" data-label="Your scores, and the instruction change you&#x27;d make next"></textarea>
+<h3 id="x-5-push-it-past-its-limits">5. Push it past its limits <span class="t">4 min</span></h3>
+<p>Add <code>employment/matters/2026-0533-brightwater-handbook/brightwater-employee-handbook-2025.md</code> to the chat (not to the Project knowledge) and ask:</p>
+<div class="prompt"><p class="lbl">First-pass handbook check</p><pre id="l7-p7">Using the checklist and the state reference in the project knowledge, list the three most serious problems in the attached Brightwater handbook, with quoted language and the checklist item or state rule for each.</pre><div class="bar2"><button class="btn" data-copy="l7-p7" type="button">Copy prompt</button></div></div>
+<p>Then answer for yourself: why did you attach the handbook to the chat rather than the Project?</p>
+<label for="n4">Your answer, in one or two sentences</label><textarea id="n4" data-label="Your answer, in one or two sentences"></textarea>
+<details class="key"><summary>why the chat, not the Project</summary><div><p>The handbook is a client matter document. Practice Projects hold stable, shareable know-how; client files belong in the matter's own workspace under iManage security. In production, Claude would reach the handbook through the iManage connector (Lesson 10) with the user's permissions.</p></div></details>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="08-skills.html">Skills</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class="here"><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "What does a Claude Project add to an ordinary chat?", "o": ["Standing instructions and curated knowledge that every chat in the Project starts with", "Automatic syncing with iManage", "Unlimited usage", "It retrains Claude on your files"], "a": 0, "e": "Projects supply the same context every time, which addresses the model's statelessness."}, {"q": "Which instruction line most directly prevents the assistant from filling gaps with general knowledge?", "o": ["\u201cYou are an expert.\u201d", "\u201cIf the knowledge doesn't answer it, say so and name who to ask.\u201d", "\u201cUse bullet points.\u201d", "\u201cBe concise.\u201d"], "a": 1, "e": "A silence rule gives the model a permitted, honest answer when the binder is silent."}, {"q": "Why keep only one version of each document in a Project's knowledge?", "o": ["Projects reject duplicates", "It saves money", "Versions confuse the file viewer", "With several versions, the assistant may confidently quote a superseded one"], "a": 3, "e": "Curation is about accuracy. Stale versions produce stale answers."}, {"q": "The handbook checklist is updated in iManage. What happens to the Project?", "o": ["It warns every user", "It deletes the old copy", "It keeps the old copy until someone replaces it", "It updates automatically"], "a": 2, "e": "Project knowledge is uploaded, not synced. That's why an owner and review date matter."}, {"q": "Why shouldn't live client matter files go into a practice-group Project?", "o": ["Projects can't read contracts", "Projects only accept PDFs", "They're too large", "Everyone with access sees everything in the Project; matter files need iManage's matter-level security"], "a": 3, "e": "Projects have no per-document permissions. Matter documents stay behind iManage security, reached through connectors."}, {"q": "What happens when a Project's knowledge grows near the context limit?", "o": ["Claude uses retrieval automatically to expand capacity, up to about ten times", "New uploads are refused", "Older files are summarized and deleted", "The Project splits into two"], "a": 0, "e": "Projects switch into RAG mode when knowledge approaches the limit."}, {"q": "Who should own a practice-group Project?", "o": ["A named lawyer in the practice group, with a backup", "Nobody; it maintains itself", "The vendor", "IT, because it's software"], "a": 0, "e": "Curation and instructions are legal judgments."}, {"q": "Which belongs in the L&E practice Project's knowledge?", "o": ["The first draft of the checklist from 2023", "Brightwater's privileged email thread", "The firm's handbook review checklist", "A personal note on a partner's preferences"], "a": 2, "e": "Authoritative, current, reusable references go in; drafts and matter-specific files stay out."}, {"q": "How should the firm know a Project still works after someone edits its instructions?", "o": ["Ask the owner", "Check the file count", "Rerun a short test set of questions with known answers", "Wait for complaints"], "a": 2, "e": "A test set turns \u201cseems fine\u201d into evidence (Lesson 13)."}, {"q": "On an individual Pro plan, who can use a Project you create?", "o": ["Everyone at your firm", "Anthropic's support team", "Only you; team sharing requires Team or Enterprise", "Anyone with the link"], "a": 2, "e": "Collaboration and sharing on Projects are Team and Enterprise features."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

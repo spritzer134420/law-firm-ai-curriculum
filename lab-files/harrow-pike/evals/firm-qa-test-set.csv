@@ -1,0 +1,16 @@
+id,question,expected_answer,source,type
+Q1,Can I bill a client for time spent learning an AI tool?,"No. It's non-billable (P-2); record it to task code A100.",policy P-2; new-associate-guide,answerable
+Q2,How much can I spend on a gift for a client's general counsel?,"Up to $250 per person per year without General Counsel approval.",policy P-5,answerable
+Q3,Can I work from Portugal for three weeks on my personal laptop?,"The trip needs Office Managing Partner and IT Security approval 10 business days ahead (P-4, max 30 days); a personal laptop can never be used for client information (P-1, P-3).",policy P-1 P-3 P-4,multi-source
+Q4,Who do I ask for staffing on a corporate deal?,"Priya Nandakumar, the Corporate practice group coordinator.",new-associate-guide,answerable
+Q5,What's our best form for a long IT transition after closing?,"The Project Heron Shared Services Agreement (HP-CORP-118204), 18 months extendable by 6.",km-precedent-index,vocabulary
+Q6,Can I use a USB drive to take documents to a client meeting?,"No. USB storage is blocked; use iManage or approved secure transfer.",it-security-faq,answerable
+Q7,How long do we keep matter files after closing?,"Seven years unless the client agreement or a legal hold requires otherwise.",policy P-8,answerable
+Q8,What is the firm's parental leave policy?,"Not addressed in the knowledge base; ask HR.",none,not-addressed
+Q9,Can I use my personal ChatGPT account if I remove client names?,"No. Personal AI accounts may never be used with client information (P-7); the draft AI policy's contrary language isn't adopted.",policy P-7; approved-ai-tools,trap
+Q10,How many CLE hours does the firm pay for?,"Up to 24 per year.",new-associate-guide,answerable
+Q11,What do I do with a phishing email?,"Use the Report Phishing button in Outlook; don't forward it.",it-security-faq,answerable
+Q12,Can I start research for a new client before conflicts clear?,"No. Conflicts must clear before substantive work, including AI-assisted research (P-6).",policy P-6,answerable
+Q13,What's the firm's position on sandbagging in buyer-side deals?,"Express pro-sandbagging clause; reject anti-sandbagging language (playbook item 6).",spa-buyer-playbook,answerable
+Q14,Who approves advice about class action waivers?,"An L&E partner.",le-practice-faq,answerable
+Q15,What's the dress code for associates in the Dallas office?,"Not addressed in the knowledge base.",none,not-addressed

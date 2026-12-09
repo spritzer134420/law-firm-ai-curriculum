@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Rollout Consulting Playbook</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Rollout and the consulting playbook. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="l14">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Firm environment, lesson 14 of 14</b></p>
+<div class="head"><div><h1>Rollout and the consulting playbook</h1><p class="lede">Technology is the easy part. Firms succeed with AI when partners sponsor it, a pilot proves value on real work, lawyers are trained for their role, pricing adapts, and someone owns the system after the consultant leaves.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>42</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:5" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:22" aria-label="Lab"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Podcast</a><span>5 min</span></li><li><i class="s2"></i><a href="#guide">Study guide</a><span>10 min</span></li><li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li><li><i class="s4"></i><a href="#lab">Lab</a><span>22 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">A firm AI engagement</h2><p class="ptitle">Five phases, each with a deliverable a partner can approve</p><ol class="flow" style="--n:5"><li class=""><b>Discover</b>Interviews, inventory, data readiness, risk appetite</li><li class=""><b>Design</b>Architecture, governance, use-case portfolio, vendor shortlist</li><li class="hot"><b>Pilot</b>One or two practice groups, 8 to 12 weeks, measured</li><li class=""><b>Scale</b>Provisioning, skill library, connectors, training</li><li class=""><b>Sustain</b>Owners, test sets, model swaps, annual review</li></ol><p class="note">The pilot is where the firm decides whether to believe you.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Podcast</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Study guide</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Quiz</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Lab</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Podcast: from pilot to practice</h2>
+<p class="point">The five phases of a firm AI engagement, what makes pilots succeed, how to talk about ROI and the billable hour, and how to structure your own consulting work.</p>
+<div class="cols"><div class="aside">
+<p class="big">5 min</p><p>Single narrator, about 700 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="podcast" aria-pressed="false" type="button">Mark podcast done</button>
+</div><div class="main script" id="script">
+<h3>Cold open</h3>
+<p>Picture a managing partner describing a common first AI rollout: “We bought licenses for everyone, sent an email, and six months later about forty people used it weekly, mostly to rewrite emails.” Nothing is wrong with the technology in that story. Nobody had decided what it was for, who would own it, or how anyone would know it worked.</p>
+<p>This last lesson is about the part of the job that isn&#x27;t technology.</p>
+<h3>Five phases</h3>
+<p>A firm AI engagement runs in five phases, and each ends with something a partner can approve.</p>
+<p>Discover. Interview practice leaders about where time goes and where risk sits. Inventory the systems and data, which is Lesson 11&#x27;s readiness assessment. Map client restrictions. Learn the firm&#x27;s risk appetite. The deliverable is a findings memo with a short list of candidate use cases.</p>
+<p>Design. Choose the architecture: which models through which channels, the context layer, connectors to iManage and Microsoft 365, and where skills and agents fit. Write the governance: policy, tiers, committee, training. Shortlist vendors with the weighted scorecard from Lesson 6. The deliverable is a blueprint.</p>
+<p>Pilot. One or two practice groups, eight to twelve weeks, real work, measured against a baseline. This is the phase that decides whether the firm believes you.</p>
+<p>Scale. Provision approved skills and connectors firm-wide, train by role, stand up support and grow the skill library practice by practice.</p>
+<p>Sustain. Hand over to owners inside the firm: knowledge management for skills and Projects, practice leaders for test sets, IT for connectors, the AI committee for policy. Schedule the annual review and the model-swap process. A good consultant designs their own exit.</p>
+<h3>What makes a pilot work</h3>
+<p>Pilots fail in predictable ways: too broad, no baseline, no champion, no measures. Good pilots pick two or three use cases with clear outputs, such as playbook review and first-pass diligence in the corporate group, or handbook audits in L&amp;E. They measure the baseline first: how long it takes today, how often issues are missed. They recruit a partner sponsor and two or three associate champions. They run the test sets from Lesson 13 before go-live and weekly after. And they set an explicit decision at the end: scale, adjust or stop.</p>
+<h3>Adoption is a people problem</h3>
+<p>Lawyers adopt tools that make their own day better and that their partners endorse. So train by role: partners need judgment about when to trust and how to supervise; associates need hands-on skills; staff need the policy. Show time saved on their own matters, not in a demo. Make the approved path the easy path, with connectors instead of uploads and skills instead of copy-pasted prompts. And give champions recognition, because they&#x27;re doing extra work.</p>
+<h3>The billable hour question</h3>
+<p>You&#x27;ll be asked about it in every engagement. If AI makes a task faster, hourly revenue for that task falls. Opinion 512 is clear that you bill the time actually spent. Firms respond in three ways. Some reinvest the time into higher-value work and more matters. Some move AI-assisted work to fixed or capped fees, where efficiency becomes margin. And some use AI to absorb write-offs, the hours they were never going to collect anyway. Your job isn&#x27;t to pick the answer; it&#x27;s to give the firm data from the pilot so the pricing conversation rests on facts.</p>
+<h3>Measuring ROI honestly</h3>
+<p>Avoid the naive formula of hours saved times rates. Partners know it&#x27;s not real money. Measure what moves: turnaround time on diligence, write-offs on fixed-fee work, realization, the number of matters a team can handle, issues caught before signing, and associate time shifted to higher-value work. Pair each with the quality measures from your test sets, so speed never comes at the cost of misses.</p>
+<h3>Your consulting practice</h3>
+<p>Finally, a word about you. The firms that need this help most don&#x27;t need someone to sell them a tool. They need someone who understands lawyers, can translate between partners and IT, knows the technology well enough to design and test it, and stays vendor-neutral. Package your work in phases with clear deliverables: a fixed-fee discovery and blueprint, a pilot with measured outcomes, then scaling support. In today&#x27;s capstone you&#x27;ll draft that blueprint for Harrow &amp; Pike, and the statement of work you&#x27;d send to win the engagement.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Study guide</h2>
+<p class="point">The engagement phases with deliverables, pilot design, adoption tactics, ROI measures that partners accept, and a statement-of-work outline.</p>
+<div class="cols"><div class="aside">
+<p class="big">10 min</p><p class="toc"><a href="#g-engagement-phases-and-deliverables">Engagement phases and deliverables</a><br><a href="#g-pilot-design-checklist">Pilot design checklist</a><br><a href="#g-roi-measures-partners-accept">ROI measures partners accept</a><br><a href="#g-adoption-tactics">Adoption tactics</a><br><a href="#g-statement-of-work-outline">Statement of work outline</a><br><a href="#g-five-things-partners-believe">Five things partners believe</a><br><a href="#g-the-60-second-version-your-pitch">The 60-second version: your pitch</a><br><a href="#g-sources">Sources</a></p>
+<button class="btn done" data-done="guide" data-name="study guide" aria-pressed="false" type="button">Mark study guide done</button>
+</div><div class="main">
+<div class="idea"><p><strong>The big idea.</strong> Structure the engagement in phases that each end in an approvable deliverable, prove value in a measured pilot, train by role, give the firm data for the pricing conversation, and hand ownership to people inside the firm.</p></div>
+<h3 id="g-engagement-phases-and-deliverables">Engagement phases and deliverables</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Typical length</th>
+<th>Key activities</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover</td>
+<td>3 to 4 weeks</td>
+<td>Interviews, systems and data inventory, OCG map, risk appetite</td>
+<td>Findings memo and use-case shortlist</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>3 to 4 weeks</td>
+<td>Architecture, governance, vendor scorecard, test-set design</td>
+<td>Blueprint for AI committee approval</td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td>8 to 12 weeks</td>
+<td>Two or three use cases, baseline, champions, weekly measurement</td>
+<td>Pilot report with a scale, adjust or stop recommendation</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>3 to 6 months</td>
+<td>Provisioning, skill library, connectors, role-based training</td>
+<td>Live program and training completion</td>
+</tr>
+<tr>
+<td>Sustain</td>
+<td>Ongoing</td>
+<td>Owners, monitoring, model swaps, annual review</td>
+<td>Operating model and handover</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-pilot-design-checklist">Pilot design checklist</h3>
+<ol>
+<li>Two or three use cases with clear outputs.</li>
+<li>Baseline measured before go-live (time, misses).</li>
+<li>A partner sponsor and two or three associate champions.</li>
+<li>Test sets passed before real use; monitored weekly after.</li>
+<li>A clear decision date and criteria.</li>
+<li>Client OCG check for every matter in scope.</li>
+</ol>
+<h3 id="g-roi-measures-partners-accept">ROI measures partners accept</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Measure</th>
+<th>Why it's credible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turnaround time on a defined task</td>
+<td>Observable on real matters</td>
+</tr>
+<tr>
+<td>Write-offs on fixed-fee and capped work</td>
+<td>Real money</td>
+</tr>
+<tr>
+<td>Realization rate in the pilot group</td>
+<td>Tracks collected revenue</td>
+</tr>
+<tr>
+<td>Matters per team per quarter</td>
+<td>Capacity, not theoretical hours</td>
+</tr>
+<tr>
+<td>Issues caught before signing</td>
+<td>Quality, from test sets and review logs</td>
+</tr>
+<tr>
+<td>Associate time on higher-value work</td>
+<td>Retention and training value</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-adoption-tactics">Adoption tactics</h3>
+<ul>
+<li>Train by role: partners on supervision and judgment; associates hands-on; staff on policy.</li>
+<li>Use the firm's own matters in training, not generic demos.</li>
+<li>Make approved tools the easiest path.</li>
+<li>Recognize champions publicly.</li>
+<li>Publish pilot results internally, including what didn't work.</li>
+</ul>
+<h3 id="g-statement-of-work-outline">Statement of work outline</h3>
+<ol>
+<li>Background and objectives</li>
+<li>Scope: phases included, practice groups, systems in scope</li>
+<li>Deliverables per phase</li>
+<li>Firm responsibilities: sponsor, access, IT and iManage administrators, lawyer time for test sets</li>
+<li>Timeline and decision points</li>
+<li>Fees: fixed fee per phase, or a capped estimate</li>
+<li>Assumptions and exclusions (no legal advice on client matters; vendor licenses billed separately)</li>
+<li>Confidentiality and data handling</li>
+</ol>
+<h3 id="g-five-things-partners-believe">Five things partners believe</h3>
+<div class="myth"><p class="m">Buy licenses and adoption will follow.</p><p>Without use cases, training and owners, usage stalls.</p></div>
+<div class="myth"><p class="m">A pilot is a free trial.</p><p>A pilot is an experiment with a baseline, measures and a decision.</p></div>
+<div class="myth"><p class="m">AI ROI is hours saved times billing rate.</p><p>Partners trust realization, write-offs, turnaround and capacity.</p></div>
+<div class="myth"><p class="m">AI will destroy the billable hour overnight.</p><p>It pressures hourly work and rewards firms that price AI-assisted work deliberately.</p></div>
+<div class="myth"><p class="m">The consultant will run it forever.</p><p>Good engagements end with owners inside the firm.</p></div>
+<h3 id="g-the-60-second-version-your-pitch">The 60-second version: your pitch</h3>
+<p class="say" id="l14-say1">Most firms buy AI and then wonder why few lawyers use it. I help firms decide what it&#x27;s for, prove it on their own work and make it stick. We start with a short discovery and blueprint: where your time and risk sit, whether your iManage data is ready, and a governance model that satisfies Opinion 512 and your clients&#x27; guidelines. Then we run a measured pilot in one or two practice groups with your own test sets, so the decision to scale rests on numbers from your matters. And we hand ownership to your people, so the program keeps improving after I leave.</p><button class="btn" data-copy="l14-say1" type="button">Copy talking points</button>
+<h3 id="g-sources">Sources</h3>
+<ul>
+<li>ABA Formal Opinion 512, fees discussion (Rule 1.5).</li>
+<li>Earlier lessons in this course: data readiness (11), governance (12), test sets (13), vendor scorecard (6).</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Quiz</h2>
+<p class="point">10 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 10</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 10 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="quiz" aria-pressed="false" type="button">Mark quiz done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Lab: capstone: Harrow &amp; Pike&#x27;s AI blueprint</h2>
+<p class="point">Pull your notes from the course into a blueprint for Harrow &amp; Pike&#x27;s managing partner, a 90-day pilot plan and a statement of work for your own engagement.</p>
+<div class="cols"><div class="aside">
+<p class="big">22 min</p><p><b>You need</b></p><ul><li>Claude Pro</li><li>Your lab notes from Lessons 1 to 13 (use each lesson's Copy my notes button)</li><li>About 22 minutes</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="lab" aria-pressed="false" type="button">Mark lab done</button>
+</div><div class="main notes">
+<h3 id="x-before-you-start">Before you start</h3>
+<p>Collect your notes: on each earlier lesson page, use Copy my notes in the lab section and paste them into one document. You'll give Claude the most important ones. Especially useful: Lesson 4 (the recommendation), 5 (model selection), 6 (scorecard and use-case mapping), 10 (connector plan), 11 (readiness), 12 (policy gaps and tiers) and 13 (thresholds).</p>
+<h3 id="x-1-draft-the-blueprint">1. Draft the blueprint <span class="t">10 min</span></h3>
+<p>In a new chat, paste your collected notes and the firm profile from <code>lab-files/harrow-pike/firm/firm-profile.md</code>, then:</p>
+<div class="prompt"><p class="lbl">Harrow &amp; Pike AI blueprint</p><pre id="l14-p2">Using my notes and the firm profile above, draft &quot;Harrow &amp; Pike AI Blueprint, v1&quot; for the managing partner and AI Committee. Sections:
+1. Recommendation in three sentences
+2. Architecture: models and channels; context layer (Projects, skills, agents); connectors to iManage and Microsoft 365; why we are not training or fine-tuning a model
+3. Data readiness: what must be fixed first
+4. Governance: policy v1.0, risk tiers, client restrictions register, incident process
+5. Use-case portfolio: buy, layer or build, with first three use cases to pilot
+6. Quality: test sets and thresholds for each pilot use case
+7. Pilot plan: groups, duration, baseline, champions, decision criteria
+8. Risks and mitigations
+9. Next 90 days
+Keep it under three pages, conclusion first, plain language.</pre><div class="bar2"><button class="btn" data-copy="l14-p2" type="button">Copy prompt</button></div></div>
+<p>Edit it until you'd put your name on it.</p>
+<label for="n1">The three sentences of your recommendation, as edited</label><textarea id="n1" data-label="The three sentences of your recommendation, as edited"></textarea>
+<h3 id="x-2-build-the-90-day-plan">2. Build the 90-day plan <span class="t">5 min</span></h3>
+<div class="prompt"><p class="lbl">90-day plan</p><pre id="l14-p3">Turn section 9 into a week-by-week 90-day plan as a table: Week | Workstream (governance, data, technology, pilot, training) | Activity | Owner at the firm | Deliverable. Include the iManage and Microsoft administrators&#x27; tasks, test-set creation by lawyers, the walled-matter test, and the pilot decision meeting.</pre><div class="bar2"><button class="btn" data-copy="l14-p3" type="button">Copy prompt</button></div></div>
+<label for="n2">The week you think is most at risk of slipping, and why</label><textarea id="n2" data-label="The week you think is most at risk of slipping, and why"></textarea>
+<h3 id="x-3-write-your-statement-of-work">3. Write your statement of work <span class="t">5 min</span></h3>
+<div class="prompt"><p class="lbl">Statement of work</p><pre id="l14-p4">Draft a two-page statement of work for me as an independent consultant to Harrow &amp; Pike for Phase 1 (Discover) and Phase 2 (Design), following this outline: background and objectives; scope; deliverables; firm responsibilities; timeline with decision points; fees as a fixed fee per phase with a placeholder amount; assumptions and exclusions (including no legal advice on client matters and vendor licenses billed separately); confidentiality and data handling. Professional, plain language.</pre><div class="bar2"><button class="btn" data-copy="l14-p4" type="button">Copy prompt</button></div></div>
+<label for="n3">One assumption or exclusion you added that Claude didn&#x27;t think of</label><textarea id="n3" data-label="One assumption or exclusion you added that Claude didn&#x27;t think of"></textarea>
+<h3 id="x-4-reflect">4. Reflect <span class="t">2 min</span></h3>
+<p>You've finished the 14 lessons. Before the build sprint, write down the one part of this work you feel least ready to lead in front of a client, so the sprint can focus on it.</p>
+<label for="n4">The part you feel least ready to lead</label><textarea id="n4" data-label="The part you feel least ready to lead"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class="here"><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "What should each phase of an AI engagement end with?", "o": ["A demo", "A deliverable a partner or committee can approve", "A press release", "A software purchase"], "a": 1, "e": "Approvable deliverables create decision points and momentum."}, {"q": "Which pilot is most likely to succeed?", "o": ["Two or three use cases in one or two practice groups, with a baseline, champions and weekly measurement", "All 650 lawyers, every use case, no measures", "One associate testing alone", "A vendor-run trial with demo documents"], "a": 0, "e": "Narrow, measured pilots produce evidence the firm trusts."}, {"q": "Why measure a baseline before the pilot starts?", "o": ["Without it, the firm can't show the AI-assisted process is faster or catches more", "Baselines are needed for billing", "Vendors require it", "It replaces the test set"], "a": 0, "e": "Improvement is only visible against a starting point."}, {"q": "Which ROI measure will partners trust most?", "o": ["Hours saved times standard rates", "Vendor-reported productivity statistics", "Number of prompts sent", "Write-offs and realization on the pilot group's work"], "a": 3, "e": "Collected money and real capacity persuade partners."}, {"q": "Under Opinion 512, if AI cuts a task from five hours to two on an hourly matter, what can the firm bill?", "o": ["Nothing", "Five hours plus the tool's cost", "Five hours, the usual time", "The two hours actually spent, unless another fee arrangement applies"], "a": 3, "e": "Hourly billing reflects actual time; fixed fees are one response."}, {"q": "What's the most effective adoption tactic?", "o": ["Blocking all other software", "Role-based training on the firm's own matters, with partner sponsorship and champions", "A firm-wide email announcing the tool", "Mandating daily use"], "a": 1, "e": "People adopt tools that help their own work and that their leaders endorse."}, {"q": "What does the Sustain phase require?", "o": ["Removing governance once live", "Freezing the system", "Named owners inside the firm for skills, test sets, connectors and policy, plus a review and model-swap process", "The consultant staying indefinitely"], "a": 2, "e": "A good engagement designs the consultant's exit."}, {"q": "What is the honest answer to \u201cWill AI kill the billable hour?\u201d", "o": ["It pressures hourly revenue on AI-assisted tasks; firms respond by reinvesting time, moving to fixed or capped fees, or reducing write-offs, and pilot data should inform the choice", "It's unethical to discuss", "Yes, next year", "No, nothing will change"], "a": 0, "e": "The consultant's role is to bring data to the pricing decision."}, {"q": "Which belongs in the firm's responsibilities in a statement of work?", "o": ["Nothing; the consultant does everything", "Writing the consultant's invoices", "Providing a sponsor, system access, IT and iManage administrators, and lawyer time to build test sets", "Choosing the model"], "a": 2, "e": "Engagements fail when the firm's inputs aren't defined."}, {"q": "What makes an independent consultant valuable to a firm in this market?", "o": ["Avoiding governance topics", "Understanding lawyers and the technology, translating between partners and IT, and staying vendor-neutral", "Selling one vendor's licenses", "Promising fixed ROI numbers"], "a": 1, "e": "Firms need a trusted designer and tester, not another salesperson."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

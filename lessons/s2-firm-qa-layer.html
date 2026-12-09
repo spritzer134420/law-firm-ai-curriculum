@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 2 Firm QA Layer</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: The firm-wide Q&amp;A layer. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="s2">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Build sprint, session 2 of 5</b></p>
+<div class="head"><div><h1>The firm-wide Q&amp;A layer</h1><p class="lede">Build the assistant every lawyer at Harrow &amp; Pike would use first: answers about firm policies, IT, practice FAQs and precedents, with citations, honest silence, and a test score you can show the AI Committee.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>58</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:3" aria-label="Briefing"></a><a class="s2" href="#guide" style="flex:6" aria-label="Reference"></a><a class="s3" href="#quiz" style="flex:4" aria-label="Check"></a><a class="s4" href="#lab" style="flex:45" aria-label="Build"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Briefing</a><span>3 min</span></li><li><i class="s2"></i><a href="#guide">Reference</a><span>6 min</span></li><li><i class="s3"></i><a href="#quiz">Check</a><span>4 min</span></li><li><i class="s4"></i><a href="#lab">Build</a><span>45 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">The Q&amp;A layer</h2><p class="ptitle">From associate question to cited answer</p><ol class="flow" style="--n:5"><li class=""><b>Question</b>“Can I bill time learning the AI tool?”</li><li class="hot"><b>Project instructions</b>Sources, priority, citation and silence rules</li><li class=""><b>Knowledge</b>Policies, IT FAQ, guides, precedent index</li><li class=""><b>Answer</b>Cited, short, honest when silent</li><li class=""><b>Test set</b>15 questions scored weekly</li></ol><p class="note">Done means it passes the test set, not that the demo went well.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Briefing</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Reference</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Check</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Build</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Briefing: the first thing everyone uses</h2>
+<p class="point">Why firm Q&amp;A is the right first deployment, and what “done” means for it.</p>
+<div class="cols"><div class="aside">
+<p class="big">3 min</p><p>Single narrator, about 200 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="briefing" aria-pressed="false" type="button">Mark briefing done</button>
+</div><div class="main script" id="script">
+<h3>Briefing</h3>
+<p>Ask associates at any firm what they&#x27;d use an AI assistant for first, and you&#x27;ll hear the same things. Can I bill this? Who do I ask for staffing? What&#x27;s the travel rule? Where&#x27;s the form for this kind of deal? The answers exist, spread across policy manuals, guides, FAQs and precedent indexes. The questions land on senior associates, office administrators and knowledge management, over and over.</p>
+<p>That makes firm Q&amp;A the right first deployment. It&#x27;s green-tier work under the risk model from Lesson 12: internal, low stakes, high volume. It&#x27;s easy to explain. And it trains every lawyer in how the tools behave, including the habit of checking citations.</p>
+<p>Today you&#x27;ll build it as a Project over the firm knowledge, and then do the part most firms skip: test it against fifteen questions with known answers and tune it until it passes. The test set includes traps: a question the knowledge doesn&#x27;t answer, a vocabulary mismatch between “IT transition” and “Shared Services Agreement,” and a conflict between the draft AI policy, which seems to allow personal accounts, and the actual policy, which forbids them. That last trap is why the instructions need a source-priority rule: approved policy beats a draft.</p>
+<p>By the end you&#x27;ll have something you could take to an AI Committee: instructions, a knowledge list, a test score and a short deployment note with an owner and a review date.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Reference</h2>
+<p class="point">The architecture of the Q&amp;A layer, the source-priority rule, and the deployment note format.</p>
+<div class="cols"><div class="aside">
+<p class="big">6 min</p><p class="toc"><a href="#g-architecture">Architecture</a><br><a href="#g-source-priority">Source priority</a><br><a href="#g-deployment-note-format">Deployment note format</a></p>
+<button class="btn done" data-done="guide" data-name="reference" aria-pressed="false" type="button">Mark reference done</button>
+</div><div class="main">
+<h3 id="g-architecture">Architecture</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instructions</td>
+<td>Role, source priority, citation rule, silence rule, matter-advice boundary, length</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>Policy manual, approved AI tools, draft AI policy (as a draft), new associate guide, IT FAQ, KM precedent index, L&amp;E FAQ</td>
+</tr>
+<tr>
+<td>Test set</td>
+<td><code>evals/firm-qa-test-set.csv</code>, 15 questions</td>
+</tr>
+<tr>
+<td>Rubric</td>
+<td><code>evals/scoring-rubric.md</code>, pass at 7 of 8</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>At least 13 of 15 questions pass</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-source-priority">Source priority</h3>
+<ol>
+<li>Policy manual and approved tools list (approved policy)</li>
+<li>Guides and FAQs (explanatory)</li>
+<li>Precedent index (reference)</li>
+<li>Drafts, which are never authoritative; say a draft is a draft</li>
+</ol>
+<h3 id="g-deployment-note-format">Deployment note format</h3>
+<ul>
+<li><strong>Name and version</strong></li>
+<li><strong>Owner and backup</strong></li>
+<li><strong>Users and scope</strong> (what it's for, what it's not for)</li>
+<li><strong>Knowledge list</strong> with dates</li>
+<li><strong>Test results</strong> (pass rate, failures and fixes)</li>
+<li><strong>Known limits</strong></li>
+<li><strong>Review date</strong></li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Check</h2>
+<p class="point">5 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 5</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 5 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="check" aria-pressed="false" type="button">Mark check done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Build: build, test and tune to the threshold</h2>
+<p class="point">Build the Project, run all 15 test questions, tune instructions until it passes the threshold, and write the deployment note.</p>
+<div class="cols"><div class="aside">
+<p class="big">45 min</p><p><b>You need</b></p><ul><li>Claude Pro on claude.ai</li><li>The workspace from Sprint 1 (or the lab files)</li><li>The scoring rubric in evals/</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="build" aria-pressed="false" type="button">Mark build done</button>
+</div><div class="main notes">
+<h3 id="x-1-build-the-project">1. Build the Project <span class="t">8 min</span></h3>
+<ol>
+<li>Create a Project named <strong>H&amp;P Firm Knowledge v1 (synthetic)</strong>.</li>
+<li>Add knowledge: <code>firm/policy-manual-excerpt.md</code>, <code>firm/approved-ai-tools.md</code>, <code>firm/ai-use-policy-draft.md</code>, and all four files in <code>knowledge/</code>.</li>
+<li>Paste the instructions from <code>solutions/project-instructions-firm-qa.md</code>, then add one line of your own about source priority, using the reference above.</li>
+</ol>
+<label for="n1">The source-priority line you added</label><textarea id="n1" data-label="The source-priority line you added"></textarea>
+<h3 id="x-2-run-the-full-test-set">2. Run the full test set <span class="t">20 min</span></h3>
+<p>Open <code>evals/firm-qa-test-set.csv</code>. Ask all 15 questions, each in a new chat inside the Project. Score each with the rubric. Keep a tally: question, score out of 8, pass or fail, what went wrong.</p>
+<details class="key"><summary>where systems usually fail</summary><div><p>Q3 (three sources and two answers), Q5 (Heron versus Wren), Q8 and Q15 (should be “not covered”), and Q9 (the draft-policy trap). If Q9 fails, your source-priority rule isn't explicit enough: name the documents. If Q8 or Q15 fail, strengthen the silence rule and tell it not to use general knowledge.</p></div></details>
+<label for="n2">Your first-run pass rate and the failed question numbers</label><textarea id="n2" data-label="Your first-run pass rate and the failed question numbers"></textarea>
+<h3 id="x-3-tune-and-re-test">3. Tune and re-test <span class="t">12 min</span></h3>
+<p>Change the instructions to fix the failures. Re-run only the failed questions, then two that passed, to check you didn't break anything. Repeat until at least 13 of 15 pass.</p>
+<label for="n3">Each instruction change and its effect</label><textarea id="n3" data-label="Each instruction change and its effect"></textarea>
+<h3 id="x-4-write-the-deployment-note">4. Write the deployment note <span class="t">5 min</span></h3>
+<div class="prompt"><p class="lbl">Draft the deployment note</p><pre id="s2-p1">Draft a one-page deployment note for the AI Committee about &quot;H&amp;P Firm Knowledge v1&quot; using this information: [paste your knowledge list, final instructions, test results and failures]. Use these headings: Name and version; Owner and backup; Users and scope; Knowledge list with dates; Test results; Known limits; Review date. Plain language.</pre><div class="bar2"><button class="btn" data-copy="s2-p1" type="button">Copy prompt</button></div></div>
+<label for="n4">Your final pass rate, and the owner you&#x27;d propose at a real firm</label><textarea id="n4" data-label="Your final pass rate, and the owner you&#x27;d propose at a real firm"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="s3-contract-review-workflow.html">Contract review workflow</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class="here"><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "Why is firm Q&A a good first deployment?", "o": ["It needs no instructions", "It requires agents", "It's internal, lower-risk, high-volume work that teaches every lawyer how the tools behave", "It replaces the conflicts system"], "a": 2, "e": "Green-tier, visible value and broad training benefit."}, {"q": "The draft AI policy seems to allow personal accounts; Policy P-7 forbids them. What should the assistant do?", "o": ["Refuse to answer", "Follow the approved policy, P-7, and note that the other document is a draft", "Follow the more recent document", "Average the two"], "a": 1, "e": "A source-priority rule resolves conflicts in favor of approved policy."}, {"q": "What counts as \u201cdone\u201d for the Q&A layer?", "o": ["Uploading all the files", "A successful demo", "Ten lawyers liking it", "Passing the agreed threshold on the test set, with an owner and review date recorded"], "a": 3, "e": "Done is defined by evidence and ownership."}, {"q": "Which question tests vocabulary mismatch?", "o": ["Asking about CLE hours", "Asking for the best form for a long IT transition, where the answer is the Heron Shared Services Agreement", "Asking about gift limits", "Asking about USB drives"], "a": 1, "e": "The best document uses different words than the question."}, {"q": "What goes in the deployment note's known limits?", "o": ["Nothing; limits discourage use", "Every chat transcript", "The vendor's roadmap", "What the assistant doesn't cover and where it failed in testing, so users know when to ask a person"], "a": 3, "e": "Honest limits build trust and guide escalation."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

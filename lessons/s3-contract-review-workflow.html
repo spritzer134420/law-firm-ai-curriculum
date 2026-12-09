@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 3 Contract Review Workflow</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: The contract review workflow. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="s3">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Build sprint, session 3 of 5</b></p>
+<div class="head"><div><h1>The contract review workflow</h1><p class="lede">Grow the indemnity skill into a full buyer-side SPA review against all fifteen playbook items, run it on the Project Falcon seller draft, and test it before the deal partner sees a word.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>58</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:3" aria-label="Briefing"></a><a class="s2" href="#guide" style="flex:6" aria-label="Reference"></a><a class="s3" href="#quiz" style="flex:4" aria-label="Check"></a><a class="s4" href="#lab" style="flex:45" aria-label="Build"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Briefing</a><span>3 min</span></li><li><i class="s2"></i><a href="#guide">Reference</a><span>6 min</span></li><li><i class="s3"></i><a href="#quiz">Check</a><span>4 min</span></li><li><i class="s4"></i><a href="#lab">Build</a><span>45 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">The SPA review workflow</h2><p class="ptitle">What the skill does, step by step</p><ol class="flow" style="--n:6"><li class=""><b>Load playbook</b>All 15 items, opening to walk-away</li><li class="hot"><b>Find definitions</b>MAE, Material Contract, Intentional Fraud</li><li class=""><b>Quote first</b>Exact language for each item</li><li class=""><b>Classify</b>Opening, fallback, beyond walk-away, not addressed</li><li class=""><b>Redline</b>Proposed language for each gap</li><li class=""><b>Partner email</b>Five lines, worst issues first</li></ol><p class="note">Definitions are where reviews go wrong. Make finding them a step.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Briefing</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Reference</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Check</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Build</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Briefing: from one clause to the whole agreement</h2>
+<p class="point">How a narrow skill becomes a full review workflow, and why definitions and cross-references are where SPA reviews go wrong.</p>
+<div class="cols"><div class="aside">
+<p class="big">3 min</p><p>Single narrator, about 200 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="briefing" aria-pressed="false" type="button">Mark briefing done</button>
+</div><div class="main script" id="script">
+<h3>Briefing</h3>
+<p>In Lesson 8 you built a skill for one article of the agreement. Today you&#x27;ll grow it to cover the whole seller draft against all fifteen items in Harrow &amp; Pike&#x27;s playbook: basket, cap, survival, scrape, sandbagging, fraud and exclusive remedy, plus the Material Adverse Effect definition, the seller non-compete, consents, the Material Contracts rep, key employees, change-in-control payments and governing law.</p>
+<p>The hard part of a full agreement isn&#x27;t length. It&#x27;s that meaning lives in definitions and cross-references. In the Falcon draft, “Intentional Fraud” is defined in one section and used in two others. The Material Adverse Effect definition hides two carve-outs a buyer should resist. And the Material Contracts representation says “to Sellers&#x27; knowledge,” which quietly shifts risk to your client. A review that reads clause by clause without resolving definitions will miss exactly the issues a partner cares about. So the skill makes finding and quoting definitions an explicit step.</p>
+<p>You&#x27;ll run the skill in Claude Code against the seller draft in your workspace, write the issues table to work-product, and then test it. Two tests: the full-agreement answer key from the diligence summary, and the five indemnity test cases, which check that expanding the skill didn&#x27;t break the part that already worked. That&#x27;s regression testing from Lesson 13, applied to your own work.</p>
+<p>The last output is the one a deal partner actually reads: a five-line email, worst issues first. If the skill can&#x27;t produce a good one, it isn&#x27;t finished.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Reference</h2>
+<p class="point">The structure of the full-SPA skill, the definitions step, and the outputs the deal partner expects.</p>
+<div class="cols"><div class="aside">
+<p class="big">6 min</p><p class="toc"><a href="#g-skill-structure-for-a-full-agreement-review">Skill structure for a full-agreement review</a><br><a href="#g-definitions-worth-forcing-into-the-steps">Definitions worth forcing into the steps</a><br><a href="#g-what-done-means">What “done” means</a></p>
+<button class="btn done" data-done="guide" data-name="reference" aria-pressed="false" type="button">Mark reference done</button>
+</div><div class="main">
+<h3 id="g-skill-structure-for-a-full-agreement-review">Skill structure for a full-agreement review</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Section of SKILL.md</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Description</td>
+<td>Buyer-side SPA or APA review against the firm playbook; triggers on “review the SPA,” “mark up the purchase agreement,” “issues list”</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>Load playbook; resolve definitions; quote first; classify; redline; partner email</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Meets opening / Within fallback (partner approval) / Beyond walk-away / Not addressed</td>
+</tr>
+<tr>
+<td>Output 1</td>
+<td>Issues table: #</td>
+</tr>
+<tr>
+<td>Output 2</td>
+<td>Partner email, five lines, worst first</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>Quote exactly; use only the playbook; flag knowledge qualifiers; don't invent issues</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td><code>reference/playbook.md</code> (all 15 items)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-definitions-worth-forcing-into-the-steps">Definitions worth forcing into the steps</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Defined term</th>
+<th>Why it matters in Falcon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intentional Fraud</td>
+<td>Narrows the fraud carve-out to Article III, specific intent, final judgment</td>
+</tr>
+<tr>
+<td>Material Adverse Effect</td>
+<td>Carve-outs (d) and (e) shift customer-loss and projection risk to the buyer</td>
+</tr>
+<tr>
+<td>Material Contract</td>
+<td>Threshold drives what the consents rep and closing condition cover</td>
+</tr>
+<tr>
+<td>Purchase Price</td>
+<td>Base for basket and cap calculations</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-what-done-means">What “done” means</h3>
+<ul>
+<li>All findings in the answer key's item 9 list, plus the MAE and knowledge-qualifier points.</li>
+<li>No invented issues on the buyer-friendly test case.</li>
+<li>A partner email you'd send without editing more than one line.</li>
+</ul>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Check</h2>
+<p class="point">5 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 5</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 5 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="check" aria-pressed="false" type="button">Mark check done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Build: build and test the SPA review skill</h2>
+<p class="point">Write hp-spa-review, run it in Claude Code on the Falcon seller draft, check it against the answer key and the test set, and produce the partner email.</p>
+<div class="cols"><div class="aside">
+<p class="big">45 min</p><p><b>You need</b></p><ul><li>Claude Code and the Sprint 1 workspace</li><li>Your hp-indemnity-review skill</li><li>About 45 minutes</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="build" aria-pressed="false" type="button">Mark build done</button>
+</div><div class="main notes">
+<h3 id="x-1-write-hp-spa-review">1. Write hp-spa-review <span class="t">15 min</span></h3>
+<p>Copy your <code>hp-indemnity-review</code> folder in <code>~/.claude/skills/</code> to a new folder named <code>hp-spa-review</code>. Edit its SKILL.md:</p>
+<ul>
+<li>Change <code>name:</code> to <code>hp-spa-review</code> and rewrite the description for full-agreement review.</li>
+<li>Replace the steps with the six in the reference above, including “resolve and quote definitions.”</li>
+<li>Update the output to the issues table plus the partner email.</li>
+<li>Make sure <code>reference/playbook.md</code> is the full 15-item playbook.</li>
+</ul>
+<div class="prompt"><p class="lbl">Ask Claude to critique your SKILL.md first</p><pre id="s3-p1">Here&#x27;s a SKILL.md for a buyer-side SPA review skill. Critique it as a senior M&amp;A partner and a prompt engineer: what will it miss, where is it ambiguous, and is the description likely to trigger correctly? Suggest specific edits, not a rewrite.
+
+[paste your SKILL.md]</pre><div class="bar2"><button class="btn" data-copy="s3-p1" type="button">Copy prompt</button></div></div>
+<label for="n1">The edits you accepted</label><textarea id="n1" data-label="The edits you accepted"></textarea>
+<h3 id="x-2-run-it-on-the-seller-draft">2. Run it on the seller draft <span class="t">10 min</span></h3>
+<p>Start Claude Code in <code>hp-workspace</code> and run:</p>
+<div class="prompt"><p class="lbl">Run the review</p><pre id="s3-p2">/hp-spa-review Review corporate/matters/2026-0417-project-falcon/spa/spa-seller-draft-v2-excerpts.md against the playbook. Write the issues table to work-product/falcon-spa-issues.md and the partner email to work-product/falcon-partner-email.md.</pre><div class="bar2"><button class="btn" data-copy="s3-p2" type="button">Copy prompt</button></div></div>
+<h3 id="x-3-check-against-the-answer-key">3. Check against the answer key <span class="t">10 min</span></h3>
+<p>Open <code>answer-keys/falcon-diligence-summary.md</code> in your original lab files (not the workspace) and compare items 4, 5, 6 and 9 with your issues table.</p>
+<details class="key"><summary>what the full review should catch</summary><div><p>Indemnity: deductible, 10% cap with fundamental reps under it, 12-month survival, no scrape, anti-sandbagging, narrow Intentional Fraud, thin exclusive-remedy carve-outs. Beyond the indemnity article: MAE carve-outs (d) projections without the underlying-cause exception and (e) loss of customers on announcement; the knowledge qualifier in 3.12(b); 2-year, four-state seller non-compete against 5 years US and Canada; consents closing condition limited to scheduled consents; Schedule 3.18's “no change-in-control payments” statement, which Sprint 4 will show is false; Ohio governing law against Delaware.</p></div></details>
+<label for="n2">Findings missed, and the step you&#x27;d change to catch them</label><textarea id="n2" data-label="Findings missed, and the step you&#x27;d change to catch them"></textarea>
+<h3 id="x-4-regression-test">4. Regression test <span class="t">6 min</span></h3>
+<p>Run the skill on Case B and Case E from <code>evals/indemnity-review-test-set.md</code>. Case B should produce only “sandbagging not addressed.” Case E should flag fraud subject to the cap as High.</p>
+<label for="n3">Pass or fail on each case</label><textarea id="n3" data-label="Pass or fail on each case"></textarea>
+<h3 id="x-5-polish-the-partner-email">5. Polish the partner email <span class="t">4 min</span></h3>
+<p>Open <code>work-product/falcon-partner-email.md</code>. Edit it until you'd send it. Count your edits.</p>
+<label for="n4">Number of lines you changed, and the change you&#x27;d make to the skill so you don&#x27;t have to next time</label><textarea id="n4" data-label="Number of lines you changed, and the change you&#x27;d make to the skill so you don&#x27;t have to next time"></textarea>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class="here"><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class=""><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "Why make \u201cfind and quote definitions\u201d an explicit step?", "o": ["It shortens the output", "The playbook requires alphabetical order", "Key issues hide in defined terms used across sections, such as Intentional Fraud and the MAE carve-outs", "Definitions are always at the end"], "a": 2, "e": "Clause-by-clause reading without definitions misses the issues partners care most about."}, {"q": "The Material Contracts rep says \u201cto Sellers' Knowledge.\u201d Why flag it?", "o": ["Knowledge qualifiers are illegal", "It's a typo", "It only matters for asset deals", "It weakens the buyer's indemnity claim for undisclosed consents, contrary to playbook item 12"], "a": 3, "e": "Knowledge qualifiers shift risk to the buyer."}, {"q": "Why re-run the five indemnity test cases after expanding the skill?", "o": ["They're required by the playbook", "To make the output longer", "Regression testing: to confirm the expansion didn't break what already worked", "To train the model"], "a": 2, "e": "Every change can break something; tests catch it."}, {"q": "Which governing-law finding should the skill report for Falcon?", "o": ["Ohio law and Franklin County courts, against the playbook's Delaware position", "Delaware law, matching the playbook", "New York law", "No governing law clause"], "a": 0, "e": "The seller draft's 11.9 chooses Ohio; the playbook wants Delaware."}, {"q": "What's the final test of whether the skill is finished?", "o": ["The partner email is good enough to send with minimal editing, and the test cases pass", "It produces a long table", "It runs without errors once", "It uses every playbook item in the email"], "a": 0, "e": "The output the partner reads defines usefulness."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

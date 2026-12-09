@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 4 Due Diligence at Scale</title>
+<meta name="claude:search" content="A lesson page from a self-study course on building AI infrastructure for law firms: Due diligence at scale. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="s4">
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../index.html">Law Firm AI Infrastructure course</a> &nbsp;/&nbsp; <b>Build sprint, session 4 of 5</b></p>
+<div class="head"><div><h1>Due diligence at scale</h1><p class="lede">Run the diligence agent across the whole Project Falcon data room, reconcile its findings with the seller&#x27;s disclosure schedule, measure recall and precision against the key, and draft the client summary.</p></div>
+<div class="budget ui" aria-label="Time budget"><p class="bl"><b>58</b>minutes today</p><div class="stackbar"><a class="s1" href="#podcast" style="flex:3" aria-label="Briefing"></a><a class="s2" href="#guide" style="flex:6" aria-label="Reference"></a><a class="s3" href="#quiz" style="flex:4" aria-label="Check"></a><a class="s4" href="#lab" style="flex:45" aria-label="Build"></a></div><ul class="legend"><li><i class="s1"></i><a href="#podcast">Briefing</a><span>3 min</span></li><li><i class="s2"></i><a href="#guide">Reference</a><span>6 min</span></li><li><i class="s3"></i><a href="#quiz">Check</a><span>4 min</span></li><li><i class="s4"></i><a href="#lab">Build</a><span>45 min</span></li></ul></div></div>
+</div></header>
+<section class="band padband" aria-labelledby="padh"><div class="wrap"><div class="pad"><h2 id="padh">Diligence at scale</h2><p class="ptitle">From data room to client summary</p><ol class="flow" style="--n:5"><li class=""><b>Review</b>Every contract, lease and executive agreement, one tracker row each</li><li class="hot"><b>Reconcile</b>Tracker versus Schedules 3.12(b) and 3.18</li><li class=""><b>Prioritize</b>High-risk items by value</li><li class=""><b>Measure</b>Recall and precision against the key</li><li class=""><b>Report</b>One-page client summary, quoted and cited</li></ol><p class="note">Finding issues is the agent&#x27;s job. Finding what the seller didn&#x27;t disclose is the lawyer&#x27;s win.</p></div></div></section>
+<nav class="band secnav" aria-label="Lesson sections"><div class="wrap"><a href="#podcast" data-sec="podcast"><span class="ck">✓</span>Briefing</a><a href="#guide" data-sec="guide"><span class="ck">✓</span>Reference</a><a href="#quiz" data-sec="quiz"><span class="ck">✓</span>Check</a><a href="#lab" data-sec="lab"><span class="ck">✓</span>Build</a><span class="prog" id="prog">0 of 4 done</span></div></nav>
+
+<section class="band sec" id="podcast" aria-labelledby="podh"><div class="wrap">
+<h2 id="podh">Briefing: the data room in an afternoon</h2>
+<p class="point">What changes when an agent reviews every document, why the disclosure schedule is the real target, and how to report findings a client can act on.</p>
+<div class="cols"><div class="aside">
+<p class="big">3 min</p><p>Single narrator, about 200 words.</p>
+<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
+<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<button class="btn done" data-done="podcast" data-name="briefing" aria-pressed="false" type="button">Mark briefing done</button>
+</div><div class="main script" id="script">
+<h3>Briefing</h3>
+<p>This is the session the whole course has been building toward. You have a data room with twenty-four customer contracts, two leases and two executive employment agreements, a seller&#x27;s disclosure schedule and a diligence skill. An agent can review every document in the time it takes to get coffee. What matters is what you do with the result.</p>
+<p>The real target isn&#x27;t the tracker; it&#x27;s the gap between what the contracts say and what the seller disclosed. Schedule 3.12(b) lists the contracts that need consent or give termination rights on a change of control. Schedule 3.18 says there are no change-in-control payments to executives. Your agent&#x27;s job is to read every document; your job is to reconcile its findings with those schedules. Discrepancies become negotiating leverage: closing conditions, special indemnities, price.</p>
+<p>You&#x27;ll measure the run the way Lesson 13 taught. Recall on high-risk contracts is the number to watch, because a missed consent right is the failure that reaches signing. Precision tells you how much reviewer time the false alarms cost.</p>
+<p>And you&#x27;ll finish with a one-page client summary. Clients don&#x27;t want twenty-eight rows; they want the five findings that change the deal, with the revenue at stake and what you recommend. Every finding should be quoted and cited, so the deal partner can verify it in seconds.</p>
+<p>A practical note: twenty-eight documents is a lot of reading, so it will use a good share of your plan&#x27;s usage. Running it in batches is fine.</p>
+</div></div></div></section>
+
+<section class="band sec" id="guide" aria-labelledby="guideh"><div class="wrap">
+<h2 id="guideh">Reference</h2>
+<p class="point">The workflow, the reconciliation logic, the measures and the client memo structure.</p>
+<div class="cols"><div class="aside">
+<p class="big">6 min</p><p class="toc"><a href="#g-the-workflow">The workflow</a><br><a href="#g-reconciliation-logic">Reconciliation logic</a><br><a href="#g-client-summary-structure">Client summary structure</a></p>
+<button class="btn done" data-done="guide" data-name="reference" aria-pressed="false" type="button">Mark reference done</button>
+</div><div class="main">
+<h3 id="g-the-workflow">The workflow</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Step</th>
+<th>Output</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Review</td>
+<td><code>work-product/falcon-tracker.csv</code>, 28 rows</td>
+<td>Spot-check 5 rows</td>
+</tr>
+<tr>
+<td>Reconcile</td>
+<td><code>work-product/falcon-schedule-gaps.md</code></td>
+<td>Every High item is either on Schedule 3.12(b) or listed as a gap</td>
+</tr>
+<tr>
+<td>Prioritize</td>
+<td>High-risk list sorted by annual volume</td>
+<td>Largest customers first</td>
+</tr>
+<tr>
+<td>Measure</td>
+<td>Recall and precision for High risk</td>
+<td>Against <code>answer-keys/falcon-customer-contracts-key.csv</code></td>
+</tr>
+<tr>
+<td>Report</td>
+<td><code>work-product/falcon-client-summary.md</code></td>
+<td>One page, conclusion first</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-reconciliation-logic">Reconciliation logic</h3>
+<ul>
+<li>Contract has a consent or termination right on change of control, and it's on Schedule 3.12(b): disclosed.</li>
+<li>Contract has such a right and it's not on the schedule: <strong>disclosure gap</strong>.</li>
+<li>Schedule lists a right the contract doesn't contain: <strong>over-disclosure</strong> (rare; check).</li>
+<li>Executive agreement has change-in-control payments, and Schedule 3.18 says none: <strong>inaccurate schedule</strong>.</li>
+</ul>
+<h3 id="g-client-summary-structure">Client summary structure</h3>
+<ol>
+<li>Bottom line in two sentences</li>
+<li>Top findings, each with the contract, the quoted clause and the annual volume at stake</li>
+<li>Disclosure gaps and what to ask the seller for</li>
+<li>Recommended SPA changes (closing conditions, special indemnity, treatment of CIC payments)</li>
+<li>Method note: AI-assisted first pass, lawyer-reviewed findings</li>
+</ol>
+</div></div></div></section>
+
+<section class="band sec" id="quiz" aria-labelledby="quizh"><div class="wrap">
+<h2 id="quizh">Check</h2>
+<p class="point">5 questions. Each answer explains itself, so a wrong pick is still a lesson.</p>
+<div class="cols"><div class="aside">
+<p class="score" id="score" aria-live="polite">0<span> / 5</span></p><div class="qmeter"><i id="qbar"></i></div><p id="qcount">0 of 5 answered</p>
+<div class="stackbtn"><button class="btn" id="qreset" type="button">Start over</button></div>
+<button class="btn done" data-done="quiz" data-name="check" aria-pressed="false" type="button">Mark check done</button>
+</div><div class="main" id="quizlist"></div></div></div></section>
+
+<section class="band sec lab" id="lab" aria-labelledby="labh"><div class="wrap">
+<h2 id="labh">Build: run, reconcile, measure and report</h2>
+<p class="point">Review 28 documents with the diligence skill, compare to Schedules 3.12(b) and 3.18, score your results against the key, and draft the client summary.</p>
+<div class="cols"><div class="aside">
+<p class="big">45 min</p><p><b>You need</b></p><ul><li>Claude Code and the Sprint 1 workspace</li><li>The hp-contract-diligence skill</li><li>About 45 minutes</li></ul>
+<p class="small">Notes you type below are kept in this browser only.</p>
+<div class="stackbtn"><button class="btn" id="copynotes" type="button">Copy my notes</button></div>
+<button class="btn done" data-done="lab" data-name="build" aria-pressed="false" type="button">Mark build done</button>
+</div><div class="main notes">
+<h3 id="x-1-run-the-review">1. Run the review <span class="t">15 min</span></h3>
+<p>Start Claude Code in <code>hp-workspace</code>. Remove any <code>.claude/settings.json</code> deny rule from Sprint 1 first if it blocks folders you need.</p>
+<div class="prompt"><p class="lbl">Review the data room</p><pre id="s4-p1">/hp-contract-diligence Review every document in corporate/matters/2026-0417-project-falcon/data-room/ (24 customer contracts, 2 leases, 2 executive employment agreements). For employment agreements, record change-in-control payments, acceleration and triggers in the notes. Write one row per document to work-product/falcon-tracker.csv. Use subagents to work in parallel batches if helpful. At the end, list every High-risk document with its annual value, sorted largest first.</pre><div class="bar2"><button class="btn" data-copy="s4-p1" type="button">Copy prompt</button></div></div>
+<label for="n1">How long it took, and anything it asked you to approve</label><textarea id="n1" data-label="How long it took, and anything it asked you to approve"></textarea>
+<h3 id="x-2-reconcile-with-the-schedules">2. Reconcile with the schedules <span class="t">8 min</span></h3>
+<div class="prompt"><p class="lbl">Reconcile</p><pre id="s4-p2">Compare work-product/falcon-tracker.csv with corporate/matters/2026-0417-project-falcon/spa/disclosure-schedules-excerpt.md. Write work-product/falcon-schedule-gaps.md with three sections: (1) change-of-control consents and termination rights in the contracts but missing from Schedule 3.12(b), with quoted clauses and annual values; (2) anything on the schedule not supported by the contracts; (3) whether Schedule 3.18&#x27;s &quot;No change-in-control payments&quot; is accurate, quoting the executive agreements.</pre><div class="bar2"><button class="btn" data-copy="s4-p2" type="button">Copy prompt</button></div></div>
+<details class="key"><summary>the reconciliation</summary><div><p>Missing from Schedule 3.12(b): CA-01 (consent; $18.4M, the largest contract), CA-11 (termination; $14.9M), CA-14 (consent; $8.8M), CA-19 (termination; $6.9M), CA-22 (consent; $2.6M), CA-24 (termination; $12.2M), plus the Columbus HQ lease, where a transfer of 50% or more of Tenant's stock is deemed an assignment. Correctly disclosed: CA-03, CA-07, CA-15. Schedule 3.18 is inaccurate: Ellery's agreement pays 2x base salary ($1,040,000) on a change in control whether or not he's terminated, plus full equity acceleration.</p></div></details>
+<label for="n2">Gaps your run found and missed</label><textarea id="n2" data-label="Gaps your run found and missed"></textarea>
+<h3 id="x-3-measure">3. Measure <span class="t">8 min</span></h3>
+<p>Compare your tracker with <code>answer-keys/falcon-customer-contracts-key.csv</code> (in your original lab files). Count for the 24 customer contracts:</p>
+<ul>
+<li>Real High-risk contracts: 9</li>
+<li>High-risk contracts your tracker rated High (true positives)</li>
+<li>Total contracts your tracker rated High</li>
+</ul>
+<p>Recall = true positives ÷ 9. Precision = true positives ÷ total rated High.</p>
+<label for="n3">Your recall and precision, and every missed High-risk contract</label><textarea id="n3" data-label="Your recall and precision, and every missed High-risk contract"></textarea>
+<h3 id="x-4-draft-the-client-summary">4. Draft the client summary <span class="t">12 min</span></h3>
+<div class="prompt"><p class="lbl">Client summary</p><pre id="s4-p3">Draft work-product/falcon-client-summary.md, a one-page summary for Meridian Logistics Holdings&#x27; general counsel, using the tracker and the schedule gaps file. Structure: bottom line in two sentences; top five findings, each with the contract, the quoted clause and annual volume at stake; disclosure gaps and what we will ask Sellers to provide; recommended SPA changes (consents as a closing condition, a special indemnity for undisclosed consents, correction of Schedules 3.12(b) and 3.18, treatment of the CEO&#x27;s change-in-control payment); and a one-line method note stating that an AI-assisted first pass was reviewed by Harrow &amp; Pike attorneys. Plain, direct language.</pre><div class="bar2"><button class="btn" data-copy="s4-p3" type="button">Copy prompt</button></div></div>
+<p>Then check the revenue figure it cites: the nine High-risk contracts total about $88.7 million of $141.9 million in annual volume.</p>
+<label for="n4">The one finding you&#x27;d lead with in a call with the client, and why</label><textarea id="n4" data-label="The one finding you&#x27;d lead with in a call with the client, and why"></textarea>
+<h3 id="x-5-reflect">5. Reflect <span class="t">2 min</span></h3>
+<p>Under Meridian's OCG, what would the firm need before running this exact workflow on the real data room?</p>
+<label for="n5">Your answer</label><textarea id="n5" data-label="Your answer"></textarea>
+<details class="key"><summary>the OCG checklist</summary><div><p>Meridian Legal's prior written approval (7.1); a tool that doesn't train on Meridian information under commercial terms (7.2); U.S.-only processing (7.3); attorney review of all output (7.4); invoice identification of AI-assisted tasks and no billing for tool learning (7.5); and an incident process that meets 48-hour notice (7.6).</p></div></details>
+</div></div></div></section>
+<footer class="band next"><div class="wrap"><div><p class="lbl">Up next</p><h2><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></h2><p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div><div class="map"><div><h4>Foundations</h4><ol start="1"><li class=""><a href="01-how-llms-work.html">How LLMs work</a></li><li class=""><a href="02-prompting-for-legal-work.html">Prompting for legal work</a></li><li class=""><a href="03-context-retrieval-rag.html">Context, retrieval and RAG</a></li></ol></div><div><h4>Strategy</h4><ol start="4"><li class=""><a href="04-train-or-build-a-context-layer.html">Train, fine-tune or build a context layer</a></li><li class=""><a href="05-comparing-the-major-models.html">Comparing the major models</a></li><li class=""><a href="06-legal-ai-vendor-landscape.html">The legal AI vendor landscape</a></li></ol></div><div><h4>Building blocks</h4><ol start="7"><li class=""><a href="07-projects-and-knowledge-bases.html">Projects and knowledge bases</a></li><li class=""><a href="08-skills.html">Skills</a></li><li class=""><a href="09-agents-and-claude-code.html">Agents and Claude Code</a></li><li class=""><a href="10-connectors-mcp.html">Connectors for Microsoft 365 and iManage</a></li></ol></div><div><h4>Firm environment</h4><ol start="11"><li class=""><a href="11-the-data-lake.html">The data lake: iManage, permissions, ethical walls</a></li><li class=""><a href="12-ethics-security-governance.html">Ethics, security and governance</a></li><li class=""><a href="13-testing-output-quality.html">Testing output quality</a></li><li class=""><a href="14-rollout-and-consulting-playbook.html">Rollout and the consulting playbook</a></li></ol></div><div><h4>Build sprint</h4><ol start="1"><li class=""><a href="s1-matter-workspace.html">Harrow &amp; Pike&#x27;s matter workspace</a></li><li class=""><a href="s2-firm-qa-layer.html">Firm-wide Q&amp;A layer</a></li><li class=""><a href="s3-contract-review-workflow.html">Contract review workflow</a></li><li class="here"><a href="s4-due-diligence-at-scale.html">Due diligence at scale</a></li><li class=""><a href="s5-handbook-review-and-demo.html">L&amp;E handbook review and demo</a></li></ol></div></div></div></footer>
+<script type="application/json" id="quizdata">[{"q": "What's the real target of the diligence run?", "o": ["The length of the tracker", "The time the agent took", "The gap between what the contracts say and what the seller disclosed in its schedules", "The number of documents reviewed"], "a": 2, "e": "Disclosure gaps become leverage in negotiation."}, {"q": "A contract requires customer consent on a change of control but isn't on Schedule 3.12(b). What is it?", "o": ["Over-disclosure", "A disclosure gap", "Not an issue in a stock deal", "A drafting error in the contract"], "a": 1, "e": "Undisclosed consent rights are the central finding."}, {"q": "Why is recall on High-risk contracts the key measure?", "o": ["Precision doesn't matter", "Clients only read recall numbers", "A missed consent or termination right can reach signing unnoticed", "It's easier to calculate"], "a": 2, "e": "Misses cost the client; false alarms cost reviewer time."}, {"q": "Schedule 3.18 says there are no change-in-control payments. The CEO's agreement pays two times salary on a change in control. What should the summary recommend?", "o": ["Correct the schedule and treat the payment as a Seller transaction expense under the playbook", "Ask the CEO to waive it before telling the client", "Ignore it as immaterial", "Delete it from the tracker"], "a": 0, "e": "Inaccurate schedules and CIC payments go to price and indemnity."}, {"q": "What belongs in the client summary's method note?", "o": ["Nothing; clients shouldn't know AI was used", "That an AI-assisted first pass was used and findings were reviewed by lawyers, consistent with client guidelines", "The model's token count", "The full tracker"], "a": 1, "e": "Transparency matches Opinion 512 communication duties and OCGs like Meridian's."}]</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>
