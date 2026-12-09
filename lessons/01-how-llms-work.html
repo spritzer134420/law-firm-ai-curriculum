@@ -63,10 +63,10 @@ h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacin
         <p class="lede">Every piece of AI infrastructure you will design for a firm exists to manage the behavior in this lesson. Start by watching a model choose its next word.</p>
       </div>
       <div class="budget ui" aria-label="Time budget">
-        <p class="bl"><b>45</b>minutes today</p>
-        <div class="stackbar"><a class="s1" href="#podcast" style="flex:12" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:18" aria-label="Lab"></a></div>
+        <p class="bl"><b>56</b>minutes today</p>
+        <div class="stackbar"><a class="s1" href="#podcast" style="flex:23" aria-label="Podcast"></a><a class="s2" href="#guide" style="flex:10" aria-label="Study guide"></a><a class="s3" href="#quiz" style="flex:5" aria-label="Quiz"></a><a class="s4" href="#lab" style="flex:18" aria-label="Lab"></a></div>
         <ul class="legend">
-          <li><i class="s1"></i><a href="#podcast">Podcast</a><span>12 min</span></li>
+          <li><i class="s1"></i><a href="#podcast">Podcast</a><span>23 min</span></li>
           <li><i class="s2"></i><a href="#guide">Study guide</a><span>10 min</span></li>
           <li><i class="s3"></i><a href="#quiz">Quiz</a><span>5 min</span></li>
           <li><i class="s4"></i><a href="#lab">Lab in Claude</a><span>18 min</span></li>
@@ -193,7 +193,7 @@ h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacin
     <p class="point">Why a model can write a perfect-looking citation for a case that does not exist, and what that means for everything a firm builds.</p>
     <div class="cols">
       <div class="aside">
-        <p class="big">12 min</p>
+        <p class="big">23 min</p>
         <p>Single narrator, about 1,900 words.</p>
         <div class="stackbtn">
           <button class="btn pri" id="listen" type="button">Listen with device voice</button>
@@ -204,6 +204,11 @@ h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacin
         <button class="btn done" data-done="podcast" aria-pressed="false" type="button">Mark podcast done</button>
       </div>
       <div class="main script" id="script">
+        <div class="ep" style="background:var(--pane);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 24px;max-width:42em">
+          <p style="margin:0 0 8px;font:700 15px/1.3 'Libre Franklin',system-ui,sans-serif">Episode: Why AI hallucinates fake legal cases <span style="font-weight:400;color:var(--soft)">(NotebookLM, 23 min)</span></p>
+          <audio controls preload="metadata" src="../assets/audio/01-how-llms-work.mp3" style="width:100%"></audio>
+          <p class="small" style="margin:8px 0 0">Two-host version generated from the script below. Use your player's speed control to listen faster.</p>
+        </div>
         <h3>Cold open</h3>
         <p>In January 2023, an airline asked a federal judge in Manhattan to throw out a passenger's lawsuit. The passenger said a metal serving cart had struck his knee on a flight from El Salvador to New York, and the airline argued he had sued too late. His lawyers filed an opposition. It cited Varghese v. China Southern Airlines. It cited Shaboon v. Egyptair, and several more. The citations had reporters, volume numbers, page numbers, even quotations.</p>
         <p>None of those cases existed. One of the lawyers had asked ChatGPT for supporting authority, and it supplied some. In June 2023 the judge sanctioned the lawyers and their firm, and Mata v. Avianca became the case every legal tech trainer has quoted ever since.</p>
