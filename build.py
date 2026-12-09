@@ -265,6 +265,12 @@ def build_lesson(path):
     nc = [0]
     pod, words = podcast_html(secs["PODCAST"])
     mins[0] = max(3, round(words / 140))
+    if meta.get("audio"):
+        mins[0] = int(meta.get("audio_minutes", mins[0]))
+        pod = (f'<div class="ep" style="background:var(--pane);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 24px;max-width:42em">'
+               f'<p style="margin:0 0 8px;font:700 15px/1.3 \'Libre Franklin\',system-ui,sans-serif">Episode: {e(meta.get("audio_title", meta["podcast_title"]))} <span style="font-weight:400;color:var(--soft)">(NotebookLM, {mins[0]} min)</span></p>'
+               f'<audio controls preload="metadata" src="../assets/audio/{e(meta["audio"])}" style="width:100%"></audio>'
+               f'<p class="small" style="margin:8px 0 0">Two-host version generated from the script below. Use your player\'s speed control to listen faster.</p></div>\n') + pod
     total = sum(mins)
     guide, toc = add_ids(render_md(secs["GUIDE"], B, nc), "g")
     lab, _ = add_ids(render_md(secs["LAB"], B, nc), "x")

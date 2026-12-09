@@ -48,7 +48,17 @@ function speak(i){
   u.onend=()=>{if(!stopped&&!paused)speak(i+1);};
   synth.speak(u);
 }
-if(listen){
+const ep=document.querySelector('#script audio');
+function bindEp(){
+  const vn=document.getElementById('voicenote');if(vn)vn.textContent='Plays the NotebookLM episode. Use the player for speed and skipping.';
+  const lbl=()=>{listen.textContent=ep.paused?(ep.currentTime>0&&!ep.ended?'Resume episode':'Play episode'):'Pause episode';stopb.hidden=ep.paused&&ep.currentTime===0;};
+  listen.textContent='Play episode';
+  listen.addEventListener('click',()=>{try{if(ep.paused){const r=ep.play();if(r&&r.catch)r.catch(()=>{});}else ep.pause();}catch(e){}});
+  stopb.addEventListener('click',()=>{ep.pause();ep.currentTime=0;lbl();});
+  ['play','pause','ended','seeked'].forEach(ev=>ep.addEventListener(ev,lbl));
+}
+if(listen&&ep){bindEp();}
+else if(listen){
   if(!synth){listen.hidden=true;const vn=$('#voicenote');if(vn)vn.textContent='This browser has no built-in voice. Paste the script into NotebookLM as a source to generate audio.';}
   else{
     pickVoice();try{synth.onvoiceschanged=pickVoice;}catch(e){}
