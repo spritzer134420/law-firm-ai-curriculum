@@ -254,6 +254,15 @@ def footer(lid, nxt_title=None, nxt_text=None, nxt_href=None):
     return f'<footer class="band next"><div class="wrap"><div><p class="lbl">{lbl}</p><h2><a href="{nxt_href}">{e(nxt_title)}</a></h2>{txt}<p><a href="../index.html" style="color:#f3f1ea">Course home</a></p></div>{course_map(lid)}</div></footer>'
 
 
+def script_name(m):
+    def clean(t):
+        t = t.replace("&", " and ").replace("'", "").replace(",", "").replace(":", "")
+        return re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ._-]", "", t)).strip()
+    num = m[2]
+    prefix = f"{int(num):02d}" if num.isdigit() else num
+    return f"{prefix} {clean(m[3])} - podcast script.txt"
+
+
 def build_lesson(path):
     meta, secs = parse(path)
     lid = meta["id"]
@@ -264,13 +273,20 @@ def build_lesson(path):
     B = Blocks(lid + "-")
     nc = [0]
     pod, words = podcast_html(secs["PODCAST"])
+    script_file = script_name(man)
     mins[0] = max(3, round(words / 140))
+    if not meta.get("audio"):
+        mins[0] = 20 if lid.startswith("l") else 10
     if meta.get("audio"):
         mins[0] = int(meta.get("audio_minutes", mins[0]))
         pod = (f'<div class="ep" style="background:var(--pane);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 24px;max-width:42em">'
                f'<p style="margin:0 0 8px;font:700 15px/1.3 \'Libre Franklin\',system-ui,sans-serif">Episode: {e(meta.get("audio_title", meta["podcast_title"]))} <span style="font-weight:400;color:var(--soft)">(NotebookLM, {mins[0]} min)</span></p>'
                f'<audio controls preload="metadata" src="../assets/audio/{e(meta["audio"])}" style="width:100%"></audio>'
-               f'<p class="small" style="margin:8px 0 0">Two-host version generated from the script below. Use your player\'s speed control to listen faster.</p></div>\n') + pod
+               f'<p class="small" style="margin:8px 0 0">Use the player for speed and skipping.</p></div>\n')
+    else:
+        pod = ('<div class="ep" style="background:var(--pane);border:1.5px dashed var(--line);border-radius:8px;padding:14px 16px;margin:0 0 24px;max-width:42em">'
+               '<p style="margin:0 0 6px;font:700 15px/1.3 \'Libre Franklin\',system-ui,sans-serif">Episode not added yet</p>'
+               f'<p class="small" style="margin:0">Generate it in NotebookLM from <code>podcast-scripts/{e(script_file)}</code> in the course repository, then add the audio to this page.</p></div>')
     total = sum(mins)
     guide, toc = add_ids(render_md(secs["GUIDE"], B, nc), "g")
     lab, _ = add_ids(render_md(secs["LAB"], B, nc), "x")
@@ -291,6 +307,13 @@ def build_lesson(path):
     nav = "".join(f'<a href="#{keys[i]}" data-sec="{keys[i]}"><span class="ck">✓</span>{e(labels[i])}</a>' for i in range(4))
     toc_html = "<br>".join(f'<a href="#{h}">{e(t)}</a>' for h, t in toc)
     search = meta.get("search") or f"A lesson page from a self-study course on building AI infrastructure for law firms: {meta['title']}. It opens with a diagram on a yellow legal pad, then a podcast script with read-aloud, a study guide, an interactive quiz and a hands-on lab in Claude. It resembles a CLE course module."
+    if meta.get("audio"):
+        pod_note = "Two-host NotebookLM episode."
+        pod_btns = '<div class="stackbtn"><button class="btn pri" id="listen" type="button">Play episode</button><button class="btn" id="stop" type="button" hidden>Stop</button></div><p class="small" id="voicenote">Use the player for speed and skipping.</p>'
+    else:
+        pod_note = f"About {mins[0]} minutes once generated in NotebookLM."
+        pod_btns = ""
+    total = sum(mins)
     page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -314,9 +337,8 @@ def build_lesson(path):
 <h2 id="podh">{e(labels[0])}: {e(meta["podcast_title"])}</h2>
 <p class="point">{e(meta["podcast_point"])}</p>
 <div class="cols"><div class="aside">
-<p class="big">{mins[0]} min</p><p>Single narrator, about {round(words, -2):,} words.</p>
-<div class="stackbtn"><button class="btn pri" id="listen" type="button">Listen with device voice</button><button class="btn" id="stop" type="button" hidden>Stop</button><button class="btn" data-copyscript type="button">Copy script</button></div>
-<p class="small" id="voicenote">Device voices vary. For a two-voice audio version, paste the script into NotebookLM as a source and generate an Audio Overview.</p>
+<p class="big">{mins[0]} min</p><p>{pod_note}</p>
+{pod_btns}
 <button class="btn done" data-done="podcast" data-name="{e(labels[0].lower())}" aria-pressed="false" type="button">Mark {e(labels[0].lower())} done</button>
 </div><div class="main script" id="script">
 {pod}

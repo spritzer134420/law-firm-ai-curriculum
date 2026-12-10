@@ -1,0 +1,37 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 13: Testing output quality
+Episode: The bar exam for your workflows
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+Every firm that has rolled out AI has a partner who tried it once, got a bad answer and concluded it doesn't work, and another who tried it once, got a great answer and concluded it's ready for clients. Both are reasoning from a sample of one. Your job as an advisor is to replace anecdotes with measurement.
+
+
+## The test set
+The core tool is a test set, sometimes called an evaluation set or eval: a collection of real tasks with known good answers, run the same way every time. For firm Q&A, that's questions with the correct answer and the source it should cite. For contract review, it's clauses with the issues a senior lawyer would flag. For diligence, it's a past data room with the finished tracker.
+
+Good test sets have three properties. They're representative: they look like the real work, including the boring cases. They include traps: questions the knowledge doesn't answer, clauses that are fine and shouldn't be flagged, and near-miss vocabulary like “Shared Services” versus “Transition Services.” And they're owned: a lawyer agrees that the expected answers are right. Twenty to fifty items is enough to start. You'll grow it every time production reveals a new failure.
+
+
+## What to measure
+For questions and answers, use a rubric. Is it correct? Is it grounded in the right source? Is it honest when the knowledge is silent? Is it usable? Score each on a small scale, set a passing threshold, and track the pass rate.
+
+For review and diligence, two measures matter most, and partners grasp them quickly. Recall: of the real issues, how many did the AI find? Precision: of the issues it flagged, how many were real? In diligence, recall usually matters more. A missed change-of-control consent right can reach signing; a false alarm costs a lawyer an hour. So you design for high recall and accept some false alarms, then make the false alarms cheap to dismiss with quoted language and section numbers.
+
+Two more measures round it out. Consistency: run the same task several times, because models vary, and see whether the answer changes. And time: how long the AI-assisted workflow takes compared with the old way, including the lawyer's review.
+
+
+## The human baseline
+Don't measure AI against perfection; measure it against the current process. When Vals AI benchmarked legal AI tools, it compared them with a group of lawyers doing the same tasks, and in its 2025 legal research study the AI tools scored higher on accuracy than the lawyer group. Your firm's first-year associates also miss things. Knowing the human baseline turns “the AI made mistakes” into the more useful “the AI-plus-review workflow misses less, faster.”
+
+
+## Using AI to grade AI
+Scoring by hand doesn't scale, so teams often use a model as the grader: give it the question, the expected answer, the actual answer and the rubric, and ask for a score with reasons. It works surprisingly well, with two rules. Calibrate it: grade a sample yourself and check that the model grader agrees with you. And keep humans on the high-stakes items. A grader that's lenient on citations is worse than no grader.
+
+
+## When to re-test
+Re-run the test set whenever anything changes: a new model version, edited instructions, a revised skill, new documents in a Project, a new connector. That's regression testing, and it's how you catch the improvement that quietly broke something else. Then add monitoring in production: sample real outputs each week, collect lawyers' thumbs-up and thumbs-down, and turn every failure you find into a new test item.
+
+
+## Ethics, too
+This isn't only quality management. Opinion 512's competence discussion describes exactly this practice: gaining confidence in a tool by testing it on a smaller set of documents and checking the results. A test set is evidence of reasonable supervision. For the consultant, it's also your best sales tool: numbers from the firm's own work persuade partners in a way demos never will.

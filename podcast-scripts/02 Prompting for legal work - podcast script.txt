@@ -1,0 +1,55 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 2: Prompting for legal work
+Episode: Briefing the associate
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+Two associates get the same email from a partner at ten at night: “Take a look at the indemnity in the Falcon SPA.” The first sends back three paragraphs of general observations. The second sends a table: every limitation in the clause, the firm's position on each, the gap, and a proposed redline. Same associate talent, same clause. The difference is that the second associate guessed right about what the partner wanted.
+
+Models face the same problem, except they can't walk down the hall and ask. Everything they know about the assignment is in the words you give them. That's what this lesson is about: writing the assignment.
+
+
+## Why prompts matter so much
+Remember from Lesson 1 that post-training teaches a model to follow instructions. That's a gift and a trap. The model will do what you ask, and only what you ask. If you ask it to “review” a clause, it has to guess what review means: a summary, a risk rating, a redline, a negotiation strategy. It picks the most likely interpretation, which is usually the most generic one.
+
+Prompting isn't a bag of magic words. It's the same skill as writing a good assignment memo, and lawyers are already good at that. The six parts I'm about to describe will feel familiar, because they're what a careful partner includes without thinking.
+
+
+## The six parts
+First, role and audience. Tell the model who it is and who will read the answer. “You are a senior M&A associate at a buyer-side firm. The reader is the deal partner, who has five minutes.” Role sets the level of expertise; audience sets the length and the vocabulary.
+
+Second, the task. One job, stated plainly. “Identify every limitation on the Buyer's indemnification rights and compare each to our playbook.” If you have three jobs, consider three prompts.
+
+Third, sources. Give the model the material it should rely on, and say so. The clause, the playbook, the term sheet. Then say what to do if the answer isn't in them. This is grounding from Lesson 1, and it's the single biggest quality lever you have.
+
+Fourth, rules. Jurisdiction. Which side you represent. “Quote the exact clause language for every point.” “If the clause is silent on something the playbook covers, write ‘not addressed’ rather than assuming.” “Do not describe what is market unless the playbook says so.” Rules are where legal judgment goes into the prompt.
+
+Fifth, output format. Lawyers underrate this one. If you want a table with six named columns, say so and name the columns. If you want a redline, show what a redline looks like. A defined format makes answers comparable across documents, across associates and across days, which matters enormously once you're reviewing fifty agreements instead of one.
+
+Sixth, an example. One finished row of the table, or one model paragraph. Examples teach style and depth faster than any description. Be careful, though: models imitate examples closely, so a single example about a basket will make every row sound like it's about a basket. Use an example that shows the form, not the content.
+
+
+## Structure and order
+Two techniques make long prompts work much better. The first is to separate material from instructions, using headings or simple tags like a playbook section and a clause section. Claude in particular responds well to XML-style tags, but any clear labeling helps. The model then knows which text is the document and which text is your instruction, which also protects you when a document contains text that looks like an instruction.
+
+The second is order. Put long documents first and your question at the end. Anthropic's own guidance says that queries placed after long documents tend to get better answers. It mirrors how you'd brief a person: here's the file, now here's what I need.
+
+
+## Make it show its work
+For analysis, ask the model to pull the relevant quotes first and then reason from them. Quote first, analyze second. It anchors the analysis in the text and makes your review faster, because you can check each quote against the document in seconds.
+
+You can also ask it to think through the problem before answering, or to list the issues before ranking them. Reasoning models do some of this on their own, but an explicit sequence still helps on multi-step legal questions.
+
+
+## Avoid leading the witness
+Models tend to agree with the person asking. If you write “confirm this cap is market,” you'll often get a confirmation. Ask neutral questions. Better still, ask for the strongest argument on each side, or ask the model to tell you what in the clause is worst for your client. Give it explicit permission to say it doesn't know. That one sentence reduces made-up answers noticeably.
+
+
+## Iterate, then save
+Your first prompt is a draft. Run it, read the output like a supervising attorney, and note what's wrong. Then fix the prompt, not just the output. If it missed the materiality scrape, add a line to the rules. If it rambled, tighten the format. After three or four rounds you'll have something that works on the next clause, not only this one.
+
+And that's the moment it becomes an asset. A prompt that reliably reviews indemnification provisions against the firm's playbook is firm know-how, just like a precedent. It deserves an owner, a version number, a note on what it's been tested against and where it fails. Many firms start their AI programs exactly here, with a prompt library maintained by knowledge management. In Lesson 8 you'll see how those prompts grow up into skills, which package instructions, examples and reference files so they load automatically.
+
+
+## For the consultant
+When you walk into a firm, a prompt library is one of the fastest wins you can deliver. It costs nothing in software, it teaches lawyers how the tools behave, and it surfaces the workflows worth automating later. Today's lab builds the first entry in Harrow & Pike's library.

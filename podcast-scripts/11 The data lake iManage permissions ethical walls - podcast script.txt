@@ -1,0 +1,39 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 11: The data lake: iManage, permissions, ethical walls
+Episode: The file room before the robot
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+When a managing partner hears “data lake,” she often pictures something new: a big pool where all the firm's documents get poured so the AI can swim in them. That picture leads to the most expensive mistake in this whole field: copying millions of client documents into a new store, outside iManage, without matter security, without ethical walls, without retention rules, because the AI needed them in one place.
+
+For a law firm, the data lake already exists. It's the document management system. The work is making it ready.
+
+
+## The DMS is the source of truth
+iManage, or NetDocuments at other firms, already does the hard things a law firm needs: organizing documents by client and matter, versioning, matter-centric security, ethical walls, retention, legal holds and an audit trail. As you saw in Lesson 10, iManage now exposes that through an MCP server, so AI tools can query it with each user's permissions instead of copying it.
+
+That gives you the first architectural principle: keep the DMS as the source of truth, and prefer live, permission-bound access over copies. Sometimes a firm will still build its own search index, for performance or for a specialized knowledge collection. That's legitimate, but every copy has to replicate the source's permissions, honor deletions and legal holds, and be refreshed when documents change. If a vendor proposes an index, ask how each of those is handled.
+
+
+## Not all data is equal
+The second principle is tiering. Approved knowledge, such as the playbooks, checklists and precedents that knowledge management has marked as approved, is the best fuel for AI and can usually be shared broadly. Matter documents belong to clients and should be reached only through the matter's security. Communications, meaning email and Teams, are useful but noisy and come from outside senders, so they carry the highest prompt-injection risk. And restricted data, including walled matters, HR investigations, health information and material non-public information, should be excluded or tightly scoped from AI by default.
+
+
+## Metadata is what makes retrieval smart
+Remember from Lesson 3 that retrieval quality caps answer quality. The single biggest lever on retrieval is metadata: client, matter, document type, status, date, practice area, jurisdiction, author, and whether it's an approved precedent. With it, a search can say “executed customer agreements in matter 2026-0417” instead of “anything that looks like a contract.” Without it, the AI retrieves the third draft, the opposing party's markup and the deal team's scratch notes with equal enthusiasm.
+
+Most firms have patchy metadata. Document type is often missing; status is almost never recorded consistently; deals live under code names. A data readiness project fixes the fields that matter most for the first use cases, often with AI's help: a small model can classify document types across a workspace far faster than a records team.
+
+
+## Hygiene problems AI exposes
+AI also exposes hygiene problems people learned to live with. Duplicates and near-duplicates. Scanned documents with poor text recognition. Email attachments saved without context. Personal folders full of client documents outside matter workspaces. Each one makes retrieval worse, and some create risk, because documents outside a matter workspace often escape matter security.
+
+
+## Ethical walls and client restrictions
+Now the part that's distinctly legal. Ethical walls are usually managed in a wall-management system and pushed into iManage as security rules. A connector that's bound to iManage permissions inherits the walls automatically, which is exactly why the connector approach is attractive. Your job is to test it: a screened lawyer must get nothing from a walled matter, through any AI tool, by any phrasing.
+
+Client restrictions travel too. Outside counsel guidelines increasingly address AI: prior approval, no training on client data, data residency, disclosure on invoices, incident notice. The firm needs to know which matters carry which restrictions, which means OCG terms become metadata too, attached to the client or matter, so the AI layer can respect them.
+
+
+## For the consultant
+A data readiness assessment is one of the most valuable early deliverables you can offer: inventory the sources, tier them, measure metadata quality on a sample, test permissions including a walled matter, map client AI restrictions, and recommend whether to connect live or build an index. It's unglamorous, and it determines whether everything after it works.

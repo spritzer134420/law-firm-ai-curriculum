@@ -1,0 +1,41 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 6: The legal AI vendor landscape
+Episode: A portfolio, not a winner
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+In 2023, the question at most large firms was “Should we buy Harvey?” By 2026 the question had changed to “How many of these should we be paying for, and how do they fit together?” Industry analysts started describing legal AI as a portfolio market: firms licensing Harvey and Legora at the same time, moving seats between practice groups, while also paying for CoCounsel or Lexis+ with Protégé through their research contracts, and rolling out Microsoft 365 Copilot to everyone.
+
+If you're going to advise a firm, you need a map of this market that will still make sense next year, when half the product names have changed.
+
+
+## Four categories
+The durable map has four categories.
+
+First, legal AI platforms. Harvey and Legora are the leading names. They sell a legal workspace: drafting, review, research, workflows across practice areas, and integrations with the firm's document management system. Both grew very fast. Harvey reported a valuation of around eleven billion dollars in early 2026; Legora raised at roughly five and a half billion. Analysts estimated their annual revenue in the hundreds of millions.
+
+Second, the research incumbents. Thomson Reuters, which bought Casetext for six hundred and fifty million dollars and turned it into CoCounsel, and LexisNexis with Lexis+ and its Protégé assistant. Clio joined this group when it completed its acquisition of vLex and its Vincent AI product. Their advantage is content: decades of case law, statutes, citators and secondary sources that general models don't own. When a research answer must be grounded in authoritative, current law, this category has a structural edge.
+
+Third, point solutions: tools that do one job very well. Contract drafting and review inside Word, e-discovery platforms, deposition tools, intake and matter-management add-ons. They're often the best at their task and the hardest to govern in aggregate, because each one brings its own data flows, contracts and training.
+
+Fourth, general AI with a firm-built layer. Claude, ChatGPT Enterprise and Microsoft 365 Copilot, configured by the firm with its own instructions, skills, connectors and documents. This is the category this course teaches you to build in. In 2026 it moved closer to legal work. Anthropic released a legal plugin for Claude in February, with commands for contract review and NDA triage, and in May added a dozen practice-area plugins, including corporate and employment. Legal tech stocks dipped on the February news, because investors wondered whether general AI would take over legal tech. LexisNexis, interestingly, responded by integrating Anthropic's plugins into its own platform.
+
+
+## The quiet shift: the DMS becomes the hub
+The most important change of 2026 might be the least flashy. In May, NetDocuments announced an MCP collaboration with Anthropic, and two days later iManage launched its MCP server, a standard connection that lets any MCP-capable AI, including Claude, ChatGPT, Copilot, Harvey and Legora, reach iManage content with the firm's permissions intact. By September, the iManage Work connector was listed directly in Claude's connector directory.
+
+Why does that matter? Because it means the firm's governed document store becomes the common ground that every AI tool draws from. The firm no longer has to bet everything on one AI vendor to get document access. Choosing tools becomes more like choosing applications on a shared platform. You'll work with these connectors in Lesson 10.
+
+
+## How to evaluate a vendor
+Demos are designed to impress. Your job is to turn a demo into evidence. Seven areas cover most of it.
+
+Security and data terms: is client data used for training, where is it processed and stored, how long is it retained, and what certifications exist. Model strategy: which models are underneath, and can the firm choose. Integration: does it connect to iManage and Microsoft 365, and does it respect matter permissions. Workflow fit: does it do the specific tasks the practice groups need, in their formats. Quality: results on the firm's own test set, not the vendor's showcase. Commercials: seat pricing versus usage, minimums, and what happens at renewal. And adoption: training, support and the vendor's track record with firms of this size.
+
+Weight those areas by what matters to this firm, score each vendor on the same tasks, and write down the evidence. A scorecard turns a partner's impression of a demo into a decision the firm can defend.
+
+
+## Buy, build or layer
+For each use case, there are three answers. Buy, when a vendor has a structural advantage, such as research grounded in proprietary case law. Build, rarely, when the firm's process is truly unique and valuable. And layer, when general AI plus the firm's own skills, documents and connectors can do the job well; that is often the cheapest path for firm-specific workflows like playbook review.
+
+A firm like Harrow & Pike will likely end up with a research incumbent for legal research, one legal platform or a general AI layer for drafting and review, a small number of point solutions, and the iManage MCP server connecting them all. Your job is to make that portfolio deliberate rather than accidental.

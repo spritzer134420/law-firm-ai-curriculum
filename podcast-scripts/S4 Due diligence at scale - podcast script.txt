@@ -1,0 +1,15 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Build sprint session 4: Due diligence at scale
+Episode: The data room in an afternoon
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Briefing
+This is the session the whole course has been building toward. You have a data room with twenty-four customer contracts, two leases and two executive employment agreements, a seller's disclosure schedule and a diligence skill. An agent can review every document in the time it takes to get coffee. What matters is what you do with the result.
+
+The real target isn't the tracker; it's the gap between what the contracts say and what the seller disclosed. Schedule 3.12(b) lists the contracts that need consent or give termination rights on a change of control. Schedule 3.18 says there are no change-in-control payments to executives. Your agent's job is to read every document; your job is to reconcile its findings with those schedules. Discrepancies become negotiating leverage: closing conditions, special indemnities, price.
+
+You'll measure the run the way Lesson 13 taught. Recall on high-risk contracts is the number to watch, because a missed consent right is the failure that reaches signing. Precision tells you how much reviewer time the false alarms cost.
+
+And you'll finish with a one-page client summary. Clients don't want twenty-eight rows; they want the five findings that change the deal, with the revenue at stake and what you recommend. Every finding should be quoted and cited, so the deal partner can verify it in seconds.
+
+A practical note: twenty-eight documents is a lot of reading, so it will use a good share of your plan's usage. Running it in batches is fine.

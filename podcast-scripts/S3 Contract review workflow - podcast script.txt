@@ -1,0 +1,13 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Build sprint session 3: Contract review workflow
+Episode: From one clause to the whole agreement
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Briefing
+In Lesson 8 you built a skill for one article of the agreement. Today you'll grow it to cover the whole seller draft against all fifteen items in Harrow & Pike's playbook: basket, cap, survival, scrape, sandbagging, fraud and exclusive remedy, plus the Material Adverse Effect definition, the seller non-compete, consents, the Material Contracts rep, key employees, change-in-control payments and governing law.
+
+The hard part of a full agreement isn't length. It's that meaning lives in definitions and cross-references. In the Falcon draft, “Intentional Fraud” is defined in one section and used in two others. The Material Adverse Effect definition hides two carve-outs a buyer should resist. And the Material Contracts representation says “to Sellers' knowledge,” which quietly shifts risk to your client. A review that reads clause by clause without resolving definitions will miss exactly the issues a partner cares about. So the skill makes finding and quoting definitions an explicit step.
+
+You'll run the skill in Claude Code against the seller draft in your workspace, write the issues table to work-product, and then test it. Two tests: the full-agreement answer key from the diligence summary, and the five indemnity test cases, which check that expanding the skill didn't break the part that already worked. That's regression testing from Lesson 13, applied to your own work.
+
+The last output is the one a deal partner actually reads: a five-line email, worst issues first. If the skill can't produce a good one, it isn't finished.

@@ -1,0 +1,39 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 12: Ethics, security and governance
+Episode: The old rules in new places
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+On July 29, 2024, the American Bar Association's ethics committee issued Formal Opinion 512, its first comprehensive opinion on lawyers' use of generative AI. Its central move was modest and important: it didn't create new rules. It took the Model Rules lawyers already follow and showed where each one applies when AI is in the workflow.
+
+If you're advising a firm, Opinion 512 is your organizing framework, supplemented by the state bars that have issued their own guidance, including California, Florida, New York City, New Jersey, Pennsylvania and the District of Columbia, among others.
+
+
+## Competence
+The opinion's longest section is about competence under Rule 1.1. Lawyers need a reasonable understanding of the capabilities and limitations of the AI tools they use. Not expertise, but enough to know that models can hallucinate, that outputs vary, and that tools differ. That's a training obligation for the firm, and it's ongoing, because the tools change. The opinion also gives a practical picture of verification: a lawyer can gain confidence in a tool by testing it on a smaller set of documents and checking the results by hand. That's Lesson 13, in ethics language.
+
+
+## Confidentiality
+Confidentiality is where the stakes are highest. Under Rule 1.6, lawyers must protect all information relating to the representation. The opinion says that before lawyers put client information into a self-learning tool, one that may use inputs to train or improve itself, they generally need the client's informed consent, and that boilerplate in an engagement letter isn't enough.
+
+This is where vendor terms become ethics. Read the terms, not the marketing. Under Anthropic's commercial terms, for example, the company says it doesn't train models on data from its commercial products, like Claude Team, Enterprise and the API, unless the customer opts into a development partner program. Consumer plans work differently: individual users choose whether their chats may be used for training, and the retention period depends on that choice. That difference is exactly why personal accounts must never touch client information, whatever names are removed, and why the firm's approved tools run under commercial agreements.
+
+
+## Communication, candor and supervision
+Under Rule 1.4, lawyers must communicate with clients about the means of representation in some situations: when the client asks, when an outside counsel guideline requires it, or when AI output significantly influences a decision; the opinion's example involves using AI to inform jury selection advice. Clients increasingly address this themselves. Many outside counsel guidelines now require approval before AI use, ban training on client data, restrict where data is processed and require disclosure on invoices.
+
+Candor to the tribunal and meritorious claims come next, under Rules 3.1 and 3.3. Every citation and factual assertion in a filing must be verified. Courts have made the consequences concrete, as Lesson 1 showed, and some courts require disclosure of AI use in filings.
+
+And supervision, under Rules 5.1 and 5.3. Managerial lawyers must have measures giving reasonable assurance that lawyers and staff comply, which means policy, training and oversight of vendors as nonlawyer assistants.
+
+
+## Fees
+The fees discussion under Rule 1.5 has real business consequences. Lawyers can't bill clients for time spent learning a tool. If AI makes a task faster, hourly billing must reflect the time actually spent. General tool costs are usually overhead unless the client agrees otherwise. This is one reason firms are rethinking pricing toward fixed fees for AI-assisted work, which Lesson 14 picks up.
+
+
+## Security standards
+On the security side, a firm should expect vendors to show independent assurance: a SOC 2 Type II report, ISO 27001 certification and increasingly ISO/IEC 42001, the management-system standard for AI. Many firms also map their program to the NIST AI Risk Management Framework. And they should ask the practical questions: where data is processed and stored, retention, subprocessors, encryption, single sign-on, audit logs and incident notification.
+
+
+## What a governance program looks like
+Put together, a 650-lawyer firm needs an AI committee with the managing partner, general counsel, CIO, knowledge management and practice leaders; a written policy; an approved tools list with an owner; a process for approving new tools and new use cases; risk tiers for use cases; role-based training; a client-restrictions register fed from OCGs; billing guidance; an incident response process; and a regular review cycle. Harrow & Pike has a committee and a draft policy. In today's lab you'll find out how far that draft is from what Opinion 512 requires.

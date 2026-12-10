@@ -1,0 +1,43 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 10: Connectors for Microsoft 365 and iManage
+Episode: One plug for every system
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+Until recently, getting a firm document into an AI tool meant downloading it and uploading it. Every upload was a copy outside the document management system, outside matter security, outside the audit trail. Multiply that by six hundred lawyers and you have a governance problem nobody can see.
+
+Connectors flip that. The AI goes to the document, through the firm's own permissions, and leaves a record.
+
+
+## What MCP is
+MCP, the Model Context Protocol, is an open standard for connecting AI applications to other systems. Anthropic introduced it in late 2024, and it's since been adopted widely across the industry. The common analogy is a universal plug: instead of every AI vendor building a custom integration for every system, a system publishes one MCP server, and any MCP-capable AI can use it.
+
+An MCP server offers tools: search, fetch a document, list workspaces, create a draft, send a message. The AI decides when to call a tool, the server checks who's asking and what they're allowed to do, and the system returns only what that user may see. Connectors are how you add MCP servers to Claude. Some are in Claude's connector directory; others can be added as custom connectors by URL, which individual Pro and Max users can do for themselves and which Team and Enterprise owners control for their organizations.
+
+
+## Microsoft 365
+Anthropic's Microsoft 365 connector reaches SharePoint, OneDrive, Outlook and Teams. It uses delegated permissions: Claude can only see what the signed-in user can already see in Microsoft 365. Anthropic describes it as a proxy: documents and emails stay in the firm's tenant, and content is fetched on demand rather than cached. For a firm, an administrator enables it for the organization, and IT can narrow what it does by revoking specific Microsoft permissions, for example blocking Teams chat access or Claude's ability to send messages.
+
+That last point matters. The connector can now act as well as read: draft and send email, create files, post in Teams. Write access is powerful and needs a deliberate policy.
+
+
+## iManage
+For a law firm, the bigger news of 2026 was iManage. In May, iManage launched its MCP Server, a standard connection that lets MCP-capable AI tools, including Claude, ChatGPT, Microsoft Copilot, Harvey and Legora, reach iManage content. NetDocuments announced its own MCP collaboration with Anthropic two days earlier. By September, the iManage Work connector was listed directly in Claude's connector directory.
+
+The design principles are exactly what a firm wants. Documents stay in iManage; the server is a bridge. Access is bound to the user's iManage permissions, so ethical walls and matter security apply automatically. Activity is auditable. Tools include searching documents and workspaces and fetching documents. There are practical requirements, too: it runs with iManage's cloud service, and an iManage administrator has to enable the MCP applications in iManage Control Center before anyone can connect.
+
+Put those two connectors together and you have the architecture this course has been pointing to: the model reads matter documents from iManage and correspondence from Microsoft 365, live, under each lawyer's own permissions, with no uploads and no copies.
+
+
+## The new risks
+Connected AI brings new risks, and you should name them before a partner does.
+
+The first is prompt injection, which you met in Lesson 9. Emails and documents come from outside the firm. If one contains hidden instructions, an AI with connector access might try to follow them, such as forwarding a file or changing a draft. Defenses include keeping write tools behind approvals, telling the model that content is data, limiting which tools are enabled, and choosing connectors from developers you trust; Anthropic's own directory warns that it can't verify what third-party tools do.
+
+The second is over-permissioning. If a lawyer's Microsoft 365 account can see a badly permissioned SharePoint site, so can Claude. Connectors faithfully enforce permissions; they don't fix bad ones. Rolling out connectors is often the moment a firm discovers its permissions need cleanup, which is Lesson 11.
+
+The third is scope creep in write actions. Decide, in policy, which actions an AI may take on its own, which need a click, and which are off.
+
+
+## For the consultant
+A connector rollout is a classic consulting deliverable: choose the pilot group, decide which tools are on, set the write-action policy, coordinate the Microsoft and iManage administrators, and test with real permissions, including a walled matter, before anyone relies on it. Today you'll practice on a personal drive and then write that plan.

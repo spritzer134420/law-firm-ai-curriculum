@@ -1,0 +1,41 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 3: Context, retrieval and RAG
+Episode: The librarian in the loop
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+A senior associate at a large firm types into the firm's new AI assistant: “Do we have a form of transition services agreement where the seller provides IT support for more than twelve months?” The assistant answers confidently with a summary of a TSA from 2019. The associate opens it. Nine months, not twelve. There is a better precedent from 2024, with an eighteen-month term, but it is saved under the deal code name and calls the agreement a “Shared Services Agreement.”
+
+The model didn't fail. It never saw the right document. That is the subject of this lesson: the step before the model.
+
+
+## The problem retrieval solves
+From Lesson 1: the context window is the model's working memory, and anything outside it doesn't exist. Even a million-token window holds about fifteen hundred dense pages. Harrow & Pike's iManage library holds millions of documents. So for every question, something has to pick the handful of passages worth reading. That something is retrieval, and the pattern of retrieving first and generating second is called retrieval-augmented generation, or RAG.
+
+Think of it as a librarian in the loop. You ask a question; the librarian pulls ten pages from the stacks and hands them to a brilliant reader who has never been inside the library. The reader's answer can only be as good as the pages the librarian chose.
+
+
+## How the librarian works
+First, documents are split into chunks, usually a few hundred words each, because searching and ranking work better on passages than on whole files. Second, each chunk gets indexed two ways. A keyword index, the same idea as a classic search engine, matches exact words: “transition services,” “Section 4.2,” a party name. A meaning index uses embeddings, which turn each chunk into a list of numbers, a set of coordinates in a space where passages with similar meaning sit close together. “Shared Services Agreement” and “transition services” end up near each other even though the words differ.
+
+When a question arrives, the system searches both indexes, which is called hybrid search, and often runs a reranker, a second model that reorders the top candidates by how well they actually answer the question. Then it applies filters: only this client, only this matter, only documents this user may see. The top few passages go into the prompt along with instructions, and the model writes an answer that cites them.
+
+
+## Why legal documents are hard for RAG
+Now the uncomfortable part. Contracts are close to the worst case for naive chunking. A clause that says “subject to Section 9.5, the Restricted Period applies” is meaningless without Section 9.5 and the definition of Restricted Period, which may be thirty pages away. Chop the agreement into chunks and the definition lands in one chunk, the clause in another, and the exception in a third. Retrieval brings back the clause; the model answers confidently without the exception. You saw this exact trap in Lesson 1's lab, where the six-month carve-out sat in a different section from the eighteen-month default.
+
+Other failure modes are just as legal-specific. Versions: the index holds the first draft, the fourth draft and the executed copy, and the search can't tell which one governs. Naming: deals live under code names, and documents use defined terms the user doesn't know. Exhibits and schedules: the disclosure schedule that qualifies a representation is a separate file. And permissions: if the index isn't filtered by matter security, retrieval can surface a document from a walled-off matter, which is an ethics problem, not just a quality problem.
+
+
+## What good systems do about it
+Good systems add context to each chunk before indexing it: which agreement it came from, which section, which defined terms it uses. Anthropic has published this technique as contextual retrieval, and it measurably reduces failed retrievals. They store metadata, such as client, matter, document type, version status and date, and they filter on it. They retrieve a document and then read the whole thing, rather than answering from fragments. And they show citations, so a lawyer can open the source in one click.
+
+
+## When to skip retrieval
+Here is the judgment call you'll make constantly as a consultant. If the question is about one agreement, or a handful, skip retrieval and put the whole documents in the context window. A 100-page purchase agreement is about sixty-seven thousand tokens; it fits easily, and the model sees every definition. Retrieval is for when the corpus is bigger than the window: the precedent bank, the knowledge base, the data room with two thousand contracts.
+
+Increasingly, the line blurs. Claude Projects switch into a retrieval mode automatically when the files you add approach the context limit, which Anthropic says expands capacity up to ten times. And agents, which you'll meet in Lesson 9, can run their own searches: search, read, notice what's missing, search again. That agentic search is often better than a single retrieval pass, because it behaves more like a junior associate digging through a file.
+
+
+## The consultant's checklist
+When you evaluate any “chat with your documents” product, ask five questions. How are documents chunked, and does it keep definitions and section context? Does it use both keyword and meaning search? What metadata does it filter on, and does it enforce the DMS's permissions at query time? Does every answer cite its sources? And can it read a whole document when the question needs it? Vendors who can answer all five crisply have thought about legal work. Vendors who say “we use advanced RAG” and stop there probably haven't.

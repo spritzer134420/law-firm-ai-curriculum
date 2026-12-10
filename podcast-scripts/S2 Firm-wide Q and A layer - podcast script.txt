@@ -1,0 +1,13 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Build sprint session 2: Firm-wide Q&A layer
+Episode: The first thing everyone uses
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Briefing
+Ask associates at any firm what they'd use an AI assistant for first, and you'll hear the same things. Can I bill this? Who do I ask for staffing? What's the travel rule? Where's the form for this kind of deal? The answers exist, spread across policy manuals, guides, FAQs and precedent indexes. The questions land on senior associates, office administrators and knowledge management, over and over.
+
+That makes firm Q&A the right first deployment. It's green-tier work under the risk model from Lesson 12: internal, low stakes, high volume. It's easy to explain. And it trains every lawyer in how the tools behave, including the habit of checking citations.
+
+Today you'll build it as a Project over the firm knowledge, and then do the part most firms skip: test it against fifteen questions with known answers and tune it until it passes. The test set includes traps: a question the knowledge doesn't answer, a vocabulary mismatch between “IT transition” and “Shared Services Agreement,” and a conflict between the draft AI policy, which seems to allow personal accounts, and the actual policy, which forbids them. That last trap is why the instructions need a source-priority rule: approved policy beats a draft.
+
+By the end you'll have something you could take to an AI Committee: instructions, a knowledge list, a test score and a short deployment note with an owner and a review date.

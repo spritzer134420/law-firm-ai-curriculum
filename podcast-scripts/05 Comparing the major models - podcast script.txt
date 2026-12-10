@@ -1,0 +1,51 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 5: Comparing the major models
+Episode: The bake-off, not the leaderboard
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+In October 2026, the independent evaluation company Vals AI updated its LegalBench results, a set of open-source legal reasoning tasks. The top three models scored 88.56, 88.51 and 88.30 percent. Two were from Anthropic and one from Google. A quarter of a point separated first place from third.
+
+If you're advising a law firm, that is the most important number in this lesson, because it tells you that the leaderboard won't make the decision for you. The models at the frontier are all very good at legal reasoning tasks. The differences that matter show up elsewhere.
+
+
+## The four families
+As of December 2026 there are four families worth knowing. Names change every few months, so treat this as a snapshot and check it again before you advise anyone.
+
+Anthropic's Claude. The current lineup is Opus 5.5, Sonnet 5.5 and Haiku 5.5, from most capable to fastest and cheapest, with Fable 5.2 above them as Anthropic's most capable publicly available model. Claude is commonly chosen for long-document analysis, careful writing and agentic work: using tools, running multi-step tasks and coding. The newest Claude models work with context windows up to about a million tokens on paid plans. Claude also shows up inside many legal products, and in 2026 Anthropic released legal plugins of its own.
+
+OpenAI's GPT. The current generation is the GPT-6 family, in several tiers. OpenAI is commonly chosen for hard reasoning, and it has the broadest consumer footprint through ChatGPT, plus a long relationship with Microsoft and an enterprise product in ChatGPT Enterprise.
+
+Google's Gemini. The current generation is Gemini 4. Gemini is commonly chosen for multimodal work, taking in audio, video and images alongside text, and for firms that live in Google Workspace. It also offers very long context.
+
+And the open-weight family. These are models whose weights you can download and run yourself: DeepSeek, Alibaba's Qwen, Meta's Llama, Mistral, Google's Gemma and OpenAI's gpt-oss among them. The best open models are now close behind the frontier on many benchmarks. Their appeal for a firm is control: running inside the firm's own cloud or data center, fixed costs instead of per-token pricing, and the freedom to customize. Their costs are real too: infrastructure, security, updates and an engineering team. And licenses vary, from fully permissive to licenses with usage thresholds, and some clients restrict which model origins may touch their data.
+
+
+## Tiers matter more than brands
+Every family has big, medium and small models. Big models are slower and more expensive and handle the hardest analysis. Small models are fast and cheap and are excellent at classification, extraction and routing. A well-designed firm system uses several: a small model to sort two thousand data-room documents by type, a mid-tier model for first-pass clause review, and the top model for the partner-level memo that ties it together. Choosing a tier for each step often saves more money than choosing a vendor.
+
+
+## What actually differs
+If benchmarks are close, what should you look at? Five things.
+
+First, instruction following on long, structured prompts. Does the model actually produce the six-column table every time, quote accurately and say “not addressed” when told to?
+
+Second, long-document reliability. Does it catch the exception on page forty that changes the clause on page twelve?
+
+Third, behavior under uncertainty. When it doesn't know, does it say so, or does it fill the gap?
+
+Fourth, tool use and agents. Can it run a multi-step task, use connectors and recover from errors?
+
+Fifth, the boring things that decide procurement: enterprise data terms, where data is processed, single sign-on and admin controls, uptime and price.
+
+
+## How models actually reach a firm
+Here's a point that surprises many partners: the firm often doesn't pick a model directly. Models arrive through channels. A legal platform like Harvey or Legora routes work to several models behind the scenes. Microsoft 365 Copilot has offered models from both OpenAI and Anthropic since late 2025. Cloud marketplaces such as AWS, Google Cloud and Microsoft Azure offer most frontier models under the firm's existing cloud agreement. And direct enterprise plans like Claude Enterprise or ChatGPT Enterprise give the firm its own workspace.
+
+So the practical question is usually which channels the firm will use, and which models each channel exposes, under what terms. A firm already committed to Microsoft may reach Claude and GPT through Copilot and Azure. A firm building agents may want a direct plan for the newest features.
+
+
+## How to choose
+The answer is a bake-off on the firm's own work. Take twenty to fifty real tasks, such as clause reviews, summaries and research questions with known good answers. Run each model, or each product, under the same prompt. Score with a rubric that lawyers agree on. You'll build exactly this kind of test set in Lesson 13, and you'll run a miniature version in today's lab.
+
+And design so the choice isn't permanent. The context layer from Lesson 4 lets the firm swap models as the leaderboard shifts, which it will, several times a year.

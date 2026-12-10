@@ -1,0 +1,81 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 1: How LLMs work
+Episode: The prediction machine
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+
+In January 2023, an airline asked a federal judge in Manhattan to throw out a passenger's lawsuit. The passenger said a metal serving cart had struck his knee on a flight from El Salvador to New York, and the airline argued he had sued too late. His lawyers filed an opposition. It cited Varghese v. China Southern Airlines. It cited Shaboon v. Egyptair, and several more. The citations had reporters, volume numbers, page numbers, even quotations.
+
+None of those cases existed. One of the lawyers had asked ChatGPT for supporting authority, and it supplied some. In June 2023 the judge sanctioned the lawyers and their firm, and Mata v. Avianca became the case every legal tech trainer has quoted ever since.
+
+Here is the uncomfortable part. The model wasn't broken. It did exactly what it was built to do. By the end of this episode you'll understand why, and that understanding is the base for everything else in this course. Every piece of AI infrastructure you'll design for a law firm exists to manage the behavior you're about to hear about.
+
+This is Lesson 1: the prediction machine.
+
+
+## What a model is
+
+A large language model does one thing. Given some text, it predicts what comes next. Not the next sentence, and not the next idea: the next small piece of text, called a token. It adds that token to the text and predicts again, and again, thousands of times. That loop is all that “generating” means.
+
+Try it yourself. “This Agreement shall be governed by the laws of the State of…” Your brain has already offered Delaware or New York. A model does the same thing, but explicitly. It gives every possible next token a probability. Delaware might get 42 percent, New York 24, California 10, and so on down a very long list. It picks one, appends it, and goes again. The yellow legal pad at the top of this lesson does exactly that, with made-up numbers, so you can watch it happen.
+
+Where do the probabilities come from? Training, in two stages. The first is pretraining. The model works through an enormous amount of text, including much of the public web, books and code. For each passage it guesses the next token, gets scored against what actually came next, and nudges billions of internal numbers called parameters, or weights. Repeat that trillions of times and the model absorbs grammar, facts, styles of reasoning, the structure of a merger agreement and the rhythm of a judicial opinion. It doesn't store the documents like a database. It compresses patterns from them into those weights.
+
+The second stage is post-training. A freshly pretrained model is an autocomplete engine with no manners. The labs then train it on examples of good assistant behavior and on feedback about which answers are better. That's where it learns to follow instructions, answer questions, decline harmful requests and, sometimes, say it isn't sure.
+
+Here's a picture to carry through the whole course. Imagine a junior associate who has read every agreement on EDGAR, every treatise and every client alert ever published. Brilliant pattern recognition. But this associate has never seen your client's file, can't log in to the firm's document system, and remembers nothing from yesterday. Keep that associate in mind. We'll come back to them at the end.
+
+
+## Tokens
+
+Now, tokens. A token is a chunk of text. Sometimes it's a whole word, sometimes part of one. A common word like “the” is usually one token. A word like “indemnification” may be split into several. In English a token averages about three quarters of a word, so a hundred tokens is roughly seventy-five words. Each model maker splits text a little differently, so counts vary.
+
+Why should a lawyer care? Three reasons. Cost: when firms pay for AI through an API, they pay per token, both going in and coming out. Capacity: everything a model can consider at once is measured in tokens. And precision: the model sees tokens, not letters, so a cross-reference like Section 4.2(b)(iii) gets chopped into fragments. Usually that's fine. Occasionally it's exactly where a reference goes wrong.
+
+Some quick math. A dense page of contract text runs about five hundred words, or roughly 670 tokens. A hundred-page stock purchase agreement is around sixty-seven thousand tokens. Hold on to that number.
+
+
+## The context window
+
+The context window is the model's working memory: the total number of tokens it can consider at once. That includes your instructions, any documents you've added, the conversation so far and the answer it's writing. Context windows have grown fast. A few years ago they held a few thousand tokens. Today the newest Claude models on paid plans can work with up to about a million, which is roughly fifteen hundred pages of dense contract text. That purchase agreement fits about fifteen times over.
+
+There are two catches. First, anything outside the window doesn't exist for the model. A firm with millions of documents in iManage can't paste them all into a chat. Something has to decide which documents go into the window for each question. That job is called retrieval, and it's Lesson 3. Second, a big window doesn't mean perfect attention. Models are much better than they used to be at finding one detail in a long document, but accuracy can still slip when an answer depends on connecting details scattered across hundreds of pages. Long context is a tool, not a guarantee.
+
+One more point, and it's the one partners get wrong most often. The model is stateless. It doesn't learn from your conversation. When you close the chat, its weights haven't changed at all. Features that feel like memory, such as chat history, project knowledge or saved memories, work by putting text back into the context window for the next request. So when a partner asks, “Will it learn from our documents?”, the accurate answer is that the model itself doesn't change when you use it. Your documents reach it only when your system puts them into the window. Whether a vendor may use your data to train future models is a separate question, settled by contract and settings, and we'll cover it in Lesson 12.
+
+
+## Cutoffs and hallucination
+
+Because pretraining happens at a point in time, every model has a knowledge cutoff. It doesn't know about decisions, regulations or deals after that date unless a tool, such as web search, a research database or your document system, supplies them.
+
+Now, hallucination. Go back to Mata. Ask a model for cases supporting a position, and it does what it always does: it predicts likely next tokens. What does a likely continuation look like? A case name, two parties with a “v.” between them, a reporter abbreviation, a volume, a page, a court and a year. The model has seen millions of citations, so it knows exactly what one looks like. What the basic mechanism doesn't include is a lookup that confirms this particular citation exists. Fluency and truth come out of the same machinery, and nothing in that machinery tells them apart.
+
+Hallucinations aren't only fake cases. They include a real case with the wrong holding, a real quotation attributed to the wrong case, and the right rule from the wrong jurisdiction. In transactional work, watch for a quieter version: a summary that says a clause says what clauses like it usually say. The agreement says the non-compete runs twenty-four months; the summary says twelve, because twelve is common. When your job is spotting deviations from market, that error is the dangerous one.
+
+The scale is real. A researcher named Damien Charlotin keeps a public database of court decisions dealing with AI-hallucinated material, and by mid-2026 it held more than a thousand decisions from U.S. courts alone. Purpose-built legal tools aren't immune either. A Stanford study of leading AI legal research products found they still hallucinated on roughly 17 to 33 percent of test queries. That's far better than general-purpose chatbots, but it isn't zero.
+
+So what reduces hallucination? Grounding: give the model the actual source text and tell it to answer only from that text, quoting and citing where. Retrieval that pulls the right sources in the first place. Tools that check citations against real databases. And lawyers who verify before anything leaves the building. Notice that every one of those is infrastructure. That is the work you're training to do.
+
+
+## Temperature
+
+Back to those probabilities. A model doesn't always pick the top token. It samples, and a setting called temperature controls how adventurous the sampling is. At low temperature it almost always takes the most likely token, which is consistent but a little flat. At higher temperature it spreads its choices out, which helps with brainstorming and hurts on a closing checklist. In consumer chat apps you usually can't set temperature; developers set it when they build on the API.
+
+The practical result is that you can ask the same question twice and get two different summaries. For a firm, that's why standard prompts, templates and, later in this course, skills matter so much. Consistency doesn't happen by accident. You design for it.
+
+
+## Reasoning and tools
+
+Two more recent developments. The first is reasoning, often called thinking. Newer models can work through a problem in a scratchpad before they answer. They break a question into steps, check their work and consider alternatives. In Claude you can usually expand a Thinking section to read it. On some current models thinking is always on, and the setting you control is effort: how much work the model puts into each answer. Thinking helps with multi-step analysis, such as whether a termination triggers severance once you account for the release condition and the definition of Cause. But underneath, it's the same prediction machine. Thinking reduces some errors; it doesn't add facts the model doesn't have.
+
+The second is tools. Modern models can call tools: search the web, run code, read files, query a database. Put a model, a set of tools and a loop together so the model can decide what to do next, and you have what we'll call an agent. That's Lesson 9.
+
+
+## Close
+
+Let's go back to the junior associate. Brilliant, well read and fast. But they don't know your client's facts, so the firm needs a way to hand those facts over: a well-organized document store and retrieval. They don't remember yesterday, so the firm needs to supply context every time: projects, instructions and memory. They're sometimes confidently wrong, so the firm needs grounding, citation checks and human review. They give different answers on different days, so the firm needs standardized workflows, which is where skills come in. They can't reach firm systems on their own, so the firm needs connectors. And they need supervision that matches the stakes, so the firm needs governance.
+
+That list is this course. Every lesson from here is about the system around the associate, not about making the associate smarter. It's also why, in Lesson 4, you'll see that most firms shouldn't train their own model at all.
+
+In today's lab you'll break Claude on purpose. You'll ask it about a case that doesn't exist, ground it in an employment agreement, and watch where it holds up and where it doesn't. See you there.

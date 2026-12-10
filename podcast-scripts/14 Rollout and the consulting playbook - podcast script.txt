@@ -1,0 +1,43 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 14: Rollout and the consulting playbook
+Episode: From pilot to practice
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+Picture a managing partner describing a common first AI rollout: “We bought licenses for everyone, sent an email, and six months later about forty people used it weekly, mostly to rewrite emails.” Nothing is wrong with the technology in that story. Nobody had decided what it was for, who would own it, or how anyone would know it worked.
+
+This last lesson is about the part of the job that isn't technology.
+
+
+## Five phases
+A firm AI engagement runs in five phases, and each ends with something a partner can approve.
+
+Discover. Interview practice leaders about where time goes and where risk sits. Inventory the systems and data, which is Lesson 11's readiness assessment. Map client restrictions. Learn the firm's risk appetite. The deliverable is a findings memo with a short list of candidate use cases.
+
+Design. Choose the architecture: which models through which channels, the context layer, connectors to iManage and Microsoft 365, and where skills and agents fit. Write the governance: policy, tiers, committee, training. Shortlist vendors with the weighted scorecard from Lesson 6. The deliverable is a blueprint.
+
+Pilot. One or two practice groups, eight to twelve weeks, real work, measured against a baseline. This is the phase that decides whether the firm believes you.
+
+Scale. Provision approved skills and connectors firm-wide, train by role, stand up support and grow the skill library practice by practice.
+
+Sustain. Hand over to owners inside the firm: knowledge management for skills and Projects, practice leaders for test sets, IT for connectors, the AI committee for policy. Schedule the annual review and the model-swap process. A good consultant designs their own exit.
+
+
+## What makes a pilot work
+Pilots fail in predictable ways: too broad, no baseline, no champion, no measures. Good pilots pick two or three use cases with clear outputs, such as playbook review and first-pass diligence in the corporate group, or handbook audits in L&E. They measure the baseline first: how long it takes today, how often issues are missed. They recruit a partner sponsor and two or three associate champions. They run the test sets from Lesson 13 before go-live and weekly after. And they set an explicit decision at the end: scale, adjust or stop.
+
+
+## Adoption is a people problem
+Lawyers adopt tools that make their own day better and that their partners endorse. So train by role: partners need judgment about when to trust and how to supervise; associates need hands-on skills; staff need the policy. Show time saved on their own matters, not in a demo. Make the approved path the easy path, with connectors instead of uploads and skills instead of copy-pasted prompts. And give champions recognition, because they're doing extra work.
+
+
+## The billable hour question
+You'll be asked about it in every engagement. If AI makes a task faster, hourly revenue for that task falls. Opinion 512 is clear that you bill the time actually spent. Firms respond in three ways. Some reinvest the time into higher-value work and more matters. Some move AI-assisted work to fixed or capped fees, where efficiency becomes margin. And some use AI to absorb write-offs, the hours they were never going to collect anyway. Your job isn't to pick the answer; it's to give the firm data from the pilot so the pricing conversation rests on facts.
+
+
+## Measuring ROI honestly
+Avoid the naive formula of hours saved times rates. Partners know it's not real money. Measure what moves: turnaround time on diligence, write-offs on fixed-fee work, realization, the number of matters a team can handle, issues caught before signing, and associate time shifted to higher-value work. Pair each with the quality measures from your test sets, so speed never comes at the cost of misses.
+
+
+## Your consulting practice
+Finally, a word about you. The firms that need this help most don't need someone to sell them a tool. They need someone who understands lawyers, can translate between partners and IT, knows the technology well enough to design and test it, and stays vendor-neutral. Package your work in phases with clear deliverables: a fixed-fee discovery and blueprint, a pilot with measured outcomes, then scaling support. In today's capstone you'll draft that blueprint for Harrow & Pike, and the statement of work you'd send to win the engagement.

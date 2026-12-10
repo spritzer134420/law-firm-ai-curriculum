@@ -1,0 +1,37 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 7: Projects and knowledge bases
+Episode: The practice group binder
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+Every practice group has a binder, even if it's digital now: the checklist for handbook reviews, the state law survey, the memo on non-competes everyone cites, the FAQ the senior associate wrote three years ago. New associates are told to read it. Most don't, and they ask the senior associate instead.
+
+A Claude Project turns that binder into something you can ask.
+
+
+## What a Project is
+A Project is a workspace with three parts. Instructions: text that Claude reads at the start of every chat in the Project, like standing orders. Knowledge: documents you upload, which Claude can draw on in every chat. And the chats themselves, which stay grouped together.
+
+Remember statelessness from Lesson 1. The model doesn't remember anything between conversations. A Project is the simplest fix: every new chat starts with the same instructions and the same documents, so the firm's context is there every time without anyone pasting it in.
+
+When the knowledge gets large, Projects switch on retrieval automatically, the RAG from Lesson 3, which Anthropic says expands capacity by up to ten times. That means a Project can hold a practice group's whole reference shelf, not just a few files.
+
+
+## Instructions are the product
+Here's what most people get wrong: they spend an hour choosing documents and two minutes on instructions. The instructions are the product. They decide whether the assistant cites sources, whether it admits when the binder is silent, whether it stays inside its lane, and how long its answers are.
+
+Good Project instructions read like the six-part prompt from Lesson 2, written once: the role, the sources and their priority, the rules, the output format. The single most important line is what to do when the knowledge doesn't answer the question. Without it, the assistant fills the gap from general knowledge, and in a practice group assistant that's how outdated or out-of-state law sneaks into an associate's memo.
+
+
+## Knowledge is curated, not dumped
+What goes in? Authoritative, current, reusable material: checklists, playbooks, surveys, practice FAQs, model forms. What stays out? Drafts, superseded versions, one-off client matter documents, and anything the users of the Project shouldn't all see. A Project with three versions of the same checklist will quote the wrong one with complete confidence. Curation is a legal judgment, which is why a lawyer, not IT, should own each practice Project.
+
+
+## Where Projects stop
+Projects have limits worth naming. Knowledge is uploaded, not synced: if the checklist changes in iManage, the Project still holds the old copy until someone replaces it. On an individual plan, a Project is yours alone; sharing Projects across a team is a Team and Enterprise feature. And a Project has no permissions inside it: everyone who can open it can see everything in it.
+
+That's why a firm's architecture usually has two layers. Practice-group Projects for stable reference knowledge, owned by a lawyer with a review date. And connectors, which you'll meet in Lesson 10, for live matter documents that must stay in iManage under matter security.
+
+
+## For the consultant
+Practice-group Projects are often the right second step after a prompt library. They're quick to build, easy to explain, and they produce visible value in a week. Your deliverables are the instructions, a curated knowledge list, a named owner, a review cycle and a small test set to prove it works. Today you'll build exactly that for Harrow & Pike's L&E group.

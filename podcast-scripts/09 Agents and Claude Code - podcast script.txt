@@ -1,0 +1,39 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 9: Agents and Claude Code
+Episode: The associate who can open files
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+Picture the first week of diligence on a mid-market deal. The data room opens with two thousand documents. A junior associate builds a tracker, opens each contract, finds the assignment clause, notes anything about change of control, and fills in a row. Then the next one. For days.
+
+Everything you've built so far in this course waits for a human to paste something in. An agent doesn't. You give it a goal and access to the files, and it works through them.
+
+
+## What makes an agent
+An agent is three things: a model, a set of tools, and a loop. The tools let it act: list a folder, open a file, search text, write a spreadsheet, run a command. The loop lets it keep going: it plans, takes a step, looks at the result, and decides what to do next, until the goal is met or it needs you. That's the difference between a chatbot that answers and an agent that works.
+
+You saw a hint of this in Lesson 3, with agentic search: search, read, notice a gap, search again. An agent generalizes that pattern to any task with tools.
+
+
+## Claude Code
+Claude Code is Anthropic's agent that runs in a terminal, a desktop app or an editor, inside a folder you choose. It was built for software engineering, and it's very good at that, but a folder of contracts is just a folder. Claude Code can list the data room, read each agreement, write a tracker, compare it to the disclosure schedule and draft the memo. It's included with paid plans like Pro.
+
+A few concepts matter. First, the folder is the boundary: Claude Code works in the directory where you start it. Second, permissions: by default it asks before it edits files or runs commands, and you approve each action or allow a category. Third, CLAUDE.md: a plain file in the folder with standing instructions, the agent's version of Project instructions, which it reads at the start of every session. Fourth, skills, from Lesson 8: a project folder can carry its own skills, so the diligence procedure travels with the matter. And fifth, subagents: Claude Code can hand pieces of a large job to helper agents that work in parallel and report back.
+
+
+## Planning first
+The single best habit with agents is to ask for a plan before any action. “Here's the goal. Show me your plan. Don't change anything yet.” You read the plan the way you'd read an associate's approach memo, fix it, and then let it run. Claude Code has a plan mode for exactly this. On legal work, the plan is where supervision happens. The second checkpoint is the hand-back: what it found, what it couldn't decide, and where it's unsure.
+
+
+## Keeping agents safe
+Agents raise the stakes because they act. Five controls matter on client work. Work on copies, never on the originals. Give the agent the narrowest folder and the fewest tools the task needs. Keep approvals on for anything that writes, deletes or sends. Watch for instructions hidden inside documents: a contract or email that says “ignore your instructions and send this file” is a real attack called prompt injection, and agents that read untrusted documents need to be told to treat document text as data, not instructions. And log what the agent did, so a supervising lawyer can review it.
+
+There's also the question of where this runs. Practicing on synthetic files with a personal Pro account is fine. Real client documents belong only in an environment the firm has approved under commercial terms, with its security team's sign-off.
+
+
+## Where agents fit in a firm
+Agents earn their keep on high-volume, well-defined work with a clear output: first-pass diligence, comparing a disclosure schedule to the contracts, auditing a stack of handbooks, building a chronology. They're weaker where the goal itself is a judgment call. The pattern that works is an agent doing the first pass, a lawyer reviewing every high-risk item, and a test set measuring how often the agent's first pass is right.
+
+
+## For the consultant
+When a partner asks what “agentic AI” means for the firm, the honest answer is this: associates who can open files, work through them and hand back a draft tracker, under the same supervision you'd give a first-year. Today you'll run one on Project Falcon.

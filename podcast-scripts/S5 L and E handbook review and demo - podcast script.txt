@@ -1,0 +1,13 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Build sprint session 5: L&E handbook review and demo
+Episode: The last mile is the demo
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Briefing
+Two things today. First, the L&E group gets its workflow. Multistate handbook audits are a strong pilot for an employment practice: every client has a handbook, the work is checklist-driven, it repeats across states, and associates find it tedious. You'll run the handbook review skill on Brightwater's handbook against the firm checklist and the state reference, then measure it against the key.
+
+The key has a trap worth noticing. Brightwater gives full-time employees forty hours of sick leave, which satisfies Lincoln's twenty-four-hour requirement for full-time staff. A sloppy review flags Lincoln anyway, because it pattern-matches “sick leave” to “problem.” Precision matters here too: an issues list padded with non-issues wastes the client's money and the partner's credibility.
+
+The second half is the demo. You've built four working pieces of Harrow & Pike's environment, each tested. Now you need to show them to a managing partner in ten minutes, and the way you do that matters as much as the technology. Lead with the firm's own problem in partners' words. Show each workflow briefly on synthetic matters, and put the measurement next to it: the Q&A pass rate, the SPA review's catch list, the diligence recall and the disclosure gaps found, the handbook recall. Then show governance in one slide: policy, tiers, client guidelines. And end on a decision: approve a pilot in two practice groups, with named champions and a date to decide whether to scale.
+
+When you can give that demo comfortably, you're ready to have this conversation with a real firm.

@@ -1,0 +1,15 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Build sprint session 1: Harrow & Pike's matter workspace
+Episode: The file room comes first
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Briefing
+Welcome to the build sprint. For the next five sessions you'll stop learning about the pieces and start assembling them into a working environment for Harrow & Pike: a firm-wide Q&A layer, a contract review workflow, diligence at scale and a handbook review, each tested against an answer key.
+
+Everything rests on today's session, and it's deliberately unglamorous. In a real firm, iManage holds the documents, organized by client and matter, with security on each workspace. Practice groups own playbooks and checklists. Knowledge management maintains approved skills. On your computer, a folder structure stands in for iManage, a CLAUDE.md file stands in for the firm's standing rules, and your personal skills folder stands in for the firm's skill library.
+
+You'll also do one thing a lot of firms skip: build an inventory. Lesson 11 argued that metadata decides retrieval quality. Today an agent will read every document in the workspace and record its client, matter, document type, status, counterparty and value. That's a miniature version of the metadata clean-up a data readiness project starts with.
+
+And you'll run one small experiment that's worth remembering in every client meeting. You'll put a rule in CLAUDE.md telling the agent not to open a folder, and then you'll set an actual permission rule that blocks it. Instructions are requests. Permissions are controls. Ethical walls belong in the second category, never the first.
+
+One more habit to start today: keep the answer keys outside the agent's reach. When you test a system, it mustn't be able to read the answers.

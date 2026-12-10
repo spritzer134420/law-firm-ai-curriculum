@@ -1,0 +1,33 @@
+LAW FIRM AI INFRASTRUCTURE COURSE
+Lesson 8: Skills
+Episode: From prompt to playbook skill
+Single-narrator script. Harrow & Pike LLP and all matters mentioned are fictional.
+
+## Cold open
+In Lesson 2 you built a prompt that reviews indemnification clauses against Harrow & Pike's playbook. It works. Now picture two hundred associates using it. Half paste an old version. A quarter forget the playbook. Someone improves it and the improvement lives in their own notes. That's the problem skills solve.
+
+
+## What a skill is
+A skill is a folder. Inside is a file called SKILL.md: a short header with a name and a description, then plain instructions, the steps, the output format, the rules and an example. The folder can also hold reference files, such as the playbook, and even scripts that Claude can run.
+
+The clever part is how it loads. Claude always sees the name and description of every enabled skill, which costs almost nothing. When a request matches a description, Claude reads the full instructions. Only if the instructions point to a reference file and the task needs it does Claude open that file. Anthropic's documentation calls this progressive disclosure, and it means a firm can have dozens of skills enabled without cluttering every conversation.
+
+
+## Why the description matters most
+Because Claude decides whether to use a skill from its description, the description is the most important sentence you'll write. Too vague, and the skill never fires. Too broad, and it fires on the wrong task. A good description says what the skill does and when to use it, with the words a lawyer would actually type: “Reviews indemnification and limitations provisions in a stock or asset purchase agreement against Harrow & Pike's buyer-side playbook. Use when asked to review, mark up or compare an indemnity, basket, cap, survival, sandbagging or fraud provision for a buyer.” Think of it as a docket entry: specific enough that the right matter finds it.
+
+
+## Where skills run
+Skills work across Anthropic's products. In the Claude app, you upload a zipped skill folder under Customize, then Skills, and Claude uses it in any chat; this needs code execution turned on. In Claude Code, skills live in a folder on your computer, either personal ones for all your work or project ones inside a matter folder, and you can call them by name with a slash. Developers can also upload skills through the API. And in 2026 Anthropic published legal plugins that bundle skills for contract review and NDA triage, which is a useful model to study before writing your own.
+
+
+## Skills versus Projects versus prompts
+A quick way to keep them straight. A prompt is a one-time assignment. A Project is a place: standing instructions and a shelf of documents for a group of chats. A skill is a procedure: a repeatable way of doing a specific task, which travels with the user into any chat or any matter folder. In practice they combine. The L&E Project from Lesson 7 can hold the references while a handbook-review skill supplies the procedure.
+
+
+## Governing a skill library
+Once skills exist, they need the same care as precedents. Each one needs an owner, a version number, a test set that proves it works, and a change log. On Team and Enterprise plans, administrators can provision skills for the whole organization, which is how a firm makes sure everyone uses the approved version. And skills that include scripts deserve a security review, because a script is code that runs.
+
+
+## For the consultant
+Skills are where your earlier work compounds. The prompt library from Lesson 2 becomes the first batch of skills. The playbooks the practice groups already maintain become reference files. And the test sets you'll build in Lesson 13 prove each skill works before rollout. Today you'll build the first one.
