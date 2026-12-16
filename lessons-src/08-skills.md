@@ -235,7 +235,7 @@ Draft a two-paragraph client alert about a new state law requiring paid sick lea
 Run the skill on the Falcon clause and on Case B from `lab-files/harrow-pike/evals/indemnity-review-test-set.md`. Compare with the expected findings in that file.
 
 :::key what a passing skill does
-On the Falcon clause it finds all eight items, including “Not addressed” for the materiality scrape and the narrow Intentional Fraud definition. On Case B it reports only sandbagging as not addressed and invents nothing. If it adds market commentary, strengthen the rule. If it misses the fraud definition, add a step telling it to find and quote defined terms. Then bump the version: you just maintained a firm asset.
+On the Falcon clause it finds all eight items, including “Not addressed” for the materiality scrape and the narrow Intentional Fraud definition. On Case B it finds three gaps (sandbagging not addressed, Fraud placed under the Purchase Price cap, and no fraud carve-out from survival) and presents any questions about undefined terms as clarifications, not departures. If it adds market commentary, strengthen the rule. If it misses the fraud definition, add a step telling it to find and quote defined terms. Then bump the version: you just maintained a firm asset.
 :::
 
 :::notes Findings on each clause, and the change you'd make for v1.1

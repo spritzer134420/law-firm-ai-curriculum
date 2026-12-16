@@ -309,7 +309,7 @@ A prompt that only works on one clause isn't an asset. Run Prompt 3 again in a n
 ```
 
 :::key the revised clause
-This version matches the playbook on basket, cap, fundamental and tax treatment, survival, double scrape and exclusive remedy. The only open point is sandbagging, which it doesn't address, so a good answer flags that one item as “Not addressed” and doesn't invent other issues. If the model reports problems that aren't there, add a rule: “If the clause meets the playbook, say so.”
+This version matches the playbook on the basket, the 15% general cap, fundamental and tax treatment, the survival periods, the double scrape and the exclusive remedy. A good answer finds three real gaps. (1) Sandbagging isn't addressed. (2) Section 9.4(b) puts Fraud under the Purchase Price cap, but playbook item 7 says fraud should be carved out of caps entirely. (3) The survival periods in 9.4(c) don't carve out fraud, which item 7 also requires. Points about undefined terms (what “Fraud” or “Fundamental Representations” mean, since the excerpt doesn't include the definitions) are fair questions to raise, but they're clarifications, not departures. If the model presents clarifications as departures from the playbook, or reports problems that aren't there, add a rule: “Separate departures from the playbook from questions about undefined terms, and if the clause meets the playbook, say so.”
 :::
 
 ### 5. Save it as a firm asset {2 min}

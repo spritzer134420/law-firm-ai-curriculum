@@ -120,7 +120,7 @@ Indemnity: deductible, 10% cap with fundamental reps under it, 12-month survival
 :::notes Findings missed, and the step you'd change to catch them
 
 ### 4. Regression test {6 min}
-Run the skill on Case B and Case E from `evals/indemnity-review-test-set.md`. Case B should produce only “sandbagging not addressed.” Case E should flag fraud subject to the cap as High.
+Run the skill on Case B and Case E from `evals/indemnity-review-test-set.md`. Case B should produce three findings: sandbagging not addressed, Fraud under the Purchase Price cap, and no fraud carve-out from survival, with no other departures. Case E should flag fraud subject to the cap as High.
 
 :::notes Pass or fail on each case
 
