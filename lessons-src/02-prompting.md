@@ -250,15 +250,29 @@ You are a senior M&A associate at Harrow & Pike LLP, representing the Buyer, Mer
 ### 3. Add rules, structure and format {6 min}
 New chat. Now the prompt labels its sources, sets rules and names the output.
 
-```prompt Prompt 3, full structure
+```prompt Prompt 3, full structure (playbook and clause included)
 <role>You are a senior M&A associate at Harrow & Pike LLP representing the Buyer, Meridian Logistics Holdings. Your reader is the deal partner, who has five minutes.</role>
 
 <playbook>
-PASTE THE PLAYBOOK HERE
+HARROW & PIKE LLP: BUYER-SIDE INDEMNIFICATION POSITIONS (corporate group, excerpt)
+1. Basket: tipping basket of no more than 0.5% of Purchase Price. Once exceeded, recovery from the first dollar. Reject deductibles.
+2. General cap: at least 15% of Purchase Price for general representations.
+3. Fundamental representations (organization, authority, capitalization, title, brokers) and tax: capped at Purchase Price, not the general cap.
+4. Survival: general representations 18 months; fundamental and tax representations until 60 days after the applicable statute of limitations.
+5. Materiality scrape: double scrape (materiality qualifiers disregarded both for determining breach and for calculating Losses).
+6. Sandbagging: Buyer's knowledge must not limit recovery (pro-sandbagging). Reject anti-sandbagging language.
+7. Fraud: carve out "fraud" broadly from caps, survival limits and exclusive remedy. Resist definitions limited to "intentional" fraud in the representations or requiring a final court determination.
+8. Exclusive remedy: acceptable if it carves out fraud, equitable relief and purchase price adjustments.
 </playbook>
 
 <clause>
-PASTE THE CLAUSE HERE
+9.4 Limitations on Indemnification.
+(a) Deductible. Sellers shall not be liable under Section 9.2(a) unless and until the aggregate amount of Losses exceeds one percent (1%) of the Purchase Price (the "Deductible"), and then only to the extent such Losses exceed the Deductible.
+(b) Cap. The aggregate liability of Sellers under Section 9.2 shall not exceed ten percent (10%) of the Purchase Price (the "Cap"); provided that the Cap shall not apply to Losses arising from Intentional Fraud.
+(c) Survival. The representations and warranties of the parties shall survive the Closing until the date that is twelve (12) months after the Closing Date.
+(d) Knowledge. Sellers shall not be liable for any Losses arising from a breach of any representation or warranty if Buyer had knowledge of such breach at or prior to the Closing.
+(e) Exclusive Remedy. From and after the Closing, the indemnification provided in this Article IX shall be the sole and exclusive remedy of Buyer for any and all claims arising out of or relating to this Agreement, other than claims for Intentional Fraud.
+(f) Definitions. "Intentional Fraud" means actual and intentional fraud by a Seller with respect to the making of the representations and warranties in Article III, with the specific intent to deceive Buyer, as finally determined by a court of competent jurisdiction. "Purchase Price" means $240,000,000.
 </clause>
 
 <task>Identify every point where the clause departs from the playbook, and every playbook item the clause does not address.</task>
@@ -274,7 +288,7 @@ PASTE THE CLAUSE HERE
 <format>A table with columns: Issue | Clause language | Playbook position | Gap | Proposed redline | Risk (High, Medium, Low). Then three sentences for the partner on the two most important gaps.</format>
 ```
 
-Paste the playbook and clause into the marked spots before sending.
+The playbook and the clause are already inside this prompt, so one copy gets everything.
 
 :::key what a strong answer catches
 Eight items. (1) Deductible of 1%, not a tipping basket of 0.5%. (2) Cap of 10%, below the 15% floor. (3) The cap applies to fundamental and tax reps too; only Intentional Fraud is carved out. (4) Survival is 12 months for everything, including fundamental and tax reps. (5) Materiality scrape: not addressed, which is a gap for the buyer. (6) Anti-sandbagging in 9.4(d), directly against the playbook. (7) Fraud is narrowed to “Intentional Fraud,” limited to Article III reps, requiring specific intent and a final court determination. (8) Exclusive remedy carves out Intentional Fraud only, not equitable relief or purchase price adjustments. Most lazy prompts find four or five; the structured prompt should find all eight, with the scrape flagged as “Not addressed.”
